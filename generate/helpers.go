@@ -16,9 +16,19 @@ import (
 // versionJSON is the server jar's version.json, extracted by
 // vanilla_server_reports/generate.sh.
 type versionJSON struct {
+	ID              string `json:"id"`
 	Name            string `json:"name"`
 	ProtocolVersion int    `json:"protocol_version"`
 	DataVersion     int    `json:"world_version"`
+	Series          string `json:"series_id"`
+	BuildTime       string `json:"build_time"`
+	Stable          bool   `json:"stable"`
+	PackVersion     struct {
+		ResourceMajor int `json:"resource_major"`
+		ResourceMinor int `json:"resource_minor"`
+		DataMajor     int `json:"data_major"`
+		DataMinor     int `json:"data_minor"`
+	} `json:"pack_version"`
 }
 
 // version is the Minecraft version being generated, loaded first in main.
@@ -175,7 +185,23 @@ const MinecraftVersion = %q
 
 // DataVersion is the world data version saved data is written with.
 const DataVersion = %d
-`, version.ProtocolVersion, version.Name, version.DataVersion)
+
+// Version details from the server jar's version.json (WorldVersion), as the
+// vanilla /version command reports them.
+const (
+	VersionID              = %q
+	VersionSeries          = %q
+	VersionBuildTime       = %q // RFC 3339
+	VersionStable          = %t
+	ResourcePackMajor      = %d
+	ResourcePackMinor      = %d
+	DataPackMajor          = %d
+	DataPackMinor          = %d
+)
+`, version.ProtocolVersion, version.Name, version.DataVersion,
+		version.ID, version.Series, version.BuildTime, version.Stable,
+		version.PackVersion.ResourceMajor, version.PackVersion.ResourceMinor,
+		version.PackVersion.DataMajor, version.PackVersion.DataMinor)
 
 	writeFile(outPath, sb.String())
 }
