@@ -3,16 +3,27 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.LayeredRegistryAccess;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.nbt.Tag;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.RegistryDataLoader;
 import net.minecraft.server.Bootstrap;
+import net.minecraft.server.RegistryLayer;
 import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.PackRepository;
 import net.minecraft.server.packs.repository.ServerPacksSource;
 import net.minecraft.server.packs.resources.MultiPackResourceManager;
 import net.minecraft.tags.BlockTags;
@@ -32,12 +43,17 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+import java.io.ByteArrayOutputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.io.Writer;
 import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -51,8 +67,9 @@ import java.util.TreeMap;
 // covers the data that previously needed PrismarineJS / source scraping or
 // hand-kept Go tables (collision shapes, entity hitboxes, hardness, mob
 // categories, friction, light emission/dampening, effect colors, crafting
-// remainders) plus the built-in registry id maps. Vanilla tags are bound before querying state
-// predicates; dynamic item components and biomes come from server datagen.
+// remainders) plus the built-in registry id maps and the synchronized registries'
+// network NBT. Vanilla tags are bound before querying state predicates; dynamic
+// item components come from server datagen.
 public final class Dump {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 	private static final Method FIRE_IGNITE_ODDS = fireOddsMethod("getIgniteOdds");
@@ -78,6 +95,7 @@ public final class Dump {
 		write(out, "potions.json", potions());
 		write(out, "effects.json", effects());
 		write(out, "items.json", items());
+		write(out, "registry_network.json", registryNetwork(packs));
 
 		System.out.println("[mcdump] dump written to " + out.toAbsolutePath());
 	}
@@ -246,8 +264,72 @@ public final class Dump {
 		return root;
 	}
 
-	// registries: every built-in registry -> { entry name: protocol id }. (datapack
-	// registries such as biomes need a loaded world and still come from the datagen.)
+	// registry_network: every synchronized registry, in RegistryDataLoader.SYNCHRONIZED_REGISTRIES
+	// order, loaded from the vanilla datapack exactly like WorldLoader does for a new world and
+	// encoded the way SynchronizeRegistriesTask packs them for a client that knows no packs: the
+	// listed element codec through the composite registry ops over NbtOps, entries in registry
+	// id order. Each element is the base64 of its network NBT (NbtIo.writeAnyTag), so tag types
+	// survive exactly. Compound key order is canonicalized (see canonical).
+	private static JsonArray registryNetwork(final PackRepository packs) {
+		try (var resources = new MultiPackResourceManager(PackType.SERVER_DATA, packs.openAllSelected())) {
+			final LayeredRegistryAccess<RegistryLayer> initialLayers = RegistryLayer.createRegistryAccess();
+			final List<Registry.PendingTags<?>> staticTags = TagLoader.loadTagsForExistingRegistries(resources, initialLayers.getLayer(RegistryLayer.STATIC));
+			final List<HolderLookup.RegistryLookup<?>> context = TagLoader.buildUpdatedLookups(initialLayers.getAccessForLoading(RegistryLayer.WORLD), staticTags);
+			final RegistryAccess.Frozen world = RegistryDataLoader.load(resources, context, RegistryDataLoader.WORLD_REGISTRIES, Runnable::run).join();
+			final RegistryAccess.Frozen composite = initialLayers.replaceFrom(RegistryLayer.WORLD, world).compositeAccess();
+			final DynamicOps<Tag> ops = composite.createSerializationContext(NbtOps.INSTANCE);
+
+			final JsonArray result = new JsonArray();
+			for (final RegistryDataLoader.RegistryData<?> data : RegistryDataLoader.SYNCHRONIZED_REGISTRIES) {
+				result.add(networkRegistry(ops, composite, data));
+			}
+			return result;
+		}
+	}
+
+	private static <T> JsonObject networkRegistry(final DynamicOps<Tag> ops, final RegistryAccess access, final RegistryDataLoader.RegistryData<T> data) {
+		final Registry<T> registry = access.lookupOrThrow(data.key());
+		final JsonArray entries = new JsonArray();
+		registry.listElements().forEach(element -> {
+			final Tag tag = data.elementCodec().encodeStart(ops, element.value())
+				.getOrThrow(s -> new IllegalArgumentException("failed to serialize " + element.key() + ": " + s));
+			final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+			try (final DataOutputStream output = new DataOutputStream(bytes)) {
+				NbtIo.writeAnyTag(canonical(tag), output);
+			} catch (final IOException exception) {
+				throw new UncheckedIOException(exception);
+			}
+			final JsonObject entry = new JsonObject();
+			entry.addProperty("id", element.key().identifier().toString());
+			entry.addProperty("nbt", Base64.getEncoder().encodeToString(bytes.toByteArray()));
+			entries.add(entry);
+		});
+		final JsonObject obj = new JsonObject();
+		obj.addProperty("registry", data.key().identifier().toString());
+		obj.add("entries", entries);
+		return obj;
+	}
+
+	// canonical rebuilds tag with every compound filled in sorted key order. CompoundTag is a
+	// HashMap, and some codecs encode identity-hashed maps, so vanilla's own key order varies
+	// between runs; key order carries no meaning, and a fixed insertion order keeps the dump
+	// deterministic.
+	private static Tag canonical(final Tag tag) {
+		if (tag instanceof CompoundTag compound) {
+			final CompoundTag copy = new CompoundTag();
+			compound.keySet().stream().sorted().forEach(key -> copy.put(key, canonical(compound.get(key))));
+			return copy;
+		}
+		if (tag instanceof ListTag list) {
+			final ListTag copy = new ListTag();
+			list.forEach(element -> copy.add(canonical(element)));
+			return copy;
+		}
+		return tag;
+	}
+
+	// registries: every built-in registry -> { entry name: protocol id }. (synchronized
+	// datapack registries such as biomes come from registry_network.json.)
 	private static JsonObject registries() {
 		final JsonObject root = new JsonObject();
 		final TreeMap<String, JsonObject> byName = new TreeMap<>();

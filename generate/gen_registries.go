@@ -7,42 +7,10 @@ import (
 )
 
 // synchronizedRegistryIDs lists the registry identifiers that are sent over the
-// network from server to client during the configuration phase.
-// Source: decompiled RegistryDataLoader.SYNCHRONIZED_REGISTRIES (Minecraft 26.3).
-var synchronizedRegistryIDs = []string{
-	"minecraft:worldgen/biome",
-	"minecraft:chat_type",
-	"minecraft:trim_pattern",
-	"minecraft:trim_material",
-	"minecraft:wolf_variant",
-	"minecraft:wolf_sound_variant",
-	"minecraft:pig_variant",
-	"minecraft:pig_sound_variant",
-	"minecraft:frog_variant",
-	"minecraft:cat_variant",
-	"minecraft:cat_sound_variant",
-	"minecraft:cow_variant",
-	"minecraft:cow_sound_variant",
-	"minecraft:chicken_variant",
-	"minecraft:chicken_sound_variant",
-	"minecraft:zombie_nautilus_variant",
-	"minecraft:painting_variant",
-	"minecraft:dimension_type",
-	"minecraft:damage_type",
-	"minecraft:banner_pattern",
-	"minecraft:enchantment",
-	"minecraft:jukebox_song",
-	"minecraft:instrument",
-	"minecraft:test_environment",
-	"minecraft:test_instance",
-	"minecraft:dialog",
-	"minecraft:world_clock",
-	"minecraft:timeline",
-	"minecraft:sulfur_cube_archetype",
-	"minecraft:decorated_pot_pattern",
-	"minecraft:block_transformer",
-	"minecraft:worldgen/block_state_provider",
-}
+// network from server to client during the configuration phase, in vanilla's
+// RegistryDataLoader.SYNCHRONIZED_REGISTRIES order; main fills it from the
+// mcdump registry_network.json dump.
+var synchronizedRegistryIDs []string
 
 // loadSynchronizedEntries walks each synchronized registry's datapack directory
 // once; the sorted entries decide both the protocol IDs (SynchronizedEntries)

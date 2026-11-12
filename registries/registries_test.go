@@ -95,6 +95,25 @@ func TestSynchronizedRegistry(t *testing.T) {
 	}
 }
 
+func TestSynchronizedRegistryNetworkData(t *testing.T) {
+	for _, regID := range registries.SynchronizedRegistryIDs {
+		entries := registries.SynchronizedRegistryNetworkData[regID]
+		registry := registries.SynchronizedEntries[regID]
+		if registry == nil || len(entries) != registry.Size() {
+			t.Fatalf("%s: %d network entries, synchronized registry %v", regID, len(entries), registry)
+		}
+		// entry order is the protocol ID order
+		for i, entry := range entries {
+			if got := registry.ByID(int32(i)); got != entry.ID {
+				t.Fatalf("%s: entry %d is %q, protocol ID %d is %q", regID, i, entry.ID, i, got)
+			}
+			if _, err := entry.Tag(); err != nil {
+				t.Fatalf("%s/%s: decode: %v", regID, entry.ID, err)
+			}
+		}
+	}
+}
+
 func TestRegistryHolderEncoding(t *testing.T) {
 	id := registries.SoundEvent.Get("minecraft:music_disc.cat")
 	if got := registries.SoundEvent.HolderID("minecraft:music_disc.cat"); got != id+1 {

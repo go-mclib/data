@@ -24,15 +24,20 @@ func main() {
 	// decompiled sources live in the sibling go-mclib/mcsrc repo (../mcsrc relative to the module root)
 	decompiledDir := filepath.Join(outDir, "..", "mcsrc", "current")
 	datapackDir := filepath.Join(decompiledDir, "data", "minecraft")
-	synchronized := loadSynchronizedEntries(datapackDir)
 
 	// game data dumped by the standalone tool (mcdump) — collision shapes, entity
 	// hitboxes, hardness, mob categories, light, friction, effect colors,
-	// crafting remainders: straight from the game, no scraping.
+	// crafting remainders, synchronized registry network NBT: straight from the
+	// game, no scraping.
 	mcdumpDir := filepath.Join(baseDir, "mcdump")
 	blockDump := loadJSON[mcdumpBlocks](filepath.Join(mcdumpDir, "blocks.json"))
 	blockStates := blockDump.states()
 	entityDump := loadJSON[map[string]mcdumpEntity](filepath.Join(mcdumpDir, "entities.json"))
+	networkDump := loadJSON[[]mcdumpNetworkRegistry](filepath.Join(mcdumpDir, "registry_network.json"))
+	for _, reg := range networkDump {
+		synchronizedRegistryIDs = append(synchronizedRegistryIDs, reg.Registry)
+	}
+	synchronized := loadSynchronizedEntries(datapackDir)
 
 	// generate version info
 	generateVersion(filepath.Join(outDir, "version_gen.go"))
@@ -50,6 +55,7 @@ func main() {
 	generateBlockShapes(&blockDump, blockStates, filepath.Join(outDir, "blocks", "shapes_gen.go"))
 	generateEntityDimensions(entityDump, filepath.Join(outDir, "entities", "dimensions_gen.go"))
 	generateRegistryData(datapackDir, synchronized, filepath.Join(outDir, "registries", "registry_data_gen.go"))
+	generateRegistryNetwork(networkDump, synchronized, filepath.Join(outDir, "registries", "registry_network_gen.go"))
 	generateTagData(filepath.Join(datapackDir, "tags"), filepath.Join(outDir, "registries", "tag_data_gen.go"))
 	generateBlockHardness(&blockDump, filepath.Join(outDir, "blocks", "block_hardness_gen.go"))
 	generateBlockSupport(&blockDump, blockStates, filepath.Join(outDir, "blocks", "block_support_gen.go"))

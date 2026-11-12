@@ -19,7 +19,8 @@ func generateRegistryData(datapackDir string, synchronized map[string][]datapack
 
 	sb.WriteString("// SynchronizedRegistryData contains the raw JSON data for each entry\n")
 	sb.WriteString("// in each synchronized registry, from the vanilla datapack.\n")
-	sb.WriteString("// The server converts these to NBT at startup for S2CRegistryData packets.\n")
+	sb.WriteString("// Game logic reads datapack fields from it; S2CRegistryData packets use\n")
+	sb.WriteString("// SynchronizedRegistryNetworkData instead.\n")
 	sb.WriteString("var SynchronizedRegistryData = map[string]map[string]json.RawMessage{\n")
 	for _, regID := range synchronizedRegistryIDs {
 		writeRegistryData(&sb, regID, synchronized[regID])
