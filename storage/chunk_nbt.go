@@ -68,6 +68,11 @@ func ChunkToNBT(col *chunks.Column) ([]byte, error) {
 	root["block_entities"] = nbt.List{ElementType: nbt.TagCompound}
 	root["block_ticks"] = nbt.List{ElementType: nbt.TagCompound}
 	root["fluid_ticks"] = nbt.List{ElementType: nbt.TagCompound}
+	if col.Structures != nil {
+		root["structures"] = col.Structures
+	} else {
+		root["structures"] = nbt.Compound{"starts": nbt.Compound{}, "References": nbt.Compound{}}
+	}
 
 	return nbt.EncodeFile(root, "")
 }
@@ -265,6 +270,7 @@ func NBTToChunkWithHeight(data []byte, minY, sectionCount int) (*chunks.Column, 
 		MinY:       minY,
 		Sections:   make([]*chunks.Section, sectionCount),
 		Heightmaps: make(map[int32][]int64),
+		Structures: root.GetCompound("structures"),
 	}
 
 	// heightmaps

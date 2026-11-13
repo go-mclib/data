@@ -1,6 +1,9 @@
 package chunks
 
 import (
+	"slices"
+
+	"github.com/go-mclib/nbt"
 	ns "github.com/go-mclib/protocol/javaproto/wire"
 )
 
@@ -24,6 +27,9 @@ type Column struct {
 	Heightmaps    map[int32][]int64
 	BlockEntities []ns.BlockEntity
 	Light         *ns.LightData
+	// Structures is the saved "structures" compound (structure starts and
+	// references); nil saves an empty one.
+	Structures nbt.Compound
 }
 
 // NewColumn returns an empty column at the vanilla overworld height with its
@@ -135,4 +141,17 @@ func LocalCoords(worldX, worldY, worldZ int) (int, int, int) {
 // ChunkPos returns the chunk coordinates for the given world X, Z.
 func ChunkPos(worldX, worldZ int) (int32, int32) {
 	return int32(worldX >> 4), int32(worldZ >> 4)
+}
+
+// MaybeHas is LevelChunkSection.maybeHas: whether any state of the block
+// palette matches (false negatives never; a direct palette always may).
+func (s *Section) MaybeHas(match func(state int32) bool) bool {
+	p := s.BlockStates
+	switch {
+	case p.bitsPerEntry == 0:
+		return match(p.singleValue)
+	case p.palette != nil:
+		return slices.ContainsFunc(p.palette, match)
+	}
+	return true
 }
