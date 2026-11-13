@@ -2303,9 +2303,20 @@ func soundHolderFromNBT(value nbt.Tag) (soundHolder, error) {
 // statusEffectNBT renders a vanilla MobEffectInstance; the amplifier is an
 // unsigned byte (MobEffectInstance.Details uses ExtraCodecs.UNSIGNED_BYTE).
 func statusEffectNBT(effect StatusEffect, includeID bool) nbt.Compound {
-	result := nbt.Compound{
-		"amplifier": nbt.Byte(int8(uint8(effect.Amplifier))), "duration": nbt.Int(effect.Duration),
-		"ambient": nbtBool(effect.Ambient), "show_particles": nbtBool(effect.ShowParticles), "show_icon": nbtBool(effect.ShowIcon),
+	// MobEffectInstance.Details.MAP_CODEC: optional fields equal to their
+	// defaults are omitted; show_icon is always present
+	result := nbt.Compound{"show_icon": nbtBool(effect.ShowIcon)}
+	if effect.Amplifier != 0 {
+		result["amplifier"] = nbt.Byte(int8(uint8(effect.Amplifier)))
+	}
+	if effect.Duration != 0 {
+		result["duration"] = nbt.Int(effect.Duration)
+	}
+	if effect.Ambient {
+		result["ambient"] = nbt.Byte(1)
+	}
+	if !effect.ShowParticles {
+		result["show_particles"] = nbt.Byte(0)
 	}
 	if includeID {
 		result["id"] = nbt.String(effect.ID)
