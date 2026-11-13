@@ -56,13 +56,6 @@ func (value ResolvableFloat) Resolve(blockState int32, fallback float32) float32
 	return float32(resolved)
 }
 
-// EvaluateContextNumber evaluates a context_int_provider or
-// context_float_provider value (a reference id or the decoded JSON of an
-// inline provider) against a block state; false when it cannot be evaluated.
-func EvaluateContextNumber(value any, registry string, blockState int32) (float64, bool) {
-	return contextNumber(value, registry, blockState, 0)
-}
-
 func contextResource(name string) string {
 	if !strings.Contains(name, ":") {
 		return "minecraft:" + name
