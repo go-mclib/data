@@ -54,6 +54,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FireBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.SupportType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -257,6 +258,20 @@ public final class Dump {
 			// BlockState.hasBlockEntity (EntityBlock) and the block entity type
 			// whose validBlocks contain the block
 			bobj.addProperty("hasBlockEntity", def.hasBlockEntity());
+			// BlockBehaviour.Properties.offsetType: 0 NONE, 1 XZ, 2 XYZ, with the
+			// block's getMaxHorizontalOffset/getMaxVerticalOffset
+			if (def.hasOffsetFunction()) {
+				int offsetType = 1;
+				for (int x = 0; x < 64; x++) {
+					if (def.getOffset(new BlockPos(x, 0, 0)).y != 0.0) {
+						offsetType = 2;
+						break;
+					}
+				}
+				bobj.addProperty("offsetType", offsetType);
+				bobj.addProperty("maxHorizontalOffset", (float) invokeFloat(block, "getMaxHorizontalOffset"));
+				bobj.addProperty("maxVerticalOffset", (float) invokeFloat(block, "getMaxVerticalOffset"));
+			}
 			for (final BlockEntityType<?> type : sortedByKey(BuiltInRegistries.BLOCK_ENTITY_TYPE)) {
 				if (type.isValid(def)) {
 					bobj.addProperty("blockEntityType", BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type).toString());
@@ -275,6 +290,16 @@ public final class Dump {
 				sobj.add("properties", props);
 				final VoxelShape shape = state.getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
 				sobj.addProperty("shape", shapeIndexOf(shape, shapeTable, coordinateTable, shapeIndex));
+				// getShape (ClipContext.Block.OUTLINE, empty collision context). Some
+				// blocks move their shapes by getOffset(pos) (flowers, bamboo,
+				// dripstone): those shapes are stored without the offset and flagged.
+				final VoxelShape outline = state.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+				final boolean outlineOffset = offsetDependent(state, (s, p) -> s.getShape(EmptyBlockGetter.INSTANCE, p));
+				sobj.addProperty("outlineShape", shapeIndexOf(outlineOffset ? withoutOffset(state, outline) : outline, shapeTable, coordinateTable, shapeIndex));
+				sobj.addProperty("outlineOffset", outlineOffset);
+				if (offsetDependent(state, (s, p) -> s.getCollisionShape(EmptyBlockGetter.INSTANCE, p))) {
+					sobj.addProperty("collisionBaseShape", shapeIndexOf(withoutOffset(state, shape), shapeTable, coordinateTable, shapeIndex));
+				}
 				sobj.addProperty("replaceable", state.canBeReplaced());
 				sobj.addProperty("igniteOdds", fireOdds(FIRE_IGNITE_ODDS, state));
 				sobj.addProperty("burnOdds", fireOdds(FIRE_BURN_ODDS, state));
@@ -387,6 +412,40 @@ public final class Dump {
 			result.add(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type).toString(), keys);
 		}
 		return result;
+	}
+
+	// offsetDependent reports whether a shape of state moves with
+	// getOffset(pos): it differs at a position with a different offset.
+	private static boolean offsetDependent(final BlockState state, final java.util.function.BiFunction<BlockState, BlockPos, VoxelShape> shape) {
+		if (!state.hasOffsetFunction()) {
+			return false;
+		}
+		final Vec3 origin = state.getOffset(BlockPos.ZERO);
+		for (int x = 1; x < 64; x++) {
+			final BlockPos probe = new BlockPos(x, 0, 0);
+			if (!state.getOffset(probe).equals(origin)) {
+				return !shape.apply(state, BlockPos.ZERO).toAabbs().equals(shape.apply(state, probe).toAabbs());
+			}
+		}
+		return false;
+	}
+
+	// withoutOffset moves a shape taken at BlockPos.ZERO back by that
+	// position's offset.
+	private static VoxelShape withoutOffset(final BlockState state, final VoxelShape shape) {
+		final Vec3 offset = state.getOffset(BlockPos.ZERO);
+		return shape.move(-offset.x, -offset.y, -offset.z);
+	}
+
+	// invokeFloat calls a protected float getter of BlockBehaviour on block.
+	private static float invokeFloat(final Block block, final String name) {
+		try {
+			final Method method = BlockBehaviour.class.getDeclaredMethod(name);
+			method.setAccessible(true);
+			return (float) method.invoke(block);
+		} catch (final ReflectiveOperationException e) {
+			throw new IllegalStateException(name, e);
+		}
 	}
 
 	private static int shapeIndexOf(final VoxelShape shape, final List<JsonArray> table, final List<JsonArray> coordinateTable, final Map<String, Integer> index) {

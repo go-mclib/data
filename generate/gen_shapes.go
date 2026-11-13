@@ -3,6 +3,7 @@ package main
 import (
 	"cmp"
 	"fmt"
+	"maps"
 	"math/bits"
 	"slices"
 	"strconv"
@@ -11,8 +12,15 @@ import (
 
 // mcdumpState is one block state of mcdump/blocks.json.
 type mcdumpState struct {
-	ID                  int32 `json:"id"`
-	Shape               int   `json:"shape"`
+	ID    int32 `json:"id"`
+	Shape int   `json:"shape"`
+	// OutlineShape is getShape with an empty collision context; with
+	// OutlineOffset it is stored without the block's getOffset(pos).
+	OutlineShape  int  `json:"outlineShape"`
+	OutlineOffset bool `json:"outlineOffset"`
+	// CollisionBaseShape is the collision shape without getOffset(pos) for
+	// states whose collision shape moves with it (bamboo, dripstone).
+	CollisionBaseShape  *int  `json:"collisionBaseShape"`
 	Replaceable         bool  `json:"replaceable"`
 	IgniteOdds          uint8 `json:"igniteOdds"`
 	BurnOdds            uint8 `json:"burnOdds"`
@@ -53,6 +61,11 @@ type mcdumpBlock struct {
 	BlockEntityType string            `json:"blockEntityType"` // "" without one
 	LootTable       string            `json:"lootTable"`       // "" for noLootTable blocks
 	Instrument      string            `json:"instrument"`      // BlockBehaviour.Properties.instrument serialized name
+	// OffsetType is BlockBehaviour.Properties.offsetType (0 NONE, 1 XZ,
+	// 2 XYZ) with the block's maximum offsets.
+	OffsetType          uint8   `json:"offsetType"`
+	MaxHorizontalOffset float32 `json:"maxHorizontalOffset"`
+	MaxVerticalOffset   float32 `json:"maxVerticalOffset"`
 }
 
 // mcdumpBlocks is mcdump/blocks.json, loaded once and shared by the block
@@ -177,6 +190,20 @@ func generateBlockShapes(dump *mcdumpBlocks, states []mcdumpState, outPath strin
 			fluidStates[s.ID] |= fluidFalling
 		}
 	}
+	// outline shapes and the shapes that move with BlockState.getOffset,
+	// interned after the collision shapes so their indices stay stable
+	outlineByState := make([]uint16, len(states))
+	outlineOffset := map[int32]bool{}
+	collisionBase := map[int32]int{}
+	for _, s := range states {
+		outlineByState[s.ID] = uint16(intern(dump.Shapes[s.OutlineShape], dump.ShapeCoordinates[s.OutlineShape]))
+		if s.OutlineOffset {
+			outlineOffset[s.ID] = true
+		}
+		if s.CollisionBaseShape != nil {
+			collisionBase[s.ID] = intern(dump.Shapes[*s.CollisionBaseShape], dump.ShapeCoordinates[*s.CollisionBaseShape])
+		}
+	}
 	checkMinCount("block shape states", len(shapeByState), 1000)
 
 	var sb strings.Builder
@@ -203,7 +230,7 @@ func generateBlockShapes(dump *mcdumpBlocks, states []mcdumpState, outPath strin
 	fmt.Fprintf(&sb, "\tfluidFalling = %d\n", fluidFalling)
 	sb.WriteString(")\n\n")
 
-	fmt.Fprintf(&sb, "// shapes contains %d unique collision shapes (shape 0 is empty).\n", len(compact))
+	fmt.Fprintf(&sb, "// shapes contains %d unique collision and outline shapes (shape 0 is empty).\n", len(compact))
 	sb.WriteString("var shapes = [...][]AABB{\n")
 	for _, shape := range compact {
 		if len(shape) == 0 {
@@ -249,6 +276,46 @@ func generateBlockShapes(dump *mcdumpBlocks, states []mcdumpState, outPath strin
 	writeUint8Array(&sb, "collisionFlags", collisionFlags)
 	writeUint8Array(&sb, "sturdyFaces", sturdyFaces)
 	writeUint8Array(&sb, "fluidStates", fluidStates)
+
+	sb.WriteString("\n// outlineByState maps each block state ID to its outline shape index.\n")
+	sb.WriteString("var outlineByState = [...]uint16{\n\t")
+	for i, idx := range outlineByState {
+		if i > 0 && i%20 == 0 {
+			sb.WriteString("\n\t")
+		}
+		fmt.Fprintf(&sb, "%d, ", idx)
+	}
+	sb.WriteString("\n}\n\n")
+	sb.WriteString("// outlineOffsetStates are the states whose outline moves with getOffset.\n")
+	sb.WriteString("var outlineOffsetStates = map[int32]bool{\n")
+	for _, id := range slices.Sorted(maps.Keys(outlineOffset)) {
+		fmt.Fprintf(&sb, "\t%d: true,\n", id)
+	}
+	sb.WriteString("}\n\n")
+	sb.WriteString("// collisionBaseByState is the collision shape index, without getOffset,\n// of the states whose collision shape moves with it.\n")
+	sb.WriteString("var collisionBaseByState = map[int32]uint16{\n")
+	for _, id := range slices.Sorted(maps.Keys(collisionBase)) {
+		fmt.Fprintf(&sb, "\t%d: %d,\n", id, collisionBase[id])
+	}
+	sb.WriteString("}\n\n")
+	type offset struct {
+		protocolID int32
+		kind       uint8
+		maxH, maxV float32
+	}
+	var offsets []offset
+	for _, block := range dump.Blocks {
+		if block.OffsetType != 0 {
+			offsets = append(offsets, offset{block.ProtocolID, block.OffsetType, block.MaxHorizontalOffset, block.MaxVerticalOffset})
+		}
+	}
+	slices.SortFunc(offsets, func(a, b offset) int { return cmp.Compare(a.protocolID, b.protocolID) })
+	sb.WriteString("// blockOffsets is BlockBehaviour.Properties.offsetType per block ID.\n")
+	sb.WriteString("var blockOffsets = map[int32]blockOffset{\n")
+	for _, o := range offsets {
+		fmt.Fprintf(&sb, "\t%d: {kind: %d, maxHorizontal: %s, maxVertical: %s},\n", o.protocolID, o.kind, formatFloat(float64(o.maxH)), formatFloat(float64(o.maxV)))
+	}
+	sb.WriteString("}\n")
 
 	writeFile(outPath, sb.String())
 	fmt.Printf("block shapes: %d states, %d unique shapes\n", len(shapeByState), len(compact))

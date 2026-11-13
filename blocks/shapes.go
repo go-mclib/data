@@ -114,3 +114,68 @@ func FluidState(stateID int32) (kind uint8, amount uint8, falling bool) {
 	state := fluidStates[stateID]
 	return state & fluidKindMask, (state >> fluidAmountShift) & fluidAmountMask, state&fluidFalling != 0
 }
+
+// blockOffset is BlockBehaviour.Properties.offsetType (1 XZ, 2 XYZ) with
+// the block's getMaxHorizontalOffset and getMaxVerticalOffset.
+type blockOffset struct {
+	kind                       uint8
+	maxHorizontal, maxVertical float32
+}
+
+// Offset is BlockState.getOffset at (x, z) (the offset function ignores y):
+// the position-seeded nudge of flowers, grass, bamboo and the like.
+func Offset(stateID int32, x, z int) (dx, dy, dz float64) {
+	offset, ok := blockOffsets[StateBlockID(stateID)]
+	if !ok {
+		return 0, 0, 0
+	}
+	seed := blockSeed(int32(x), 0, int32(z))
+	maxH := float64(offset.maxHorizontal)
+	dx = max(-maxH, min(maxH, (float64(float32(seed&15)/15)-0.5)*0.5))
+	dz = max(-maxH, min(maxH, (float64(float32(seed>>8&15)/15)-0.5)*0.5))
+	if offset.kind == 2 {
+		dy = (float64(float32(seed>>4&15)/15) - 1) * float64(offset.maxVertical)
+	}
+	return dx, dy, dz
+}
+
+// blockSeed is Mth.getSeed(x, y, z) with Java's int overflow in x * 3129871.
+func blockSeed(x, y, z int32) int64 {
+	seed := int64(x*3129871) ^ int64(z)*116129781 ^ int64(y)
+	seed = seed*seed*42317861 + seed*11
+	return seed >> 16
+}
+
+// CollisionShapeAt is BlockState.getCollisionShape at a position: the
+// collision boxes, moved by getOffset for blocks whose collision follows it
+// (bamboo, pointed dripstone). CollisionShape is the shape at the origin.
+func CollisionShapeAt(stateID int32, x, y, z int) []AABB {
+	base, ok := collisionBaseByState[stateID]
+	if !ok {
+		return CollisionShape(stateID)
+	}
+	return moved(shapes[base], stateID, x, z)
+}
+
+// OutlineShape is BlockState.getShape with an empty collision context at a
+// position (ClipContext.Block.OUTLINE): the outline boxes, moved by
+// getOffset for blocks whose shape follows it (flowers, bamboo, dripstone).
+func OutlineShape(stateID int32, x, y, z int) []AABB {
+	if stateID < 0 || int(stateID) >= len(outlineByState) {
+		return nil
+	}
+	shape := shapes[outlineByState[stateID]]
+	if !outlineOffsetStates[stateID] {
+		return shape
+	}
+	return moved(shape, stateID, x, z)
+}
+
+func moved(shape []AABB, stateID int32, x, z int) []AABB {
+	dx, dy, dz := Offset(stateID, x, z)
+	out := make([]AABB, len(shape))
+	for i, box := range shape {
+		out[i] = AABB{box.MinX + dx, box.MinY + dy, box.MinZ + dz, box.MaxX + dx, box.MaxY + dy, box.MaxZ + dz}
+	}
+	return out
+}

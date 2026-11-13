@@ -34,7 +34,9 @@ func generateDefaultComponentWire(mcdumpPath, metadataPath string, registries ma
 		}
 		type entry struct{ id, value int }
 		var entries []entry
-		for component, encoded := range items[name].ComponentWire {
+		// sorted components keep the value table's order stable across runs
+		for _, component := range sortedKeys(items[name].ComponentWire) {
+			encoded := items[name].ComponentWire[component]
 			if !metadata.Components[component].Passthrough {
 				continue
 			}
