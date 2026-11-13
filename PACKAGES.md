@@ -235,6 +235,19 @@ text := lang.Translate("block.minecraft.stone")      // "Stone"
 text := lang.Translate("invalid.key")  // ""
 ```
 
+### `worldgen`
+
+Embeds vanilla's worldgen datapack (density functions, noises, noise settings, material rules, presets, features, structures ...), the structure templates and the multi-noise biome parameter lists resolved from the game.
+
+```go
+import "github.com/go-mclib/data/worldgen"
+
+raw, ok := worldgen.Raw("noise_settings", "minecraft:overworld") // JSON
+ids := worldgen.IDs("density_function")
+nbt, ok := worldgen.StructureTemplate("minecraft:igloo/top") // gzipped NBT
+entries, ok := worldgen.ParameterList("minecraft:overworld") // Climate.ParameterList entries
+```
+
 ## Code Generation
 
 The packages are generated from Minecraft server reports. To regenerate:

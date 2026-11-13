@@ -39,9 +39,11 @@ From [mcdump](../mcdump) (`mcdump/`, dumped straight from the game registries):
 - `registries.json`: built-in registry id maps;
 - `potions.json`, `effects.json`, `items.json`: potion effects, mob effect colors, crafting remainders;
 - `registry_network.json`: synchronized registries in vanilla's order (→ `SynchronizedRegistryIDs`), each element's S2CRegistryData network NBT (→ `SynchronizedRegistryNetworkData`);
+- `parameter_lists.json`: every MultiNoiseBiomeSourceParameterList preset resolved to its Climate.ParameterList (→ `worldgen/datapack/parameter_list`);
 
 From decompiled assets ([go-mclib/mcsrc](https://github.com/go-mclib/mcsrc), checked out as `../mcsrc` relative to the data module root):
 
 - `en_us.json`: English translations for all translation keys (items, blocks, UI, etc.);
 - Synchronized registry entries, block/item tags, recipes and enchantments;
-- Contextual integer/float providers and their predicates, including nested resource paths.
+- Contextual integer/float providers and their predicates, including nested resource paths;
+- the worldgen datapack (`data/minecraft/worldgen/**`, compacted) and structure templates (`data/minecraft/structure/**.nbt`), copied to `worldgen/datapack` for the `worldgen` package's embed.

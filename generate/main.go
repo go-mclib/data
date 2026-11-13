@@ -69,6 +69,7 @@ func main() {
 	generateEnchantments(filepath.Join(datapackDir, "enchantment"), filepath.Join(outDir, "enchantments", "enchantments_gen.go"))
 	generatePotions(filepath.Join(mcdumpDir, "potions.json"), filepath.Join(outDir, "items", "potions_gen.go"))
 	generateAdvancements(filepath.Join(datapackDir, "advancement"), filepath.Join(outDir, "advancements", "advancements_gen.go"))
+	generateWorldgen(datapackDir, mcdumpDir, filepath.Join(outDir, "worldgen", "datapack"))
 
 	// fail loudly if any scraper produced implausibly few entries
 	reportSanityChecks()

@@ -126,10 +126,40 @@ public final class Dump {
 		write(out, "effects.json", effects());
 		write(out, "items.json", items());
 		write(out, "registry_network.json", registryNetwork(world));
+		write(out, "parameter_lists.json", parameterLists());
 
 		System.out.println("[mcdump] dump written to " + out.toAbsolutePath());
 	}
 
+	// parameterLists resolves every MultiNoiseBiomeSourceParameterList preset
+	// (OverworldBiomeBuilder for the overworld) to its Climate.ParameterList:
+	// entries in list order, each parameter as quantized [min, max] longs.
+	private static JsonObject parameterLists() {
+		final JsonObject result = new JsonObject();
+		final var presets = net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList.knownPresets();
+		final var ids = new java.util.ArrayList<>(presets.keySet());
+		ids.sort(java.util.Comparator.comparing(p -> p.id().toString()));
+		for (final var preset : ids) {
+			final JsonArray entries = new JsonArray();
+			for (final var pair : presets.get(preset).values()) {
+				final var point = pair.getFirst();
+				final JsonObject entry = new JsonObject();
+				entry.addProperty("biome", pair.getSecond().identifier().toString());
+				final JsonArray parameters = new JsonArray();
+				for (final var parameter : List.of(point.temperature(), point.humidity(), point.continentalness(), point.erosion(), point.depth(), point.weirdness())) {
+					final JsonArray span = new JsonArray();
+					span.add(parameter.min());
+					span.add(parameter.max());
+					parameters.add(span);
+				}
+				entry.add("parameters", parameters);
+				entry.addProperty("offset", point.offset());
+				entries.add(entry);
+			}
+			result.add(preset.id().toString(), entries);
+		}
+		return result;
+	}
 
 	private static JsonObject potions() {
 		final JsonObject result = new JsonObject();
