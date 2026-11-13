@@ -34,11 +34,34 @@ func init() {
 // DefaultComponents returns the default components for an item, or nil if not found.
 // The result is shared and must not be modified; Clone it first.
 func DefaultComponents(itemID int32) *Components {
+	loadDefaultPassthrough()
 	if load := defaultPotDecorationLoaders[itemID]; load != nil {
 		load()
 	}
 	return defaultComponents[itemID]
 }
+
+// loadDefaultPassthrough gives the prototypes the default values of their
+// passthrough components (those without a typed field), from the
+// components' network encoding, so a stack holding the default value has
+// no patch entry for it.
+var loadDefaultPassthrough = sync.OnceFunc(func() {
+	for itemID, components := range defaultComponentWire {
+		defaults := defaultComponents[itemID]
+		if defaults == nil {
+			continue
+		}
+		for id, value := range components {
+			codec, ok := componentCodecs[id].(*passthroughCodec)
+			if !ok {
+				continue
+			}
+			if _, present := defaults.rawPassthrough[id]; !present {
+				_ = codec.Apply(defaults, defaultComponentWireValues[value])
+			}
+		}
+	}
+})
 
 // MaxStackSize returns an item's stack limit from its default components
 // (64 when the item is unknown).

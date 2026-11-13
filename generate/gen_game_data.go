@@ -37,6 +37,11 @@ func generateCraftingRemainders(mcdumpPath string, registries map[string]Registr
 		}
 		return entry.ProtocolID
 	}
+	for name, item := range items {
+		if item.CraftingRemainder == "" {
+			delete(items, name)
+		}
+	}
 	checkMinCount("crafting remainders", len(items), 3)
 
 	var sb strings.Builder

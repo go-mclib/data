@@ -13,6 +13,7 @@ import net.minecraft.core.LayeredRegistryAccess;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponentInitializers;
+import net.minecraft.core.component.TypedDataComponent;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -130,7 +131,7 @@ public final class Dump {
 		write(out, "registries.json", registries());
 		write(out, "potions.json", potions());
 		write(out, "effects.json", effects());
-		write(out, "items.json", items());
+		write(out, "items.json", items(world));
 		write(out, "registry_network.json", registryNetwork(world));
 		write(out, "parameter_lists.json", parameterLists());
 
@@ -191,18 +192,33 @@ public final class Dump {
 	}
 
 	// items: the crafting remainder of every item that leaves one behind.
-	private static JsonObject items() {
+	// items: the crafting remainder and every prototype component as its
+	// network encoding (DataComponentType.streamCodec), so components the
+	// generator has no typed literal for keep their exact default value
+	private static JsonObject items(final RegistryAccess world) {
 		final JsonObject result = new JsonObject();
 		for (final Item item : sortedByKey(BuiltInRegistries.ITEM)) {
-			final var remainder = item.getCraftingRemainder();
-			if (remainder == null) {
-				continue;
-			}
 			final JsonObject obj = new JsonObject();
-			obj.addProperty("craftingRemainder", BuiltInRegistries.ITEM.getKey(remainder.item().value()).toString());
+			final var remainder = item.getCraftingRemainder();
+			if (remainder != null) {
+				obj.addProperty("craftingRemainder", BuiltInRegistries.ITEM.getKey(remainder.item().value()).toString());
+			}
+			final JsonObject wire = new JsonObject();
+			for (final TypedDataComponent<?> component : item.components()) {
+				wire.addProperty(BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(component.type()).toString(), HexFormat.of().formatHex(componentWire(component, world)));
+			}
+			obj.add("componentWire", wire);
 			result.add(BuiltInRegistries.ITEM.getKey(item).toString(), obj);
 		}
 		return result;
+	}
+
+	private static <T> byte[] componentWire(final TypedDataComponent<T> component, final RegistryAccess access) {
+		final RegistryFriendlyByteBuf buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), access);
+		component.type().streamCodec().encode(buf, component.value());
+		final byte[] bytes = new byte[buf.readableBytes()];
+		buf.readBytes(bytes);
+		return bytes;
 	}
 
 	// blocks: every state's palette id, properties, collision shape (deduped into

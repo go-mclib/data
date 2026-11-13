@@ -67,6 +67,7 @@ func main() {
 	generateBlockSupport(&blockDump, blockStates, filepath.Join(outDir, "blocks", "block_support_gen.go"))
 	generateMobEffectColors(filepath.Join(mcdumpDir, "effects.json"), filepath.Join(outDir, "registries", "mob_effect_colors_gen.go"))
 	generateCraftingRemainders(filepath.Join(mcdumpDir, "items.json"), registries, filepath.Join(outDir, "items", "crafting_remainders_gen.go"))
+	generateDefaultComponentWire(filepath.Join(mcdumpDir, "items.json"), filepath.Join(baseDir, "component_metadata.include.json"), registries, filepath.Join(outDir, "items", "default_component_wire_gen.go"))
 	generateRecipes(filepath.Join(datapackDir, "recipe"), filepath.Join(outDir, "recipes", "recipes_gen.go"))
 	generateEnchantments(filepath.Join(datapackDir, "enchantment"), filepath.Join(outDir, "enchantments", "enchantments_gen.go"))
 	generatePotions(filepath.Join(mcdumpDir, "potions.json"), filepath.Join(outDir, "items", "potions_gen.go"))

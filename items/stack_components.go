@@ -241,6 +241,38 @@ func withComponent(s ns.Slot, id int32, data []byte) ns.Slot {
 	return out
 }
 
+var bannerPatterns = registries.SynchronizedEntries["minecraft:banner_pattern"]
+
+// StackProvidesBannerPatterns returns the banner patterns a stack's
+// provides_banner_patterns component offers, tags expanded in tag order;
+// ok is false when the stack has no such component.
+func StackProvidesBannerPatterns(slot ns.Slot) (patterns []string, ok bool) {
+	data, added, removed := patchedComponent(slot, ComponentProvidesBannerPatterns)
+	if removed || slot.IsEmpty() {
+		return nil, false
+	}
+	var entries []string
+	switch defaults := DefaultComponents(int32(slot.ItemID)); {
+	case added:
+		var err error
+		if entries, err = readHolderSet(ns.NewReader(data), "banner pattern", bannerPatterns.ByID); err != nil {
+			return nil, false
+		}
+	case defaults != nil && defaults.ProvidesBannerPatterns != "":
+		entries = []string{defaults.ProvidesBannerPatterns}
+	default:
+		return nil, false
+	}
+	for _, entry := range entries {
+		if tag, isTag := strings.CutPrefix(entry, "#"); isTag {
+			patterns = append(patterns, registries.TagData["minecraft:banner_pattern"][tag]...)
+		} else {
+			patterns = append(patterns, entry)
+		}
+	}
+	return patterns, true
+}
+
 // slotDamageResistantTypes returns the effective damage-resistant holder set.
 func slotDamageResistantTypes(slot ns.Slot) []string {
 	data, added, removed := patchedComponent(slot, ComponentDamageResistant)
