@@ -39,6 +39,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityAttachment;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
@@ -58,6 +59,7 @@ import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.io.ByteArrayOutputStream;
@@ -127,6 +129,7 @@ public final class Dump {
 
 		System.out.println("[mcdump] dump written to " + out.toAbsolutePath());
 	}
+
 
 	private static JsonObject potions() {
 		final JsonObject result = new JsonObject();
@@ -315,10 +318,31 @@ public final class Dump {
 			obj.addProperty("steppedInterpolation", steppedInterpolation(classes.get(type)));
 			// EntityType.getDefaultLootTable; "" for noLootTable types
 			obj.addProperty("lootTable", type.getDefaultLootTable().map(k -> k.identifier().toString()).orElse(""));
+			// EntityType.canSerialize (false for noSave types)
+			obj.addProperty("canSerialize", type.canSerialize());
+			obj.add("passengerAttachments", attachmentPoints(dim, EntityAttachment.PASSENGER));
+			obj.add("vehicleAttachments", attachmentPoints(dim, EntityAttachment.VEHICLE));
 			obj.add("metadataDefaults", metadataDefaults(classes.get(type), access));
 			root.add(BuiltInRegistries.ENTITY_TYPE.getKey(type).toString(), obj);
 		}
 		return root;
+	}
+
+	// attachmentPoints are the unrotated EntityAttachments points of one
+	// attachment kind (the fallback point when the type defines none).
+	private static JsonArray attachmentPoints(final EntityDimensions dim, final EntityAttachment attachment) {
+		final JsonArray points = new JsonArray();
+		for (int i = 0; ; i++) {
+			final Vec3 point = dim.attachments().getNullable(attachment, i, 0.0F);
+			if (point == null) {
+				return points;
+			}
+			final JsonArray xyz = new JsonArray();
+			xyz.add(round(point.x));
+			xyz.add(round(point.y));
+			xyz.add(round(point.z));
+			points.add(xyz);
+		}
 	}
 
 	// steppedInterpolation reports entities whose createInterpolationHandler is

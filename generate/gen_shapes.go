@@ -43,6 +43,7 @@ type mcdumpBlock struct {
 	PropertyKinds   map[string]string `json:"propertyKinds"`
 	HasBlockEntity  bool              `json:"hasBlockEntity"`
 	BlockEntityType string            `json:"blockEntityType"` // "" without one
+	LootTable       string            `json:"lootTable"`       // "" for noLootTable blocks
 }
 
 // mcdumpBlocks is mcdump/blocks.json, loaded once and shared by the block
