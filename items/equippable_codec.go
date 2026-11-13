@@ -9,7 +9,9 @@ import (
 	ns "github.com/go-mclib/protocol/javaproto/wire"
 )
 
-var equipmentSlots = []string{"mainhand", "offhand", "feet", "legs", "chest", "head", "body", "saddle"}
+// equipmentSlots are EquipmentSlot's names indexed by their network id
+// (EquipmentSlot.STREAM_CODEC maps id, not ordinal).
+var equipmentSlots = []string{"mainhand", "feet", "legs", "chest", "head", "offhand", "body", "saddle"}
 
 func readEquippable(buf *ns.PacketBuffer) (*Equippable, error) {
 	slotID, err := buf.ReadVarInt()
@@ -17,7 +19,7 @@ func readEquippable(buf *ns.PacketBuffer) (*Equippable, error) {
 		return nil, err
 	}
 	if slotID < 0 || int(slotID) >= len(equipmentSlots) {
-		return nil, fmt.Errorf("unknown equipment slot %d", slotID)
+		slotID = 0 // ByIdMap.OutOfBoundsStrategy.ZERO
 	}
 	equipSound, err := readSoundHolder(buf)
 	if err != nil {

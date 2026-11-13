@@ -1593,3 +1593,29 @@ func TestApplyNBTComponentsAcceptsJSONDerivedLists(t *testing.T) {
 		t.Fatalf("lore = %#v", lore)
 	}
 }
+
+// EquipmentSlot.STREAM_CODEC writes the slot's id (feet 1, offhand 5), not
+// its ordinal.
+func TestEquippableWireSlotIDs(t *testing.T) {
+	for slot, id := range map[string]byte{"mainhand": 0, "feet": 1, "legs": 2, "chest": 3, "head": 4, "offhand": 5, "body": 6, "saddle": 7} {
+		stack := items.NewStack(items.ID("minecraft:stone"), 1)
+		stack.Components.Equippable = &items.Equippable{Slot: slot}
+		encoded, err := stack.ToSlot()
+		if err != nil {
+			t.Fatalf("ToSlot: %v", err)
+		}
+		var raw []byte
+		for _, c := range encoded.Components.Add {
+			if c.ID == items.ComponentEquippable {
+				raw = c.Data
+			}
+		}
+		if len(raw) == 0 || raw[0] != id {
+			t.Fatalf("%s encodes as %x, want id %d first", slot, raw, id)
+		}
+		decoded, err := items.FromSlot(encoded)
+		if err != nil || decoded.Components.Equippable.Slot != slot {
+			t.Fatalf("%s decodes as %+v, %v", slot, decoded.Components.Equippable, err)
+		}
+	}
+}
