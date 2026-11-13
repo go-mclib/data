@@ -4416,7 +4416,9 @@ var defaultComponents = map[int32]*Components{
 		RepairCost:          0,
 		Repairable:          &Repairable{Items: "#minecraft:copper_tool_materials"},
 		UseEffects:          &UseEffects{CanSprint: true, InteractVibrations: false, SpeedMultiplier: 1},
-		Weapon:              &Weapon{},
+		Weapon: &Weapon{
+			ItemDamagePerAttack: 1,
+		},
 	},
 	1030: { // minecraft:copper_sword
 		AttackAnimation: &SwingAnimation{Type: 1, Duration: 6},
@@ -4444,7 +4446,9 @@ var defaultComponents = map[int32]*Components{
 			},
 		},
 		UseEffects: &UseEffects{CanSprint: false, InteractVibrations: true, SpeedMultiplier: 0.2},
-		Weapon:     &Weapon{},
+		Weapon: &Weapon{
+			ItemDamagePerAttack: 1,
+		},
 	},
 	440: { // minecraft:copper_torch
 		AttackAnimation:   &SwingAnimation{Type: 1, Duration: 6},
@@ -6231,7 +6235,9 @@ var defaultComponents = map[int32]*Components{
 		RepairCost:          0,
 		Repairable:          &Repairable{Items: "#minecraft:diamond_tool_materials"},
 		UseEffects:          &UseEffects{CanSprint: true, InteractVibrations: false, SpeedMultiplier: 1},
-		Weapon:              &Weapon{},
+		Weapon: &Weapon{
+			ItemDamagePerAttack: 1,
+		},
 	},
 	1050: { // minecraft:diamond_sword
 		AttackAnimation: &SwingAnimation{Type: 1, Duration: 6},
@@ -6259,7 +6265,9 @@ var defaultComponents = map[int32]*Components{
 			},
 		},
 		UseEffects: &UseEffects{CanSprint: false, InteractVibrations: true, SpeedMultiplier: 0.2},
-		Weapon:     &Weapon{},
+		Weapon: &Weapon{
+			ItemDamagePerAttack: 1,
+		},
 	},
 	4: { // minecraft:diorite
 		AttackAnimation:   &SwingAnimation{Type: 1, Duration: 6},
@@ -7917,7 +7925,9 @@ var defaultComponents = map[int32]*Components{
 		RepairCost:          0,
 		Repairable:          &Repairable{Items: "#minecraft:gold_tool_materials"},
 		UseEffects:          &UseEffects{CanSprint: true, InteractVibrations: false, SpeedMultiplier: 1},
-		Weapon:              &Weapon{},
+		Weapon: &Weapon{
+			ItemDamagePerAttack: 1,
+		},
 	},
 	1040: { // minecraft:golden_sword
 		AttackAnimation: &SwingAnimation{Type: 1, Duration: 6},
@@ -7945,7 +7955,9 @@ var defaultComponents = map[int32]*Components{
 			},
 		},
 		UseEffects: &UseEffects{CanSprint: false, InteractVibrations: true, SpeedMultiplier: 0.2},
-		Weapon:     &Weapon{},
+		Weapon: &Weapon{
+			ItemDamagePerAttack: 1,
+		},
 	},
 	2: { // minecraft:granite
 		AttackAnimation:   &SwingAnimation{Type: 1, Duration: 6},
@@ -9250,7 +9262,9 @@ var defaultComponents = map[int32]*Components{
 		RepairCost:          0,
 		Repairable:          &Repairable{Items: "#minecraft:iron_tool_materials"},
 		UseEffects:          &UseEffects{CanSprint: true, InteractVibrations: false, SpeedMultiplier: 1},
-		Weapon:              &Weapon{},
+		Weapon: &Weapon{
+			ItemDamagePerAttack: 1,
+		},
 	},
 	1045: { // minecraft:iron_sword
 		AttackAnimation: &SwingAnimation{Type: 1, Duration: 6},
@@ -9278,7 +9292,9 @@ var defaultComponents = map[int32]*Components{
 			},
 		},
 		UseEffects: &UseEffects{CanSprint: false, InteractVibrations: true, SpeedMultiplier: 0.2},
-		Weapon:     &Weapon{},
+		Weapon: &Weapon{
+			ItemDamagePerAttack: 1,
+		},
 	},
 	910: { // minecraft:iron_trapdoor
 		AttackAnimation:   &SwingAnimation{Type: 1, Duration: 6},
@@ -10695,7 +10711,9 @@ var defaultComponents = map[int32]*Components{
 			DefaultMiningSpeed: 1, DamagePerBlock: 2, CanDestroyBlocksInCreative: false,
 		},
 		UseEffects: &UseEffects{CanSprint: false, InteractVibrations: true, SpeedMultiplier: 0.2},
-		Weapon:     &Weapon{},
+		Weapon: &Weapon{
+			ItemDamagePerAttack: 1,
+		},
 	},
 	1419: { // minecraft:magenta_banner
 		AttackAnimation:   &SwingAnimation{Type: 1, Duration: 6},
@@ -12380,7 +12398,9 @@ var defaultComponents = map[int32]*Components{
 		RepairCost:          0,
 		Repairable:          &Repairable{Items: "#minecraft:netherite_tool_materials"},
 		UseEffects:          &UseEffects{CanSprint: true, InteractVibrations: false, SpeedMultiplier: 1},
-		Weapon:              &Weapon{},
+		Weapon: &Weapon{
+			ItemDamagePerAttack: 1,
+		},
 	},
 	1055: { // minecraft:netherite_sword
 		AttackAnimation: &SwingAnimation{Type: 1, Duration: 6},
@@ -12409,7 +12429,9 @@ var defaultComponents = map[int32]*Components{
 			},
 		},
 		UseEffects: &UseEffects{CanSprint: false, InteractVibrations: true, SpeedMultiplier: 0.2},
-		Weapon:     &Weapon{},
+		Weapon: &Weapon{
+			ItemDamagePerAttack: 1,
+		},
 	},
 	1579: { // minecraft:netherite_upgrade_smithing_template
 		AttackAnimation:   &SwingAnimation{Type: 1, Duration: 6},
@@ -17749,7 +17771,9 @@ var defaultComponents = map[int32]*Components{
 		RepairCost:          0,
 		Repairable:          &Repairable{Items: "#minecraft:stone_tool_materials"},
 		UseEffects:          &UseEffects{CanSprint: true, InteractVibrations: false, SpeedMultiplier: 1},
-		Weapon:              &Weapon{},
+		Weapon: &Weapon{
+			ItemDamagePerAttack: 1,
+		},
 	},
 	794: { // minecraft:stone_stairs
 		AttackAnimation:   &SwingAnimation{Type: 1, Duration: 6},
@@ -17788,7 +17812,9 @@ var defaultComponents = map[int32]*Components{
 			},
 		},
 		UseEffects: &UseEffects{CanSprint: false, InteractVibrations: true, SpeedMultiplier: 0.2},
-		Weapon:     &Weapon{},
+		Weapon: &Weapon{
+			ItemDamagePerAttack: 1,
+		},
 	},
 	1513: { // minecraft:stonecutter
 		AttackAnimation:   &SwingAnimation{Type: 1, Duration: 6},
@@ -18680,7 +18706,9 @@ var defaultComponents = map[int32]*Components{
 			DefaultMiningSpeed: 1, DamagePerBlock: 2, CanDestroyBlocksInCreative: false,
 		},
 		UseEffects: &UseEffects{CanSprint: false, InteractVibrations: true, SpeedMultiplier: 0.2},
-		Weapon:     &Weapon{},
+		Weapon: &Weapon{
+			ItemDamagePerAttack: 1,
+		},
 	},
 	851: { // minecraft:tripwire_hook
 		AttackAnimation:   &SwingAnimation{Type: 1, Duration: 6},
@@ -20720,7 +20748,9 @@ var defaultComponents = map[int32]*Components{
 		RepairCost:          0,
 		Repairable:          &Repairable{Items: "#minecraft:wooden_tool_materials"},
 		UseEffects:          &UseEffects{CanSprint: true, InteractVibrations: false, SpeedMultiplier: 1},
-		Weapon:              &Weapon{},
+		Weapon: &Weapon{
+			ItemDamagePerAttack: 1,
+		},
 	},
 	1025: { // minecraft:wooden_sword
 		AttackAnimation: &SwingAnimation{Type: 1, Duration: 6},
@@ -20749,7 +20779,9 @@ var defaultComponents = map[int32]*Components{
 			},
 		},
 		UseEffects: &UseEffects{CanSprint: false, InteractVibrations: true, SpeedMultiplier: 0.2},
-		Weapon:     &Weapon{},
+		Weapon: &Weapon{
+			ItemDamagePerAttack: 1,
+		},
 	},
 	1240: { // minecraft:woodland_mansion_map
 		AttackAnimation:   &SwingAnimation{Type: 1, Duration: 6},

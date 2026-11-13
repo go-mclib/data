@@ -397,9 +397,11 @@ func writeWeaponLiteral(sb *strings.Builder, indent, field string, value any) {
 	if d, ok := m["disable_blocking_for_seconds"].(float64); ok {
 		fmt.Fprintf(sb, "%s\tDisableBlockingForSeconds: %v,\n", indent, d)
 	}
+	damagePerAttack := int32(1) // Weapon.CODEC's item_damage_per_attack default
 	if i, ok := m["item_damage_per_attack"].(float64); ok {
-		fmt.Fprintf(sb, "%s\tItemDamagePerAttack: %d,\n", indent, int32(i))
+		damagePerAttack = int32(i)
 	}
+	fmt.Fprintf(sb, "%s\tItemDamagePerAttack: %d,\n", indent, damagePerAttack)
 	fmt.Fprintf(sb, "%s},\n", indent)
 }
 
