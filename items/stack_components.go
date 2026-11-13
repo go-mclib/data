@@ -79,8 +79,12 @@ func patchedVarInt(s ns.Slot, id int32) int32 {
 // StackDamage reads the stack's damage component (0 when absent).
 func StackDamage(s ns.Slot) int32 { return patchedVarInt(s, ComponentDamage) }
 
-// WithStackDamage copies the stack with the damage component replaced.
+// WithStackDamage copies the stack with the damage component replaced; the
+// item's default damage leaves no patch entry (PatchedDataComponentMap.set).
 func WithStackDamage(s ns.Slot, dmg int32) ns.Slot {
+	if defaults := DefaultComponents(int32(s.ItemID)); defaults != nil && defaults.MaxDamage > 0 && dmg == defaults.Damage {
+		return withComponent(s, ComponentDamage, nil)
+	}
 	buf := ns.NewWriter()
 	buf.WriteVarInt(ns.VarInt(dmg))
 	return withComponent(s, ComponentDamage, buf.Bytes())
@@ -89,11 +93,33 @@ func WithStackDamage(s ns.Slot, dmg int32) ns.Slot {
 // StackRepairCost reads the stack's prior-work penalty.
 func StackRepairCost(s ns.Slot) int32 { return patchedVarInt(s, ComponentRepairCost) }
 
-// WithStackRepairCost copies the stack with its prior-work penalty replaced.
+// WithStackRepairCost copies the stack with its prior-work penalty replaced;
+// the item's default cost leaves no patch entry (PatchedDataComponentMap.set).
 func WithStackRepairCost(s ns.Slot, cost int32) ns.Slot {
+	if defaults := DefaultComponents(int32(s.ItemID)); defaults != nil && cost == defaults.RepairCost {
+		return withComponent(s, ComponentRepairCost, nil)
+	}
 	buf := ns.NewWriter()
 	buf.WriteVarInt(ns.VarInt(cost))
 	return withComponent(s, ComponentRepairCost, buf.Bytes())
+}
+
+// IncreasedRepairCost is AnvilMenu.calculateIncreasedRepairCost: each
+// anvil use (or remaining grindstone enchantment) doubles the prior-work
+// penalty plus one, capped at the int range.
+func IncreasedRepairCost(cost int32) int32 {
+	return int32(min(int64(cost)*2+1, int64(1<<31-1)))
+}
+
+// WithStackMaxDamage copies the stack with its max damage replaced; the
+// item's default leaves no patch entry (PatchedDataComponentMap.set).
+func WithStackMaxDamage(s ns.Slot, maxDamage int32) ns.Slot {
+	if defaults := DefaultComponents(int32(s.ItemID)); defaults != nil && maxDamage == defaults.MaxDamage {
+		return withComponent(s, ComponentMaxDamage, nil)
+	}
+	buf := ns.NewWriter()
+	buf.WriteVarInt(ns.VarInt(maxDamage))
+	return withComponent(s, ComponentMaxDamage, buf.Bytes())
 }
 
 // StackRepairableWith reports whether material matches the stack's effective repairable component.
