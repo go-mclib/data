@@ -105,16 +105,16 @@ func generateRecipes(recipeDir, outPath string) {
 		switch r.Type {
 		case "minecraft:crafting_shaped":
 			w, h, cells := shapedCells(r)
-			fmt.Fprintf(&shaped, "\t{%s, Width: %d, Height: %d, Cells: %s, Result: %q, Count: %d},\n",
-				info, w, h, ingredientsLiteral(cells), res.ID, res.Count)
+			fmt.Fprintf(&shaped, "\t{%s, Width: %d, Height: %d, Cells: %s, Result: %q, Count: %d%s},\n",
+				info, w, h, ingredientsLiteral(cells), res.ID, res.Count, resultComponentsField(res))
 			nShaped++
 		case "minecraft:crafting_shapeless":
 			cells := make([]ingredient, 0, len(r.Ingredients))
 			for _, ing := range r.Ingredients {
 				cells = append(cells, parseIngredient(ing))
 			}
-			fmt.Fprintf(&shapeless, "\t{%s, Ingredients: %s, Result: %q, Count: %d},\n",
-				info, ingredientsLiteral(cells), res.ID, res.Count)
+			fmt.Fprintf(&shapeless, "\t{%s, Ingredients: %s, Result: %q, Count: %d%s},\n",
+				info, ingredientsLiteral(cells), res.ID, res.Count, resultComponentsField(res))
 			nShapeless++
 		case "minecraft:crafting_dye":
 			fmt.Fprintf(&dye, "\t{%s, Target: %s, Dye: %s, Result: %q},\n",
@@ -377,4 +377,13 @@ func recipeJSONLiteral(v any) string {
 	default:
 		panic(fmt.Sprintf("unsupported recipe JSON value %T", v))
 	}
+}
+
+// resultComponentsField is the ", Components: ..." field of a crafting
+// result with a component patch (suspicious stews), empty otherwise.
+func resultComponentsField(res recipeResult) string {
+	if len(res.Components) == 0 {
+		return ""
+	}
+	return ", Components: " + recipeJSONLiteral(res.Components)
 }

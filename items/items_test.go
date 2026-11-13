@@ -257,7 +257,7 @@ func TestFireworksComponentsRoundTrip(t *testing.T) {
 	if decoded.Components.Fireworks == nil || decoded.Components.Fireworks.FlightDuration != 3 || len(decoded.Components.FireworkExplosions) != 1 || decoded.Components.FireworkExplosions[0].Shape != 2 {
 		t.Fatalf("fireworks = %+v/%+v", decoded.Components.Fireworks, decoded.Components.FireworkExplosions)
 	}
-	if got := items.ComponentsToNBT(restored).GetCompound("minecraft:fireworks").GetInt("flight_duration"); got != 3 {
+	if got := items.ComponentsToNBT(restored).GetCompound("minecraft:fireworks").GetByte("flight_duration"); got != 3 {
 		t.Fatalf("firework flight NBT = %d", got)
 	}
 }

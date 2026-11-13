@@ -23,6 +23,8 @@ type Shaped struct {
 	Cells         []Ingredient
 	Result        string
 	Count         int
+	// Components is the result's persisted component patch (nil: none).
+	Components map[string]any
 }
 
 // Shapeless is an order-independent crafting recipe.
@@ -31,6 +33,8 @@ type Shapeless struct {
 	Ingredients []Ingredient
 	Result      string
 	Count       int
+	// Components is the result's persisted component patch (nil: none).
+	Components map[string]any
 }
 
 // Dye is a component-aware shapeless dyeing recipe.

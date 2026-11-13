@@ -1332,15 +1332,24 @@ func bannerPatternsFromNBT(value nbt.Tag) (*[]BannerPatternLayer, error) {
 	return &layers, nil
 }
 
+// fireworksNBT is Fireworks.CODEC: flight_duration is an UNSIGNED_BYTE, and
+// both fields are optional (0 and no explosions are omitted).
 func fireworksNBT(c *Components) nbt.Tag {
 	if c.Fireworks == nil {
 		return nil
 	}
-	explosions := nbt.List{ElementType: nbt.TagCompound}
-	for _, explosion := range c.FireworkExplosions {
-		explosions.Elements = append(explosions.Elements, fireworkExplosionNBT(explosion))
+	compound := nbt.Compound{}
+	if c.Fireworks.FlightDuration != 0 {
+		compound["flight_duration"] = nbt.Byte(int8(c.Fireworks.FlightDuration))
 	}
-	return nbt.Compound{"flight_duration": nbt.Int(c.Fireworks.FlightDuration), "explosions": explosions}
+	if len(c.FireworkExplosions) > 0 {
+		explosions := nbt.List{ElementType: nbt.TagCompound}
+		for _, explosion := range c.FireworkExplosions {
+			explosions.Elements = append(explosions.Elements, fireworkExplosionNBT(explosion))
+		}
+		compound["explosions"] = explosions
+	}
+	return compound
 }
 
 func fireworksFromNBT(c *Components, value nbt.Tag) error {
@@ -2457,12 +2466,49 @@ func intValue(value nbt.Tag) int32 {
 
 var fireworkShapeNames = [5]string{"small_ball", "large_ball", "star", "creeper", "burst"}
 
+// fireworkExplosionNBT is FireworkExplosion.CODEC: colors are INT lists
+// (ListTag), and empty lists and false flags are omitted (optional fields).
 func fireworkExplosionNBT(explosion FireworkExplosion) nbt.Compound {
-	return nbt.Compound{
-		"shape": nbt.String(fireworkShapeNames[explosion.Shape]), "colors": nbt.IntArray(explosion.Colors),
-		"fade_colors": nbt.IntArray(explosion.FadeColors), "has_trail": nbtBool(explosion.HasTrail),
-		"has_twinkle": nbtBool(explosion.HasTwinkle),
+	compound := nbt.Compound{"shape": nbt.String(fireworkShapeNames[explosion.Shape])}
+	for key, colors := range map[string][]int32{"colors": explosion.Colors, "fade_colors": explosion.FadeColors} {
+		if len(colors) == 0 {
+			continue
+		}
+		list := nbt.List{ElementType: nbt.TagInt}
+		for _, color := range colors {
+			list.Elements = append(list.Elements, nbt.Int(color))
+		}
+		compound[key] = list
 	}
+	if explosion.HasTrail {
+		compound["has_trail"] = nbtBool(true)
+	}
+	if explosion.HasTwinkle {
+		compound["has_twinkle"] = nbtBool(true)
+	}
+	return compound
+}
+
+// fireworkColorsFromNBT decodes a COLOR_LIST_CODEC value (an int list or an
+// int array).
+func fireworkColorsFromNBT(value nbt.Tag, key string) ([]int32, error) {
+	switch value := value.(type) {
+	case nil:
+		return nil, nil
+	case nbt.IntArray:
+		return slices.Clone([]int32(value)), nil
+	case nbt.List:
+		colors := make([]int32, 0, len(value.Elements))
+		for _, element := range value.Elements {
+			color, ok := element.(nbt.Int)
+			if !ok {
+				return nil, fmt.Errorf("firework %s must be ints", key)
+			}
+			colors = append(colors, int32(color))
+		}
+		return colors, nil
+	}
+	return nil, fmt.Errorf("firework %s must be an int list", key)
 }
 
 func fireworkExplosionFromNBT(value nbt.Tag) (FireworkExplosion, error) {
@@ -2474,19 +2520,19 @@ func fireworkExplosionFromNBT(value nbt.Tag) (FireworkExplosion, error) {
 	if shape < 0 {
 		return FireworkExplosion{}, fmt.Errorf("unknown firework shape %q", compound.GetString("shape"))
 	}
-	colors, ok := compound["colors"].(nbt.IntArray)
-	if !ok && compound["colors"] != nil {
-		return FireworkExplosion{}, fmt.Errorf("firework colors must be an int array")
+	colors, err := fireworkColorsFromNBT(compound["colors"], "colors")
+	if err != nil {
+		return FireworkExplosion{}, err
 	}
-	fadeColors, ok := compound["fade_colors"].(nbt.IntArray)
-	if !ok && compound["fade_colors"] != nil {
-		return FireworkExplosion{}, fmt.Errorf("firework fade_colors must be an int array")
+	fadeColors, err := fireworkColorsFromNBT(compound["fade_colors"], "fade_colors")
+	if err != nil {
+		return FireworkExplosion{}, err
 	}
 	if len(colors) > 256 || len(fadeColors) > 256 {
 		return FireworkExplosion{}, fmt.Errorf("too many firework colors")
 	}
 	return FireworkExplosion{
-		Shape: shape, Colors: slices.Clone([]int32(colors)), FadeColors: slices.Clone([]int32(fadeColors)),
+		Shape: shape, Colors: colors, FadeColors: fadeColors,
 		HasTrail: compound.GetByte("has_trail") != 0, HasTwinkle: compound.GetByte("has_twinkle") != 0,
 	}, nil
 }

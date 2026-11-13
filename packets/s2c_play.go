@@ -2524,7 +2524,7 @@ func (p *S2CPongResponsePlay) Write(buf *ns.PacketBuffer) error {
 // https://minecraft.wiki/w/Java_Edition_protocol/Packets#Place_Ghost_Recipe
 type S2CPlaceGhostRecipe struct {
 	WindowID      ns.VarInt
-	RecipeDisplay ns.ByteArray // rest of the packet body, undecoded
+	RecipeDisplay RecipeDisplay
 }
 
 func (p *S2CPlaceGhostRecipe) Read(buf *ns.PacketBuffer) error {
@@ -2532,15 +2532,14 @@ func (p *S2CPlaceGhostRecipe) Read(buf *ns.PacketBuffer) error {
 	if p.WindowID, err = buf.ReadVarInt(); err != nil {
 		return err
 	}
-	p.RecipeDisplay, err = buf.ReadRemaining()
-	return err
+	return p.RecipeDisplay.read(buf)
 }
 
 func (p *S2CPlaceGhostRecipe) Write(buf *ns.PacketBuffer) error {
 	if err := buf.WriteVarInt(p.WindowID); err != nil {
 		return err
 	}
-	return buf.WriteFixedByteArray(p.RecipeDisplay)
+	return p.RecipeDisplay.write(buf)
 }
 
 // S2CPlayerAbilities represents "Player Abilities (clientbound)".
