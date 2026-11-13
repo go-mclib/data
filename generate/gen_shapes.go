@@ -20,6 +20,8 @@ type mcdumpState struct {
 	BlocksFluidFlow     bool  `json:"blocksFluidFlow"`
 	LargeCollisionShape bool  `json:"largeCollisionShape"`
 	Suffocating         bool  `json:"suffocating"`
+	Solid               bool  `json:"solid"`
+	SolidRender         bool  `json:"solidRender"`
 	SturdyFaces         uint8 `json:"sturdyFaces"`
 	FluidKind           uint8 `json:"fluidKind"`
 	FluidAmount         uint8 `json:"fluidAmount"`
@@ -36,6 +38,11 @@ type mcdumpBlock struct {
 	RequiresTool bool          `json:"requiresTool"`
 	Friction     float64       `json:"friction"`
 	States       []mcdumpState `json:"states"`
+	// PropertyKinds maps each state property to "int", "bool" or "enum"
+	// (its vanilla Property subclass).
+	PropertyKinds   map[string]string `json:"propertyKinds"`
+	HasBlockEntity  bool              `json:"hasBlockEntity"`
+	BlockEntityType string            `json:"blockEntityType"` // "" without one
 }
 
 // mcdumpBlocks is mcdump/blocks.json, loaded once and shared by the block
@@ -70,6 +77,8 @@ const (
 	flagSuffocating
 	flagFullBlock
 	flagBlocksFluidFlow
+	flagSolid
+	flagSolidRender
 )
 
 const (
@@ -125,6 +134,12 @@ func generateBlockShapes(dump *mcdumpBlocks, states []mcdumpState, outPath strin
 		if s.BlocksFluidFlow {
 			flags |= flagBlocksFluidFlow
 		}
+		if s.Solid {
+			flags |= flagSolid
+		}
+		if s.SolidRender {
+			flags |= flagSolidRender
+		}
 		collisionFlags[s.ID] = flags
 		sturdyFaces[s.ID] = s.SturdyFaces
 		fluidStates[s.ID] = s.FluidKind | s.FluidAmount<<fluidAmountShift
@@ -143,6 +158,8 @@ func generateBlockShapes(dump *mcdumpBlocks, states []mcdumpState, outPath strin
 	fmt.Fprintf(&sb, "\tflagSuffocating = %d\n", flagSuffocating)
 	fmt.Fprintf(&sb, "\tflagFullBlock = %d\n", flagFullBlock)
 	fmt.Fprintf(&sb, "\tflagBlocksFluidFlow = %d\n", flagBlocksFluidFlow)
+	fmt.Fprintf(&sb, "\tflagSolid = %d\n", flagSolid)
+	fmt.Fprintf(&sb, "\tflagSolidRender = %d\n", flagSolidRender)
 	sb.WriteString(")\n\n")
 	sb.WriteString("// fluidStates layout: kind | amount<<fluidAmountShift | fluidFalling.\nconst (\n")
 	fmt.Fprintf(&sb, "\tfluidKindMask = %d\n", fluidKindMask)

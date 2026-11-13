@@ -2,6 +2,7 @@ package blocks
 
 import (
 	"slices"
+	"strconv"
 	"strings"
 )
 
@@ -168,13 +169,68 @@ func LightDampening(stateID int32) uint8 {
 type blockStateData struct {
 	BaseID     int32
 	DefaultID  int32
-	Properties []blockProperty
+	Properties []Property
 }
 
-type blockProperty struct {
+// PropertyKind is the vanilla Property subclass of a block state property.
+type PropertyKind uint8
+
+const (
+	PropertyEnum PropertyKind = iota // EnumProperty: values by serialized name
+	PropertyBool                     // BooleanProperty: "true" / "false"
+	PropertyInt                      // IntegerProperty: a contiguous int range
+)
+
+// Property is a block state property of a block's StateDefinition.
+type Property struct {
 	Name   string
-	Values []string
+	Kind   PropertyKind
+	Values []string // possible values in vanilla order (Property.getPossibleValues)
 }
+
+// Value is Property.getValue: the value named by raw, as its canonical
+// name. Integer properties parse raw like Integer.parseInt (so "+3" and
+// "07" name 3 and 7).
+func (p Property) Value(raw string) (string, bool) {
+	if p.Kind == PropertyInt {
+		v, err := strconv.ParseInt(raw, 10, 32)
+		if err != nil {
+			return "", false
+		}
+		raw = strconv.FormatInt(v, 10)
+	}
+	if slices.Contains(p.Values, raw) {
+		return raw, true
+	}
+	return "", false
+}
+
+// Properties returns a block's state properties sorted by name, as vanilla's
+// StateDefinition orders them, or nil for an unknown or single-state block.
+// The result is shared and must not be modified.
+func Properties(blockID int32) []Property {
+	if state := blockStates[blockID]; state != nil {
+		return state.Properties
+	}
+	return nil
+}
+
+// PropertyOf returns the block's property named name (StateDefinition.getProperty).
+func PropertyOf(blockID int32, name string) (Property, bool) {
+	for _, p := range Properties(blockID) {
+		if p.Name == name {
+			return p, true
+		}
+	}
+	return Property{}, false
+}
+
+// BlockEntityType returns the block entity type whose valid blocks contain
+// the block (BlockEntityType.validBlocks), or "" when it has none.
+func BlockEntityType(blockID int32) string { return blockEntityTypes[blockID] }
+
+// HasBlockEntity is BlockState.hasBlockEntity for a block's states.
+func HasBlockEntity(blockID int32) bool { return blockEntityTypes[blockID] != "" }
 
 // stateRangeEntry maps a range of state IDs to a block ID for O(log n) lookup.
 type stateRangeEntry struct {

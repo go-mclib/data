@@ -115,3 +115,12 @@ type Smithing struct {
 	Result   string
 	Pattern  string
 }
+
+// Special is a code-defined recipe (vanilla CustomRecipe: banner duplication,
+// firework crafting, map extending, item repair, decorated pots, ...). The
+// server loads it like any other recipe, but it is special: it has no
+// recipe-book display and is never learnable.
+type Special struct {
+	Name string
+	Type string
+}

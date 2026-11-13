@@ -222,9 +222,10 @@ func copyTypedComponent(buf *ns.PacketBuffer, w *ns.PacketBuffer) error {
 	return err
 }
 
-// copyComponentPredicate copies a DataComponentPredicate.Single: either a
-// predicate type with its NBT-encoded value, or a bare component type
-// (an "any value" check).
+// copyComponentPredicate copies a DataComponentPredicate.Single: an either
+// flag (true: predicate type, false: bare component type for an "any value"
+// check), the registry id, then the predicate encoded as NBT. Vanilla's
+// any-value type also writes its (unit, empty-compound) value as NBT.
 func copyComponentPredicate(buf *ns.PacketBuffer, w *ns.PacketBuffer) error {
 	predicateType, err := buf.ReadBool()
 	if err != nil {
@@ -234,10 +235,7 @@ func copyComponentPredicate(buf *ns.PacketBuffer, w *ns.PacketBuffer) error {
 	if err := w.CopyVarInt(buf); err != nil { // registry id
 		return err
 	}
-	if predicateType {
-		return copyNBT(buf, w)
-	}
-	return nil
+	return copyNBT(buf, w)
 }
 
 func readBlockPredicates(buf *ns.PacketBuffer) ([]BlockPredicate, error) {

@@ -12,9 +12,12 @@ import (
 	"github.com/go-mclib/data/registries"
 )
 
+// contextProviders decodes the registries contextual numbers read: the
+// providers and the predicates their conditions reference.
 var contextProviders = sync.OnceValue(func() map[string]map[string]any {
-	result := make(map[string]map[string]any, len(registries.ReloadableRegistryData))
-	for registry, entries := range registries.ReloadableRegistryData {
+	result := map[string]map[string]any{}
+	for _, registry := range []string{"minecraft:context_int_provider", "minecraft:context_float_provider", "minecraft:predicate"} {
+		entries := registries.ReloadableRegistryData[registry]
 		values := make(map[string]any, len(entries))
 		for name, raw := range entries {
 			var value any
@@ -51,6 +54,13 @@ func (value ResolvableFloat) Resolve(blockState int32, fallback float32) float32
 		return fallback
 	}
 	return float32(resolved)
+}
+
+// EvaluateContextNumber evaluates a context_int_provider or
+// context_float_provider value (a reference id or the decoded JSON of an
+// inline provider) against a block state; false when it cannot be evaluated.
+func EvaluateContextNumber(value any, registry string, blockState int32) (float64, bool) {
+	return contextNumber(value, registry, blockState, 0)
 }
 
 func contextResource(name string) string {

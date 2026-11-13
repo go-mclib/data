@@ -7,7 +7,10 @@ import (
 	"strings"
 )
 
-func generateBlockStates(blocks map[string]BlockJSON, registries map[string]RegistryJSON, outPath string) {
+// propertyKinds maps mcdump's property kinds to the blocks.PropertyKind constants.
+var propertyKinds = map[string]string{"enum": "PropertyEnum", "bool": "PropertyBool", "int": "PropertyInt"}
+
+func generateBlockStates(blocks map[string]BlockJSON, dump *mcdumpBlocks, registries map[string]RegistryJSON, outPath string) {
 	blockRegistry := registries["minecraft:block"]
 
 	var sb strings.Builder
@@ -47,10 +50,14 @@ func generateBlockStates(blocks map[string]BlockJSON, registries map[string]Regi
 		// vanilla keeps properties in an ImmutableSortedMap and enumerates states
 		// as their cartesian product, so the order is always alphabetical
 		if len(block.Properties) > 0 {
-			sb.WriteString("\t\tProperties: []blockProperty{\n")
+			sb.WriteString("\t\tProperties: []Property{\n")
 			for _, prop := range sortedKeys(block.Properties) {
 				values := block.Properties[prop]
-				fmt.Fprintf(&sb, "\t\t\t{%q, []string{", prop)
+				kind, ok := propertyKinds[dump.Blocks[blockName].PropertyKinds[prop]]
+				if !ok {
+					panic(fmt.Sprintf("mcdump has no property kind for %s %s", blockName, prop))
+				}
+				fmt.Fprintf(&sb, "\t\t\t{%q, %s, []string{", prop, kind)
 				for i, v := range values {
 					if i > 0 {
 						sb.WriteString(", ")
@@ -73,7 +80,26 @@ func generateBlockStates(blocks map[string]BlockJSON, registries map[string]Regi
 	for _, r := range ranges {
 		fmt.Fprintf(&sb, "\t{%d, %d, %d},\n", r.baseID, r.endID, r.blockID)
 	}
+	sb.WriteString("}\n\n")
+
+	// block entity types (BlockEntityType.validBlocks, by block)
+	sb.WriteString("// blockEntityTypes maps each block with a block entity (BlockState.hasBlockEntity)\n")
+	sb.WriteString("// to the block entity type whose valid blocks contain it.\n")
+	sb.WriteString("var blockEntityTypes = map[int32]string{\n")
+	count := 0
+	for _, blockName := range sortedKeys(dump.Blocks) {
+		b := dump.Blocks[blockName]
+		if b.HasBlockEntity != (b.BlockEntityType != "") {
+			panic(fmt.Sprintf("%s: hasBlockEntity=%v but block entity type %q", blockName, b.HasBlockEntity, b.BlockEntityType))
+		}
+		if b.BlockEntityType == "" {
+			continue
+		}
+		count++
+		fmt.Fprintf(&sb, "\t%d: %q, // %s\n", blockRegistry.Entries[blockName].ProtocolID, b.BlockEntityType, blockName)
+	}
 	sb.WriteString("}\n")
+	checkMinCount("block entity blocks", count, 100)
 
 	writeFile(outPath, sb.String())
 }

@@ -87,7 +87,13 @@ func applyComponent(c *Components, id int32, data []byte) error {
 	if codec == nil {
 		return fmt.Errorf("unknown component ID %d", id)
 	}
-	return codec.Apply(c, data)
+	if err := codec.Apply(c, data); err != nil {
+		return err
+	}
+	if id >= 0 && id <= MaxComponentID {
+		c.removed[id/64] &^= 1 << (id % 64)
+	}
+	return nil
 }
 
 // clearComponent clears a component using the registry.
@@ -96,6 +102,21 @@ func clearComponent(c *Components, id int32) {
 	if codec != nil {
 		codec.Clear(c)
 	}
+	if id >= 0 && id <= MaxComponentID {
+		c.removed[id/64] |= 1 << (id % 64)
+	}
+}
+
+// isRemoved reports whether clearComponent removed the component since it
+// was last applied.
+func (c *Components) isRemoved(id int32) bool {
+	return id >= 0 && id <= MaxComponentID && c.removed[id/64]&(1<<(id%64)) != 0
+}
+
+// defaultHasComponent reports whether the item's prototype has the component.
+func defaultHasComponent(itemID, id int32) bool {
+	_, found := slices.BinarySearch(defaultComponentIDs[itemID], id)
+	return found
 }
 
 // componentDiffers checks if a component differs using the registry.

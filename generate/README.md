@@ -34,7 +34,7 @@ From the vanilla server datagen (`../vanilla_server_reports/`):
 
 From [mcdump](../mcdump) (`mcdump/`, dumped straight from the game registries):
 
-- `blocks.json`: per-state collision shapes, light emission/dampening, hardness, requires-correct-tool, friction;
+- `blocks.json`: per-state collision shapes, light emission/dampening, hardness, requires-correct-tool, friction, state property kinds, block entity types;
 - `entities.json`: hitbox width/height, eye height, mob category, tracking range;
 - `registries.json`: built-in registry id maps;
 - `potions.json`, `effects.json`, `items.json`: potion effects, mob effect colors, crafting remainders;

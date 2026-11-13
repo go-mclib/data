@@ -44,7 +44,7 @@ func main() {
 
 	// generate packages
 	generateRegistries(registries, synchronized, filepath.Join(outDir, "registries", "registries_gen.go"))
-	generateBlockStates(blocks, registries, filepath.Join(outDir, "blocks", "block_states_gen.go"))
+	generateBlockStates(blocks, &blockDump, registries, filepath.Join(outDir, "blocks", "block_states_gen.go"))
 	generateItems(items, registries, filepath.Join(baseDir, "component_metadata.include.json"), filepath.Join(outDir, "items", "items_gen.go"))
 	generateComponentTypes(registries, filepath.Join(outDir, "items", "item_components_gen.go"))
 	generateComponentCodecs(registries, filepath.Join(baseDir, "component_metadata.include.json"), filepath.Join(outDir, "items", "item_components_codec_gen.go"))
@@ -54,6 +54,7 @@ func main() {
 	generateEntityMetadata(filepath.Join(baseDir, "entity_metadata.include.json"), filepath.Join(outDir, "entities"))
 	generateBlockShapes(&blockDump, blockStates, filepath.Join(outDir, "blocks", "shapes_gen.go"))
 	generateEntityDimensions(entityDump, filepath.Join(outDir, "entities", "dimensions_gen.go"))
+	generateEntityMetadataDefaults(entityDump, filepath.Join(outDir, "entities", "metadata_defaults_gen.go"))
 	generateRegistryData(datapackDir, synchronized, filepath.Join(outDir, "registries", "registry_data_gen.go"))
 	generateRegistryNetwork(networkDump, synchronized, filepath.Join(outDir, "registries", "registry_network_gen.go"))
 	generateTagData(filepath.Join(datapackDir, "tags"), filepath.Join(outDir, "registries", "tag_data_gen.go"))

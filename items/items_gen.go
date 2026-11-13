@@ -21118,6 +21118,1669 @@ var defaultComponents = map[int32]*Components{
 	},
 }
 
+// defaultComponentIDs lists, by item ID, the sorted IDs of the components
+// the item's prototype has.
+var defaultComponentIDs = map[int32][]int32{
+	1253: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 49, 83},                                     // minecraft:abandoned_camp_map
+	983:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:acacia_boat
+	862:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:acacia_button
+	984:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:acacia_chest_boat
+	893:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:acacia_door
+	421:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:acacia_fence
+	936:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:acacia_fence_gate
+	1119: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 118, 119},                           // minecraft:acacia_hanging_sign
+	219:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:acacia_leaves
+	167:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:acacia_log
+	67:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:acacia_planks
+	879:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:acacia_pressure_plate
+	81:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84, 85},                                 // minecraft:acacia_sapling
+	377:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83, 85},                                 // minecraft:acacia_shelf
+	1106: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 118, 119},                           // minecraft:acacia_sign
+	345:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:acacia_slab
+	519:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:acacia_stairs
+	915:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:acacia_trapdoor
+	207:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:acacia_wood
+	948:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:activator_rail
+	0:    {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:air
+	1313: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:allay_spawn_egg
+	304:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:allium
+	117:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:amethyst_block
+	1570: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:amethyst_cluster
+	1016: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 64, 83},                                     // minecraft:amethyst_shard
+	111:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 27, 40, 41, 83},                                     // minecraft:ancient_debris
+	6:    {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:andesite
+	815:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:andesite_slab
+	798:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:andesite_stairs
+	541:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:andesite_wall
+	1598: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:angler_pottery_sherd
+	553:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:anvil
+	1007: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83, 84},                             // minecraft:apple
+	1599: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:archer_pottery_sherd
+	1003: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:armadillo_scute
+	1291: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:armadillo_spawn_egg
+	1405: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:armor_stand
+	1600: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:arms_up_pottery_sherd
+	1009: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:arrow
+	1139: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 61, 83},                                     // minecraft:axolotl_bucket
+	1301: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:axolotl_spawn_egg
+	242:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84, 85},                                 // minecraft:azalea
+	227:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:azalea_leaves
+	305:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:azure_bluet
+	1380: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83, 84},                             // minecraft:baked_potato
+	340:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:bamboo
+	177:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:bamboo_block
+	868:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:bamboo_button
+	996:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:bamboo_chest_raft
+	899:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:bamboo_door
+	427:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:bamboo_fence
+	942:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:bamboo_fence_gate
+	1125: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 118, 119},                           // minecraft:bamboo_hanging_sign
+	76:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:bamboo_mosaic
+	352:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:bamboo_mosaic_slab
+	526:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:bamboo_mosaic_stairs
+	73:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:bamboo_planks
+	885:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:bamboo_pressure_plate
+	995:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:bamboo_raft
+	378:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83, 85},                                 // minecraft:bamboo_shelf
+	1112: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 118, 119},                           // minecraft:bamboo_sign
+	351:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:bamboo_slab
+	525:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:bamboo_stairs
+	921:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:bamboo_trapdoor
+	1506: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83, 85},                                 // minecraft:barrel
+	577:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:barrier
+	436:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:basalt
+	1292: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:bat_spawn_egg
+	530:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:beacon
+	87:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:bedrock
+	1531: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 78, 79, 83},                                 // minecraft:bee_nest
+	1293: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:bee_spawn_egg
+	1260: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83},                                 // minecraft:beef
+	1532: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 78, 79, 83},                                 // minecraft:beehive
+	1438: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 44, 83, 84},                         // minecraft:beetroot
+	1439: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:beetroot_seeds
+	1440: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 25, 40, 41, 83},                             // minecraft:beetroot_soup
+	1514: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:bell
+	338:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:big_dripleaf
+	979:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:birch_boat
+	860:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:birch_button
+	980:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:birch_chest_boat
+	891:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:birch_door
+	419:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:birch_fence
+	934:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:birch_fence_gate
+	1117: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 118, 119},                           // minecraft:birch_hanging_sign
+	217:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:birch_leaves
+	165:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:birch_log
+	65:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:birch_planks
+	877:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:birch_pressure_plate
+	79:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84, 85},                                 // minecraft:birch_sapling
+	379:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83, 85},                                 // minecraft:birch_shelf
+	1104: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 118, 119},                           // minecraft:birch_sign
+	343:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:birch_slab
+	517:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:birch_stairs
+	913:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:birch_trapdoor
+	205:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:birch_wood
+	1432: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 74, 83, 85},                                 // minecraft:black_banner
+	1234: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:black_bed
+	1169: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 52, 83},                                     // minecraft:black_bundle
+	1566: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:black_candle
+	595:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83, 85},                                 // minecraft:black_carpet
+	704:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:black_concrete
+	752:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:black_concrete_powder
+	736:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:black_concrete_slab
+	720:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:black_concrete_stairs
+	1185: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 121},                                // minecraft:black_cushion
+	1214: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 46, 83},                                     // minecraft:black_dye
+	688:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:black_glazed_terracotta
+	965:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:black_harness
+	672:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:black_shulker_box
+	620:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:black_stained_glass
+	636:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:black_stained_glass_pane
+	576:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:black_terracotta
+	265:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:black_wool
+	297:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:black_wool_slab
+	281:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:black_wool_stairs
+	1537: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:blackstone
+	1538: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:blackstone_slab
+	1539: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:blackstone_stairs
+	546:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:blackstone_wall
+	1601: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:blade_pottery_sherd
+	1508: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:blast_furnace
+	1274: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 86},                                     // minecraft:blaze_powder
+	1266: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:blaze_rod
+	1354: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:blaze_spawn_egg
+	1428: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 74, 83, 85},                                 // minecraft:blue_banner
+	1230: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:blue_bed
+	1165: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 52, 83},                                     // minecraft:blue_bundle
+	1562: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:blue_candle
+	591:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83, 85},                                 // minecraft:blue_carpet
+	700:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:blue_concrete
+	748:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:blue_concrete_powder
+	732:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:blue_concrete_slab
+	716:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:blue_concrete_stairs
+	1181: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 121},                                // minecraft:blue_cushion
+	1210: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 46, 83},                                     // minecraft:blue_dye
+	1149: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 104},                                    // minecraft:blue_egg
+	684:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:blue_glazed_terracotta
+	961:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:blue_harness
+	786:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:blue_ice
+	303:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:blue_orchid
+	668:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:blue_shulker_box
+	616:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:blue_stained_glass
+	632:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:blue_stained_glass_pane
+	572:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:blue_terracotta
+	261:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:blue_wool
+	293:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:blue_wool_slab
+	277:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:blue_wool_stairs
+	1323: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:bogged_spawn_egg
+	1597: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:bolt_armor_trim_smithing_template
+	1216: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:bone
+	654:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:bone_block
+	1215: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:bone_meal
+	1146: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 40, 41, 83},                                     // minecraft:book
+	390:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:bookshelf
+	1503: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 67, 83},                                     // minecraft:bordure_indented_banner_pattern
+	1008: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 40, 41, 83, 85},                           // minecraft:bow
+	1006: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:bowl
+	767:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:brain_coral
+	762:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:brain_coral_block
+	777:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:brain_coral_fan
+	1067: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 44, 83, 84},                         // minecraft:bread
+	1373: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:breeze_rod
+	1339: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:breeze_spawn_egg
+	1602: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:brewer_pottery_sherd
+	1276: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:brewing_stand
+	1142: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:brick
+	361:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:brick_slab
+	493:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:brick_stairs
+	533:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:brick_wall
+	376:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:bricks
+	1429: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 74, 83, 85},                                 // minecraft:brown_banner
+	1231: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:brown_bed
+	1166: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 52, 83},                                     // minecraft:brown_bundle
+	1563: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:brown_candle
+	592:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83, 85},                                 // minecraft:brown_carpet
+	701:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:brown_concrete
+	749:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:brown_concrete_powder
+	733:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:brown_concrete_slab
+	717:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:brown_concrete_stairs
+	1182: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 121},                                // minecraft:brown_cushion
+	1211: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 46, 83},                                     // minecraft:brown_dye
+	1150: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 104},                                    // minecraft:brown_egg
+	685:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:brown_glazed_terracotta
+	962:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:brown_harness
+	317:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:brown_mushroom
+	461:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:brown_mushroom_block
+	669:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:brown_shulker_box
+	617:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:brown_stained_glass
+	633:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:brown_stained_glass_pane
+	573:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:brown_terracotta
+	262:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:brown_wool
+	294:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:brown_wool_slab
+	278:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:brown_wool_stairs
+	1578: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                   // minecraft:brush
+	768:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:bubble_coral
+	763:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:bubble_coral_block
+	778:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:bubble_coral_fan
+	1128: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:bucket
+	118:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:budding_amethyst
+	1153: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 52, 83},                                     // minecraft:bundle
+	1250: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 49, 83},                                     // minecraft:buried_ancient_city_map
+	1251: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 49, 83},                                     // minecraft:buried_mineshaft_map
+	1249: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 49, 83},                                     // minecraft:buried_treasure_map
+	1241: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 49, 83},                                     // minecraft:buried_trial_chambers_map
+	1603: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:burn_pottery_sherd
+	240:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:bush
+	413:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:cactus
+	414:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:cactus_flower
+	1218: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:cake
+	11:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:calcite
+	850:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:calibrated_sculk_sensor
+	1324: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:camel_husk_spawn_egg
+	1284: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:camel_spawn_egg
+	1527: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:campfire
+	1550: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:candle
+	1378: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 44, 83, 84},                         // minecraft:carrot
+	971:  {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                   // minecraft:carrot_on_a_stick
+	1509: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:cartography_table
+	431:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83, 84},                                 // minecraft:carved_pumpkin
+	1288: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:cat_spawn_egg
+	1277: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cauldron
+	1337: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:cave_spider_spawn_egg
+	649:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:chain_command_block
+	1079: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:chainmail_boots
+	1077: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:chainmail_chestplate
+	1076: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:chainmail_helmet
+	1078: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:chainmail_leggings
+	1011: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:charcoal
+	985:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:cherry_boat
+	863:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:cherry_button
+	986:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:cherry_chest_boat
+	894:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:cherry_door
+	422:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:cherry_fence
+	937:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:cherry_fence_gate
+	1120: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 118, 119},                           // minecraft:cherry_hanging_sign
+	220:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:cherry_leaves
+	168:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:cherry_log
+	68:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:cherry_planks
+	880:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:cherry_pressure_plate
+	82:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84, 85},                                 // minecraft:cherry_sapling
+	380:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83, 85},                                 // minecraft:cherry_shelf
+	1107: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 118, 119},                           // minecraft:cherry_sign
+	346:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:cherry_slab
+	520:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:cherry_stairs
+	916:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:cherry_trapdoor
+	208:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:cherry_wood
+	404:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83, 85},                                 // minecraft:chest
+	967:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:chest_minecart
+	1262: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83},                                 // minecraft:chicken
+	1280: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:chicken_spawn_egg
+	554:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:chipped_anvil
+	391:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83, 85},                                 // minecraft:chiseled_bookshelf
+	52:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:chiseled_cinnabar
+	131:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:chiseled_copper
+	459:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:chiseled_deepslate
+	500:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:chiseled_nether_bricks
+	1544: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:chiseled_polished_blackstone
+	556:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:chiseled_quartz_block
+	645:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:chiseled_red_sandstone
+	492:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:chiseled_resin_bricks
+	235:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:chiseled_sandstone
+	452:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:chiseled_stone_bricks
+	39:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:chiseled_sulfur
+	16:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:chiseled_tuff
+	25:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:chiseled_tuff_bricks
+	398:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:chorus_flower
+	1434: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 26, 40, 41, 83},                             // minecraft:chorus_fruit
+	397:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:chorus_plant
+	40:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cinnabar
+	49:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cinnabar_brick_slab
+	50:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cinnabar_brick_stairs
+	51:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cinnabar_brick_wall
+	48:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cinnabar_bricks
+	41:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cinnabar_slab
+	42:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cinnabar_stairs
+	43:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cinnabar_wall
+	415:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:clay
+	1143: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:clay_ball
+	1187: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:clock
+	301:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:closed_eyeblossom
+	1010: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:coal
+	112:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:coal_block
+	93:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:coal_ore
+	56:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:coarse_dirt
+	1582: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:coast_armor_trim_smithing_template
+	9:    {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cobbled_deepslate
+	819:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cobbled_deepslate_slab
+	802:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cobbled_deepslate_stairs
+	549:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cobbled_deepslate_wall
+	62:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cobblestone
+	360:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cobblestone_slab
+	409:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cobblestone_stairs
+	531:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cobblestone_wall
+	237:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cobweb
+	1198: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:cocoa_beans
+	1190: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83},                                 // minecraft:cod
+	1137: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 40, 41, 61, 83},                                 // minecraft:cod_bucket
+	1302: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:cod_spawn_egg
+	529:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:command_block
+	1414: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:command_block_minecart
+	828:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:comparator
+	1151: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:compass
+	1505: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:composter
+	787:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:conduit
+	1261: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83},                                 // minecraft:cooked_beef
+	1263: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83},                                 // minecraft:cooked_chicken
+	1194: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83},                                 // minecraft:cooked_cod
+	1416: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83},                                 // minecraft:cooked_mutton
+	1098: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83},                                 // minecraft:cooked_porkchop
+	1401: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83},                                 // minecraft:cooked_rabbit
+	1195: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83},                                 // minecraft:cooked_salmon
+	1236: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83, 84},                             // minecraft:cookie
+	1033: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 43, 83},               // minecraft:copper_axe
+	465:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:copper_bars
+	120:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:copper_block
+	1075: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:copper_boots
+	1629: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:copper_bulb
+	474:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:copper_chain
+	1637: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:copper_chest
+	1073: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:copper_chestplate
+	902:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:copper_door
+	1317: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:copper_golem_spawn_egg
+	1645: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 78, 83},                                     // minecraft:copper_golem_statue
+	1621: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:copper_grate
+	1072: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:copper_helmet
+	1034: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 43, 83},               // minecraft:copper_hoe
+	1406: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:copper_horse_armor
+	1020: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 64, 83},                                     // minecraft:copper_ingot
+	1517: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:copper_lantern
+	1074: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:copper_leggings
+	1489: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:copper_nautilus_armor
+	1457: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:copper_nugget
+	97:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:copper_ore
+	1032: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 83},                   // minecraft:copper_pickaxe
+	1031: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 43, 83},               // minecraft:copper_shovel
+	1449: {1, 2, 3, 5, 7, 8, 9, 10, 11, 12, 13, 16, 18, 19, 29, 30, 31, 33, 38, 39, 40, 41, 83},     // minecraft:copper_spear
+	1030: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 83},                   // minecraft:copper_sword
+	440:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:copper_torch
+	924:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:copper_trapdoor
+	311:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:cornflower
+	1281: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:cow_spawn_egg
+	456:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cracked_deepslate_bricks
+	458:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cracked_deepslate_tiles
+	499:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cracked_nether_bricks
+	1548: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cracked_polished_blackstone_bricks
+	451:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cracked_stone_bricks
+	1237: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:crafter
+	405:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:crafting_table
+	403:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:creaking_heart
+	1340: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:creaking_spawn_egg
+	1495: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 67, 83},                                     // minecraft:creeper_banner_pattern
+	1388: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83, 87},                                 // minecraft:creeper_head
+	1341: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:creeper_spawn_egg
+	869:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:crimson_button
+	900:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:crimson_door
+	428:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:crimson_fence
+	943:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:crimson_fence_gate
+	320:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:crimson_fungus
+	1126: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 118, 119},                               // minecraft:crimson_hanging_sign
+	213:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:crimson_hyphae
+	60:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:crimson_nylium
+	74:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:crimson_planks
+	886:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:crimson_pressure_plate
+	322:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:crimson_roots
+	381:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:crimson_shelf
+	1113: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 118, 119},                               // minecraft:crimson_sign
+	353:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:crimson_slab
+	527:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:crimson_stairs
+	175:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:crimson_stem
+	922:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:crimson_trapdoor
+	1491: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 40, 41, 51, 83, 85},                       // minecraft:crossbow
+	1536: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:crying_obsidian
+	139:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cut_copper
+	155:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cut_copper_slab
+	147:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cut_copper_stairs
+	646:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cut_red_sandstone
+	367:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cut_red_sandstone_slab
+	236:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cut_sandstone
+	358:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cut_sandstone_slab
+	1426: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 74, 83, 85},                                 // minecraft:cyan_banner
+	1228: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cyan_bed
+	1163: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 52, 83},                                     // minecraft:cyan_bundle
+	1560: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cyan_candle
+	589:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83, 85},                                 // minecraft:cyan_carpet
+	698:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cyan_concrete
+	746:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cyan_concrete_powder
+	730:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cyan_concrete_slab
+	714:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cyan_concrete_stairs
+	1179: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 121},                                // minecraft:cyan_cushion
+	1208: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 46, 83},                                     // minecraft:cyan_dye
+	682:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cyan_glazed_terracotta
+	959:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:cyan_harness
+	666:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:cyan_shulker_box
+	614:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cyan_stained_glass
+	630:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cyan_stained_glass_pane
+	570:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:cyan_terracotta
+	259:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:cyan_wool
+	291:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:cyan_wool_slab
+	275:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:cyan_wool_stairs
+	555:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:damaged_anvil
+	298:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:dandelion
+	1604: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:danger_pottery_sherd
+	987:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:dark_oak_boat
+	864:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:dark_oak_button
+	988:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:dark_oak_chest_boat
+	895:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:dark_oak_door
+	423:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:dark_oak_fence
+	938:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:dark_oak_fence_gate
+	1121: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 118, 119},                           // minecraft:dark_oak_hanging_sign
+	221:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:dark_oak_leaves
+	170:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:dark_oak_log
+	69:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:dark_oak_planks
+	881:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:dark_oak_pressure_plate
+	83:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84, 85},                                 // minecraft:dark_oak_sapling
+	382:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83, 85},                                 // minecraft:dark_oak_shelf
+	1108: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 118, 119},                           // minecraft:dark_oak_sign
+	347:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:dark_oak_slab
+	521:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:dark_oak_stairs
+	917:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:dark_oak_trapdoor
+	210:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:dark_oak_wood
+	639:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dark_prismarine
+	371:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dark_prismarine_slab
+	642:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dark_prismarine_stairs
+	848:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:daylight_detector
+	771:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dead_brain_coral
+	757:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dead_brain_coral_block
+	782:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dead_brain_coral_fan
+	772:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dead_bubble_coral
+	758:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dead_bubble_coral_block
+	783:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dead_bubble_coral_fan
+	244:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:dead_bush
+	773:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dead_fire_coral
+	759:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dead_fire_coral_block
+	784:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dead_fire_coral_fan
+	774:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dead_horn_coral
+	760:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dead_horn_coral_block
+	785:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dead_horn_coral_fan
+	775:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dead_tube_coral
+	756:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dead_tube_coral_block
+	781:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dead_tube_coral_fan
+	1459: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 21, 40, 41, 59, 83},                                 // minecraft:debug_stick
+	392:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 76, 77, 83},                                 // minecraft:decorated_pot
+	8:    {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:deepslate
+	821:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:deepslate_brick_slab
+	804:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:deepslate_brick_stairs
+	551:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:deepslate_brick_wall
+	455:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:deepslate_bricks
+	94:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:deepslate_coal_ore
+	98:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:deepslate_copper_ore
+	108:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:deepslate_diamond_ore
+	104:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:deepslate_emerald_ore
+	100:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:deepslate_gold_ore
+	96:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:deepslate_iron_ore
+	106:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:deepslate_lapis_ore
+	102:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:deepslate_redstone_ore
+	822:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:deepslate_tile_slab
+	805:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:deepslate_tile_stairs
+	552:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:deepslate_tile_wall
+	457:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:deepslate_tiles
+	1252: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 49, 83},                                     // minecraft:desert_pyramid_map
+	1244: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 49, 83},                                     // minecraft:desert_village_map
+	946:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:detector_rail
+	1012: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 64, 83},                                     // minecraft:diamond
+	1053: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 43, 83},               // minecraft:diamond_axe
+	129:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:diamond_block
+	1087: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:diamond_boots
+	1085: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:diamond_chestplate
+	1084: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:diamond_helmet
+	1054: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 43, 83},               // minecraft:diamond_hoe
+	1409: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:diamond_horse_armor
+	1086: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:diamond_leggings
+	1487: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:diamond_nautilus_armor
+	107:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:diamond_ore
+	1052: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 83},                   // minecraft:diamond_pickaxe
+	1051: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 43, 83},               // minecraft:diamond_shovel
+	1452: {1, 2, 3, 5, 7, 8, 9, 10, 11, 12, 13, 16, 18, 19, 29, 30, 31, 33, 38, 39, 40, 41, 83},     // minecraft:diamond_spear
+	1050: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 83},                   // minecraft:diamond_sword
+	4:    {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:diorite
+	818:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:diorite_slab
+	801:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:diorite_stairs
+	545:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:diorite_wall
+	55:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dirt
+	598:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dirt_path
+	1482: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:disc_fragment_5
+	835:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:dispenser
+	1303: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:dolphin_spawn_egg
+	1285: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:donkey_spawn_egg
+	1441: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dragon_breath
+	511:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dragon_egg
+	1389: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:dragon_head
+	755:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dried_ghast
+	1257: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83, 84},                             // minecraft:dried_kelp
+	1144: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84, 85},                                 // minecraft:dried_kelp_block
+	53:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dripstone_block
+	836:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:dropper
+	1325: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:drowned_spawn_egg
+	1581: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:dune_armor_trim_smithing_template
+	1577: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:echo_shard
+	1148: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 104},                                    // minecraft:egg
+	1342: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:elder_guardian_spawn_egg
+	974:  {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 33, 34, 40, 41, 83},                       // minecraft:elytra
+	1013: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 64, 83},                                     // minecraft:emerald
+	514:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:emerald_block
+	103:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:emerald_ore
+	1395: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 21, 40, 41, 45, 83},                                 // minecraft:enchanted_book
+	1101: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 21, 23, 24, 40, 41, 83},                             // minecraft:enchanted_golden_apple
+	507:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:enchanting_table
+	1433: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 21, 40, 41, 83},                                     // minecraft:end_crystal
+	508:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:end_portal_frame
+	396:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:end_rod
+	509:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:end_stone
+	811:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:end_stone_brick_slab
+	793:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:end_stone_brick_stairs
+	544:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:end_stone_brick_wall
+	510:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:end_stone_bricks
+	513:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:ender_chest
+	1364: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:ender_dragon_spawn_egg
+	1278: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:ender_eye
+	1265: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 26, 40, 41, 83},                                     // minecraft:ender_pearl
+	1365: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:enderman_spawn_egg
+	1366: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:endermite_spawn_egg
+	1349: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:evoker_spawn_egg
+	1368: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 21, 40, 41, 83},                                     // minecraft:experience_bottle
+	1605: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:explorer_pottery_sherd
+	132:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:exposed_chiseled_copper
+	121:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:exposed_copper
+	466:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:exposed_copper_bars
+	1630: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:exposed_copper_bulb
+	475:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:exposed_copper_chain
+	1638: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:exposed_copper_chest
+	903:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:exposed_copper_door
+	1646: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 78, 83},                                     // minecraft:exposed_copper_golem_statue
+	1622: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:exposed_copper_grate
+	1518: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:exposed_copper_lantern
+	925:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:exposed_copper_trapdoor
+	140:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:exposed_cut_copper
+	156:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:exposed_cut_copper_slab
+	148:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:exposed_cut_copper_stairs
+	841:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:exposed_lightning_rod
+	1585: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:eye_armor_trim_smithing_template
+	406:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:farmland
+	1063: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:feather
+	1273: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:fermented_spider_eye
+	239:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:fern
+	1502: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 67, 83},                                     // minecraft:field_masoned_banner_pattern
+	1238: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 49, 83},                                     // minecraft:filled_map
+	1369: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:fire_charge
+	769:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:fire_coral
+	764:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:fire_coral_block
+	779:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:fire_coral_fan
+	245:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:firefly_bush
+	1393: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 71, 83},                                     // minecraft:firework_rocket
+	1394: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:firework_star
+	1186: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 40, 41, 83, 85},                           // minecraft:fishing_rod
+	1510: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:fletching_table
+	1096: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:flint
+	1005: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                   // minecraft:flint_and_steel
+	1596: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:flow_armor_trim_smithing_template
+	1500: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 67, 83},                                     // minecraft:flow_banner_pattern
+	1606: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:flow_pottery_sherd
+	1494: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 67, 83},                                     // minecraft:flower_banner_pattern
+	1377: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:flower_pot
+	243:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84, 85},                                 // minecraft:flowering_azalea
+	228:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:flowering_azalea_leaves
+	1294: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:fox_spawn_egg
+	1607: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:friend_pottery_sherd
+	1304: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:frog_spawn_egg
+	1576: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:frogspawn
+	407:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:furnace
+	968:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:furnace_minecart
+	1355: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:ghast_spawn_egg
+	1267: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:ghast_tear
+	1540: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:gilded_blackstone
+	231:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:glass
+	1270: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:glass_bottle
+	482:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:glass_pane
+	1279: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:glistering_melon_slice
+	1498: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 67, 83},                                     // minecraft:globe_banner_pattern
+	1526: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83, 84},                             // minecraft:glow_berries
+	1197: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:glow_ink_sac
+	1376: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:glow_item_frame
+	485:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:glow_lichen
+	1305: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:glow_squid_spawn_egg
+	441:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:glowstone
+	1189: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:glowstone_dust
+	1504: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 63, 83},                                     // minecraft:goat_horn
+	1295: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:goat_spawn_egg
+	128:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:gold_block
+	1022: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 64, 83},                                     // minecraft:gold_ingot
+	1268: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:gold_nugget
+	99:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:gold_ore
+	1100: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83},                                 // minecraft:golden_apple
+	1043: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 43, 83},               // minecraft:golden_axe
+	1091: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:golden_boots
+	1383: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83},                                 // minecraft:golden_carrot
+	1089: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:golden_chestplate
+	299:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:golden_dandelion
+	1088: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:golden_helmet
+	1044: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 43, 83},               // minecraft:golden_hoe
+	1408: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:golden_horse_armor
+	1090: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:golden_leggings
+	1486: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:golden_nautilus_armor
+	1042: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 83},                   // minecraft:golden_pickaxe
+	1041: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 43, 83},               // minecraft:golden_shovel
+	1451: {1, 2, 3, 5, 7, 8, 9, 10, 11, 12, 13, 16, 18, 19, 29, 30, 31, 33, 38, 39, 40, 41, 83},     // minecraft:golden_spear
+	1040: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 83},                   // minecraft:golden_sword
+	2:    {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:granite
+	814:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:granite_slab
+	797:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:granite_stairs
+	537:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:granite_wall
+	54:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:grass_block
+	92:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:gravel
+	1424: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 74, 83, 85},                                 // minecraft:gray_banner
+	1226: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:gray_bed
+	1161: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 52, 83},                                     // minecraft:gray_bundle
+	1558: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:gray_candle
+	587:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83, 85},                                 // minecraft:gray_carpet
+	696:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:gray_concrete
+	744:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:gray_concrete_powder
+	728:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:gray_concrete_slab
+	712:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:gray_concrete_stairs
+	1177: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 121},                                // minecraft:gray_cushion
+	1206: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 46, 83},                                     // minecraft:gray_dye
+	680:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:gray_glazed_terracotta
+	957:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:gray_harness
+	664:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:gray_shulker_box
+	612:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:gray_stained_glass
+	628:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:gray_stained_glass_pane
+	568:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:gray_terracotta
+	257:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:gray_wool
+	289:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:gray_wool_slab
+	273:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:gray_wool_stairs
+	1430: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 74, 83, 85},                                 // minecraft:green_banner
+	1232: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:green_bed
+	1167: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 52, 83},                                     // minecraft:green_bundle
+	1564: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:green_candle
+	593:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83, 85},                                 // minecraft:green_carpet
+	702:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:green_concrete
+	750:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:green_concrete_powder
+	734:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:green_concrete_slab
+	718:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:green_concrete_stairs
+	1183: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 121},                                // minecraft:green_cushion
+	1212: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 46, 83},                                     // minecraft:green_dye
+	686:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:green_glazed_terracotta
+	963:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:green_harness
+	670:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:green_shulker_box
+	618:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:green_stained_glass
+	634:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:green_stained_glass_pane
+	574:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:green_terracotta
+	263:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:green_wool
+	295:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:green_wool_slab
+	279:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:green_wool_stairs
+	1511: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:grindstone
+	1343: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:guardian_spawn_egg
+	1064: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:gunpowder
+	1501: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 67, 83},                                     // minecraft:guster_banner_pattern
+	1608: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:guster_pottery_sherd
+	337:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:hanging_roots
+	1356: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:happy_ghast_spawn_egg
+	579:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:hay_block
+	1490: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:heart_of_the_sea
+	1609: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:heart_pottery_sherd
+	1610: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:heartbreak_pottery_sherd
+	116:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:heavy_core
+	874:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:heavy_weighted_pressure_plate
+	1357: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:hoglin_spawn_egg
+	832:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:honey_block
+	1533: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 25, 40, 41, 83},                             // minecraft:honey_bottle
+	1530: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:honeycomb
+	1534: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:honeycomb_block
+	834:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:hopper
+	970:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:hopper_minecart
+	770:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:horn_coral
+	765:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:horn_coral_block
+	780:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:horn_coral_fan
+	1286: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:horse_spawn_egg
+	1595: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:host_armor_trim_smithing_template
+	1611: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:howl_pottery_sherd
+	1326: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:husk_spawn_egg
+	411:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:ice
+	447:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:infested_chiseled_stone_bricks
+	443:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:infested_cobblestone
+	446:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:infested_cracked_stone_bricks
+	448:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:infested_deepslate
+	445:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:infested_mossy_stone_bricks
+	442:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:infested_stone
+	444:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:infested_stone_bricks
+	1196: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:ink_sac
+	1048: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 43, 83},               // minecraft:iron_axe
+	464:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:iron_bars
+	119:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:iron_block
+	1083: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:iron_boots
+	473:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:iron_chain
+	1081: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:iron_chestplate
+	888:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:iron_door
+	1318: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:iron_golem_spawn_egg
+	1080: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:iron_helmet
+	1049: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 43, 83},               // minecraft:iron_hoe
+	1407: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:iron_horse_armor
+	1018: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 64, 83},                                     // minecraft:iron_ingot
+	1082: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:iron_leggings
+	1485: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:iron_nautilus_armor
+	1456: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:iron_nugget
+	95:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:iron_ore
+	1047: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 83},                   // minecraft:iron_pickaxe
+	1046: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 43, 83},               // minecraft:iron_shovel
+	1450: {1, 2, 3, 5, 7, 8, 9, 10, 11, 12, 13, 16, 18, 19, 29, 30, 31, 33, 38, 39, 40, 41, 83},     // minecraft:iron_spear
+	1045: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 83},                   // minecraft:iron_sword
+	910:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:iron_trapdoor
+	1375: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:item_frame
+	432:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:jack_o_lantern
+	998:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:jigsaw
+	416:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:jukebox
+	981:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:jungle_boat
+	861:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:jungle_button
+	982:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:jungle_chest_boat
+	892:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:jungle_door
+	420:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:jungle_fence
+	935:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:jungle_fence_gate
+	1118: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 118, 119},                           // minecraft:jungle_hanging_sign
+	218:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:jungle_leaves
+	166:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:jungle_log
+	66:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:jungle_planks
+	878:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:jungle_pressure_plate
+	1242: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 49, 83},                                     // minecraft:jungle_pyramid_map
+	80:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84, 85},                                 // minecraft:jungle_sapling
+	383:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83, 85},                                 // minecraft:jungle_shelf
+	1105: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 118, 119},                           // minecraft:jungle_sign
+	344:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:jungle_slab
+	518:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:jungle_stairs
+	914:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:jungle_trapdoor
+	206:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:jungle_wood
+	328:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:kelp
+	1458: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 68, 83},                                     // minecraft:knowledge_book
+	408:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:ladder
+	1515: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:lantern
+	233:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:lapis_block
+	1014: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 64, 83},                                     // minecraft:lapis_lazuli
+	105:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:lapis_ore
+	1569: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:large_amethyst_bud
+	604:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:large_fern
+	1130: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:lava_bucket
+	1412: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:lead
+	331:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84, 85},                                 // minecraft:leaf_litter
+	1133: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:leather
+	1071: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:leather_boots
+	1069: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:leather_chestplate
+	1068: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:leather_helmet
+	1411: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:leather_horse_armor
+	1070: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:leather_leggings
+	837:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:lectern
+	839:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:lever
+	578:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 78, 83},                                     // minecraft:light
+	1420: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 74, 83, 85},                                 // minecraft:light_blue_banner
+	1222: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:light_blue_bed
+	1157: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 52, 83},                                     // minecraft:light_blue_bundle
+	1554: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:light_blue_candle
+	583:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83, 85},                                 // minecraft:light_blue_carpet
+	692:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:light_blue_concrete
+	740:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:light_blue_concrete_powder
+	724:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:light_blue_concrete_slab
+	708:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:light_blue_concrete_stairs
+	1173: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 121},                                // minecraft:light_blue_cushion
+	1202: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 46, 83},                                     // minecraft:light_blue_dye
+	676:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:light_blue_glazed_terracotta
+	953:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:light_blue_harness
+	660:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:light_blue_shulker_box
+	608:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:light_blue_stained_glass
+	624:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:light_blue_stained_glass_pane
+	564:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:light_blue_terracotta
+	253:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:light_blue_wool
+	285:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:light_blue_wool_slab
+	269:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:light_blue_wool_stairs
+	1425: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 74, 83, 85},                                 // minecraft:light_gray_banner
+	1227: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:light_gray_bed
+	1162: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 52, 83},                                     // minecraft:light_gray_bundle
+	1559: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:light_gray_candle
+	588:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83, 85},                                 // minecraft:light_gray_carpet
+	697:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:light_gray_concrete
+	745:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:light_gray_concrete_powder
+	729:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:light_gray_concrete_slab
+	713:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:light_gray_concrete_stairs
+	1178: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 121},                                // minecraft:light_gray_cushion
+	1207: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 46, 83},                                     // minecraft:light_gray_dye
+	681:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:light_gray_glazed_terracotta
+	958:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:light_gray_harness
+	665:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:light_gray_shulker_box
+	613:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:light_gray_stained_glass
+	629:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:light_gray_stained_glass_pane
+	569:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:light_gray_terracotta
+	258:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:light_gray_wool
+	290:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:light_gray_wool_slab
+	274:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:light_gray_wool_stairs
+	873:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:light_weighted_pressure_plate
+	840:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:lightning_rod
+	600:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:lilac
+	312:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:lily_of_the_valley
+	497:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:lily_pad
+	1422: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 74, 83, 85},                                 // minecraft:lime_banner
+	1224: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:lime_bed
+	1159: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 52, 83},                                     // minecraft:lime_bundle
+	1556: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:lime_candle
+	585:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83, 85},                                 // minecraft:lime_carpet
+	694:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:lime_concrete
+	742:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:lime_concrete_powder
+	726:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:lime_concrete_slab
+	710:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:lime_concrete_stairs
+	1175: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 121},                                // minecraft:lime_cushion
+	1204: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 46, 83},                                     // minecraft:lime_dye
+	678:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:lime_glazed_terracotta
+	955:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:lime_harness
+	662:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:lime_shulker_box
+	610:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:lime_stained_glass
+	626:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:lime_stained_glass_pane
+	566:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:lime_terracotta
+	255:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:lime_wool
+	287:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:lime_wool_slab
+	271:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:lime_wool_stairs
+	1445: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 53, 54, 83},                                 // minecraft:lingering_potion
+	1296: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:llama_spawn_egg
+	1535: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:lodestone
+	1493: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:loom
+	1374: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 83},                   // minecraft:mace
+	1419: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 74, 83, 85},                                 // minecraft:magenta_banner
+	1221: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:magenta_bed
+	1156: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 52, 83},                                     // minecraft:magenta_bundle
+	1553: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:magenta_candle
+	582:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83, 85},                                 // minecraft:magenta_carpet
+	691:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:magenta_concrete
+	739:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:magenta_concrete_powder
+	723:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:magenta_concrete_slab
+	707:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:magenta_concrete_stairs
+	1172: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 121},                                // minecraft:magenta_cushion
+	1201: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 46, 83},                                     // minecraft:magenta_dye
+	675:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:magenta_glazed_terracotta
+	952:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:magenta_harness
+	659:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:magenta_shulker_box
+	607:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:magenta_stained_glass
+	623:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:magenta_stained_glass_pane
+	563:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:magenta_terracotta
+	252:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:magenta_wool
+	284:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:magenta_wool_slab
+	268:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:magenta_wool_stairs
+	650:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:magma_block
+	1275: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:magma_cream
+	1358: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:magma_cube_spawn_egg
+	991:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:mangrove_boat
+	866:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:mangrove_button
+	992:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:mangrove_chest_boat
+	897:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:mangrove_door
+	425:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:mangrove_fence
+	940:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:mangrove_fence_gate
+	1123: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 118, 119},                           // minecraft:mangrove_hanging_sign
+	223:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:mangrove_leaves
+	171:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:mangrove_log
+	71:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:mangrove_planks
+	883:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:mangrove_pressure_plate
+	85:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84, 85},                                 // minecraft:mangrove_propagule
+	173:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84, 85},                                 // minecraft:mangrove_roots
+	384:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83, 85},                                 // minecraft:mangrove_shelf
+	1110: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 118, 119},                           // minecraft:mangrove_sign
+	349:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:mangrove_slab
+	523:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:mangrove_stairs
+	919:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:mangrove_trapdoor
+	211:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:mangrove_wood
+	1382: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:map
+	1568: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:medium_amethyst_bud
+	483:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:melon
+	1259: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:melon_seeds
+	1256: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83, 84},                             // minecraft:melon_slice
+	1134: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 24, 25, 40, 41, 83},                                 // minecraft:milk_bucket
+	966:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:minecart
+	1612: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:miner_pottery_sherd
+	1497: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 67, 83},                                     // minecraft:mojang_banner_pattern
+	1314: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:mooshroom_spawn_egg
+	333:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:moss_block
+	332:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:moss_carpet
+	393:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:mossy_cobblestone
+	810:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:mossy_cobblestone_slab
+	792:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:mossy_cobblestone_stairs
+	532:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:mossy_cobblestone_wall
+	808:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:mossy_stone_brick_slab
+	790:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:mossy_stone_brick_stairs
+	536:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:mossy_stone_brick_wall
+	450:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:mossy_stone_bricks
+	1613: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:mourner_pottery_sherd
+	59:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:mud
+	363:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:mud_brick_slab
+	495:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:mud_brick_stairs
+	539:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:mud_brick_wall
+	454:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:mud_bricks
+	174:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:muddy_mangrove_roots
+	1287: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:mule_spawn_egg
+	463:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:mushroom_stem
+	1061: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 25, 40, 41, 83},                             // minecraft:mushroom_stew
+	1474: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 66, 83},                                     // minecraft:music_disc_11
+	1460: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 66, 83},                                     // minecraft:music_disc_13
+	1478: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 66, 83},                                     // minecraft:music_disc_5
+	1462: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 66, 83},                                     // minecraft:music_disc_blocks
+	1463: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 66, 83},                                     // minecraft:music_disc_bounce
+	1461: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 66, 83},                                     // minecraft:music_disc_cat
+	1464: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 66, 83},                                     // minecraft:music_disc_chirp
+	1465: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 66, 83},                                     // minecraft:music_disc_creator
+	1466: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 66, 83},                                     // minecraft:music_disc_creator_music_box
+	1467: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 66, 83},                                     // minecraft:music_disc_far
+	1468: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 66, 83},                                     // minecraft:music_disc_lava_chicken
+	1469: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 66, 83},                                     // minecraft:music_disc_mall
+	1470: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 66, 83},                                     // minecraft:music_disc_mellohi
+	1476: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 66, 83},                                     // minecraft:music_disc_otherside
+	1479: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 66, 83},                                     // minecraft:music_disc_pigstep
+	1480: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 66, 83},                                     // minecraft:music_disc_precipice
+	1477: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 66, 83},                                     // minecraft:music_disc_relic
+	1471: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 66, 83},                                     // minecraft:music_disc_stal
+	1472: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 66, 83},                                     // minecraft:music_disc_strad
+	1481: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 66, 83},                                     // minecraft:music_disc_tears
+	1475: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 66, 83},                                     // minecraft:music_disc_wait
+	1473: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 66, 83},                                     // minecraft:music_disc_ward
+	1415: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83},                                 // minecraft:mutton
+	496:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:mycelium
+	1413: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:name_tag
+	1484: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:nautilus_shell
+	1306: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:nautilus_spawn_egg
+	1396: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:nether_brick
+	501:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:nether_brick_fence
+	364:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:nether_brick_slab
+	502:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:nether_brick_stairs
+	540:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:nether_brick_wall
+	498:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:nether_bricks
+	109:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:nether_gold_ore
+	110:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:nether_quartz_ore
+	324:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:nether_sprouts
+	1391: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 21, 27, 40, 41, 83},                                 // minecraft:nether_star
+	1269: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:nether_wart
+	651:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:nether_wart_block
+	1058: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 27, 28, 29, 31, 33, 40, 41, 43, 83},           // minecraft:netherite_axe
+	130:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 27, 40, 41, 83},                                     // minecraft:netherite_block
+	1095: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 27, 31, 32, 33, 40, 41, 83},                   // minecraft:netherite_boots
+	1093: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 27, 31, 32, 33, 40, 41, 83},                   // minecraft:netherite_chestplate
+	1092: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 27, 31, 32, 33, 40, 41, 83},                   // minecraft:netherite_helmet
+	1059: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 27, 28, 29, 31, 33, 40, 41, 43, 83},           // minecraft:netherite_hoe
+	1410: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 27, 32, 40, 41, 83},                                 // minecraft:netherite_horse_armor
+	1023: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 27, 40, 41, 64, 83},                                 // minecraft:netherite_ingot
+	1094: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 27, 31, 32, 33, 40, 41, 83},                   // minecraft:netherite_leggings
+	1488: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 27, 32, 40, 41, 83},                                 // minecraft:netherite_nautilus_armor
+	1057: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 27, 28, 29, 31, 33, 40, 41, 83},               // minecraft:netherite_pickaxe
+	1024: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 27, 40, 41, 83},                                     // minecraft:netherite_scrap
+	1056: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 27, 28, 29, 31, 33, 40, 41, 43, 83},           // minecraft:netherite_shovel
+	1453: {1, 2, 3, 5, 7, 8, 9, 10, 11, 12, 13, 16, 18, 19, 27, 29, 30, 31, 33, 38, 39, 40, 41, 83}, // minecraft:netherite_spear
+	1055: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 27, 28, 29, 31, 33, 40, 41, 83},               // minecraft:netherite_sword
+	1579: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:netherite_upgrade_smithing_template
+	433:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:netherrack
+	855:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:note_block
+	975:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:oak_boat
+	858:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:oak_button
+	976:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:oak_chest_boat
+	889:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:oak_door
+	417:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:oak_fence
+	932:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:oak_fence_gate
+	1115: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 118, 119},                           // minecraft:oak_hanging_sign
+	215:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:oak_leaves
+	163:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:oak_log
+	63:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:oak_planks
+	875:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:oak_pressure_plate
+	77:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84, 85},                                 // minecraft:oak_sapling
+	386:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83, 85},                                 // minecraft:oak_shelf
+	1102: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 118, 119},                           // minecraft:oak_sign
+	341:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:oak_slab
+	515:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:oak_stairs
+	911:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:oak_trapdoor
+	203:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:oak_wood
+	833:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:observer
+	394:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:obsidian
+	1239: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 49, 83},                                     // minecraft:ocean_monument_map
+	1297: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:ocelot_spawn_egg
+	1573: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:ochre_froglight
+	1657: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 24, 40, 41, 65, 83},                                 // minecraft:ominous_bottle
+	1655: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:ominous_trial_key
+	300:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:open_eyeblossom
+	1418: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 74, 83, 85},                                 // minecraft:orange_banner
+	1220: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:orange_bed
+	1155: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 52, 83},                                     // minecraft:orange_bundle
+	1552: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:orange_candle
+	581:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83, 85},                                 // minecraft:orange_carpet
+	690:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:orange_concrete
+	738:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:orange_concrete_powder
+	722:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:orange_concrete_slab
+	706:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:orange_concrete_stairs
+	1171: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 121},                                // minecraft:orange_cushion
+	1200: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 46, 83},                                     // minecraft:orange_dye
+	674:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:orange_glazed_terracotta
+	951:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:orange_harness
+	225:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:orange_poplar_leaves
+	658:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:orange_shulker_box
+	606:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:orange_stained_glass
+	622:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:orange_stained_glass_pane
+	562:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:orange_terracotta
+	307:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:orange_tulip
+	251:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:orange_wool
+	283:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:orange_wool_slab
+	267:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:orange_wool_stairs
+	310:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:oxeye_daisy
+	134:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:oxidized_chiseled_copper
+	123:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:oxidized_copper
+	468:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:oxidized_copper_bars
+	1632: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:oxidized_copper_bulb
+	477:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:oxidized_copper_chain
+	1640: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:oxidized_copper_chest
+	905:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:oxidized_copper_door
+	1648: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 78, 83},                                     // minecraft:oxidized_copper_golem_statue
+	1624: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:oxidized_copper_grate
+	1520: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:oxidized_copper_lantern
+	927:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:oxidized_copper_trapdoor
+	142:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:oxidized_cut_copper
+	158:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:oxidized_cut_copper_slab
+	150:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:oxidized_cut_copper_stairs
+	843:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:oxidized_lightning_rod
+	597:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:packed_ice
+	453:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:packed_mud
+	1099: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:painting
+	335:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:pale_hanging_moss
+	336:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:pale_moss_block
+	334:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:pale_moss_carpet
+	989:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:pale_oak_boat
+	865:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:pale_oak_button
+	990:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:pale_oak_chest_boat
+	896:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:pale_oak_door
+	424:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:pale_oak_fence
+	939:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:pale_oak_fence_gate
+	1122: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 118, 119},                           // minecraft:pale_oak_hanging_sign
+	222:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:pale_oak_leaves
+	169:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:pale_oak_log
+	70:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:pale_oak_planks
+	882:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:pale_oak_pressure_plate
+	84:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84, 85},                                 // minecraft:pale_oak_sapling
+	387:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83, 85},                                 // minecraft:pale_oak_shelf
+	1109: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 118, 119},                           // minecraft:pale_oak_sign
+	348:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:pale_oak_slab
+	522:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:pale_oak_stairs
+	918:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:pale_oak_trapdoor
+	209:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:pale_oak_wood
+	1298: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:panda_spawn_egg
+	1145: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:paper
+	1327: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:parched_spawn_egg
+	1289: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:parrot_spawn_egg
+	1575: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:pearlescent_froglight
+	602:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:peony
+	359:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:petrified_oak_slab
+	973:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:phantom_membrane
+	1344: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:phantom_spawn_egg
+	1282: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:pig_spawn_egg
+	1499: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 67, 83},                                     // minecraft:piglin_banner_pattern
+	1360: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:piglin_brute_spawn_egg
+	1390: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83, 87},                                 // minecraft:piglin_head
+	1359: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:piglin_spawn_egg
+	1350: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:pillager_spawn_egg
+	1423: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 74, 83, 85},                                 // minecraft:pink_banner
+	1225: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:pink_bed
+	1160: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 52, 83},                                     // minecraft:pink_bundle
+	1557: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:pink_candle
+	586:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83, 85},                                 // minecraft:pink_carpet
+	695:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:pink_concrete
+	743:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:pink_concrete_powder
+	727:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:pink_concrete_slab
+	711:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:pink_concrete_stairs
+	1176: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 121},                                // minecraft:pink_cushion
+	1205: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 46, 83},                                     // minecraft:pink_dye
+	679:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:pink_glazed_terracotta
+	956:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:pink_harness
+	329:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:pink_petals
+	663:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:pink_shulker_box
+	611:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:pink_stained_glass
+	627:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:pink_stained_glass_pane
+	567:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:pink_terracotta
+	309:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:pink_tulip
+	256:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:pink_wool
+	288:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:pink_wool_slab
+	272:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:pink_wool_stairs
+	829:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:piston
+	315:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:pitcher_plant
+	1437: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:pitcher_pod
+	1245: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 49, 83},                                     // minecraft:plains_village_map
+	1386: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:player_head
+	1614: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:plenty_pottery_sherd
+	57:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:podzol
+	1571: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:pointed_dripstone
+	1381: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83},                                 // minecraft:poisonous_potato
+	1299: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:polar_bear_spawn_egg
+	7:    {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_andesite
+	817:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_andesite_slab
+	800:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_andesite_stairs
+	437:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_basalt
+	1541: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_blackstone
+	1546: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_blackstone_brick_slab
+	1547: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_blackstone_brick_stairs
+	548:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_blackstone_brick_wall
+	1545: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_blackstone_bricks
+	857:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_blackstone_button
+	872:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_blackstone_pressure_plate
+	1542: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_blackstone_slab
+	1543: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_blackstone_stairs
+	547:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_blackstone_wall
+	44:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_cinnabar
+	45:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_cinnabar_slab
+	46:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_cinnabar_stairs
+	47:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_cinnabar_wall
+	10:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_deepslate
+	820:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_deepslate_slab
+	803:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_deepslate_stairs
+	550:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_deepslate_wall
+	5:    {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_diorite
+	809:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_diorite_slab
+	791:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_diorite_stairs
+	3:    {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_granite
+	806:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_granite_slab
+	788:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_granite_stairs
+	31:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_sulfur
+	32:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_sulfur_slab
+	33:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_sulfur_stairs
+	34:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_sulfur_wall
+	17:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_tuff
+	18:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_tuff_slab
+	19:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_tuff_stairs
+	20:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:polished_tuff_wall
+	993:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:poplar_boat
+	867:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:poplar_button
+	994:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:poplar_chest_boat
+	898:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:poplar_door
+	426:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:poplar_fence
+	941:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:poplar_fence_gate
+	1124: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 118, 119},                           // minecraft:poplar_hanging_sign
+	172:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:poplar_log
+	72:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:poplar_planks
+	884:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:poplar_pressure_plate
+	86:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84, 85},                                 // minecraft:poplar_sapling
+	385:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83, 85},                                 // minecraft:poplar_shelf
+	1111: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 118, 119},                           // minecraft:poplar_sign
+	350:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:poplar_slab
+	524:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:poplar_stairs
+	920:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:poplar_trapdoor
+	212:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:poplar_wood
+	1435: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:popped_chorus_fruit
+	302:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:poppy
+	1097: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83},                                 // minecraft:porkchop
+	1379: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 44, 83, 84},                         // minecraft:potato
+	27:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:potent_sulfur
+	1271: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 24, 25, 40, 41, 53, 83},                             // minecraft:potion
+	1131: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:powder_snow_bucket
+	945:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:powered_rail
+	637:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:prismarine
+	370:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:prismarine_brick_slab
+	641:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:prismarine_brick_stairs
+	638:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:prismarine_bricks
+	1399: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:prismarine_crystals
+	1398: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:prismarine_shard
+	369:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:prismarine_slab
+	640:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:prismarine_stairs
+	534:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:prismarine_wall
+	1615: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:prize_pottery_sherd
+	1193: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83},                                 // minecraft:pufferfish
+	1135: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 40, 41, 61, 83},                                 // minecraft:pufferfish_bucket
+	1307: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:pufferfish_spawn_egg
+	430:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:pumpkin
+	1392: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83, 84},                             // minecraft:pumpkin_pie
+	1258: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:pumpkin_seeds
+	1427: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 74, 83, 85},                                 // minecraft:purple_banner
+	1229: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:purple_bed
+	1164: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 52, 83},                                     // minecraft:purple_bundle
+	1561: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:purple_candle
+	590:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83, 85},                                 // minecraft:purple_carpet
+	699:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:purple_concrete
+	747:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:purple_concrete_powder
+	731:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:purple_concrete_slab
+	715:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:purple_concrete_stairs
+	1180: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 121},                                // minecraft:purple_cushion
+	1209: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 46, 83},                                     // minecraft:purple_dye
+	683:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:purple_glazed_terracotta
+	960:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:purple_harness
+	667:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:purple_shulker_box
+	615:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:purple_stained_glass
+	631:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:purple_stained_glass_pane
+	571:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:purple_terracotta
+	260:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:purple_wool
+	292:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:purple_wool_slab
+	276:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:purple_wool_stairs
+	399:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:purpur_block
+	400:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:purpur_pillar
+	368:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:purpur_slab
+	401:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:purpur_stairs
+	1015: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 64, 83},                                     // minecraft:quartz
+	557:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:quartz_block
+	558:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:quartz_bricks
+	559:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:quartz_pillar
+	365:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:quartz_slab
+	560:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:quartz_stairs
+	1400: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83},                                 // minecraft:rabbit
+	1403: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:rabbit_foot
+	1404: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:rabbit_hide
+	1300: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:rabbit_spawn_egg
+	1402: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 25, 40, 41, 83},                             // minecraft:rabbit_stew
+	947:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:rail
+	1594: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:raiser_armor_trim_smithing_template
+	1351: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:ravager_spawn_egg
+	1019: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:raw_copper
+	114:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:raw_copper_block
+	1021: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:raw_gold
+	115:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:raw_gold_block
+	1017: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:raw_iron
+	113:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:raw_iron_block
+	1152: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:recovery_compass
+	1431: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 74, 83, 85},                                 // minecraft:red_banner
+	1233: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:red_bed
+	1168: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 52, 83},                                     // minecraft:red_bundle
+	1565: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:red_candle
+	594:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83, 85},                                 // minecraft:red_carpet
+	703:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:red_concrete
+	751:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:red_concrete_powder
+	735:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:red_concrete_slab
+	719:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:red_concrete_stairs
+	1184: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 121},                                // minecraft:red_cushion
+	1213: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 46, 83},                                     // minecraft:red_dye
+	687:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:red_glazed_terracotta
+	964:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:red_harness
+	318:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:red_mushroom
+	462:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:red_mushroom_block
+	816:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:red_nether_brick_slab
+	799:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:red_nether_brick_stairs
+	542:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:red_nether_brick_wall
+	653:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:red_nether_bricks
+	224:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:red_poplar_leaves
+	91:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:red_sand
+	644:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:red_sandstone
+	366:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:red_sandstone_slab
+	647:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:red_sandstone_stairs
+	535:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:red_sandstone_wall
+	241:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:red_shrub
+	671:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:red_shulker_box
+	619:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:red_stained_glass
+	635:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:red_stained_glass_pane
+	575:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:red_terracotta
+	306:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:red_tulip
+	264:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:red_wool
+	296:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:red_wool_slab
+	280:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:red_wool_stairs
+	824:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 64, 83},                                     // minecraft:redstone
+	826:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:redstone_block
+	854:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:redstone_lamp
+	101:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:redstone_ore
+	825:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:redstone_torch
+	460:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:reinforced_deepslate
+	827:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:repeater
+	648:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:repeating_command_block
+	487:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:resin_block
+	1397: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 64, 83},                                     // minecraft:resin_brick
+	490:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:resin_brick_slab
+	489:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:resin_brick_stairs
+	491:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:resin_brick_wall
+	488:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:resin_bricks
+	486:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:resin_clump
+	1549: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:respawn_anchor
+	1589: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:rib_armor_trim_smithing_template
+	58:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:rooted_dirt
+	601:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:rose_bush
+	1264: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83},                                 // minecraft:rotten_flesh
+	949:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:saddle
+	1191: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83},                                 // minecraft:salmon
+	1136: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 40, 41, 61, 83},                                 // minecraft:salmon_bucket
+	1308: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:salmon_spawn_egg
+	88:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sand
+	234:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sandstone
+	357:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sandstone_slab
+	512:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sandstone_stairs
+	543:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sandstone_wall
+	1246: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 49, 83},                                     // minecraft:savanna_village_map
+	823:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:scaffolding
+	1616: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:scrape_pottery_sherd
+	503:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sculk
+	505:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sculk_catalyst
+	849:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sculk_sensor
+	506:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sculk_shrieker
+	504:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sculk_vein
+	643:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sea_lantern
+	249:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:sea_pickle
+	248:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:seagrass
+	1580: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sentry_armor_trim_smithing_template
+	1592: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:shaper_armor_trim_smithing_template
+	1617: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:sheaf_pottery_sherd
+	1255: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 40, 41, 83},                               // minecraft:shears
+	1283: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:sheep_spawn_egg
+	319:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:shelf_mushroom
+	1618: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:shelter_pottery_sherd
+	1446: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 33, 37, 40, 41, 74, 83},                   // minecraft:shield
+	246:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84, 85},                                 // minecraft:short_dry_grass
+	238:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:short_grass
+	1529: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:shroomlight
+	656:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:shulker_box
+	1455: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:shulker_shell
+	1367: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:shulker_spawn_egg
+	1593: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:silence_armor_trim_smithing_template
+	1345: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:silverfish_spawn_egg
+	1329: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:skeleton_horse_spawn_egg
+	1384: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83, 87},                                 // minecraft:skeleton_skull
+	1328: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:skeleton_spawn_egg
+	1496: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 67, 83},                                     // minecraft:skull_banner_pattern
+	1619: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:skull_pottery_sherd
+	1147: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:slime_ball
+	831:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:slime_block
+	1346: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:slime_spawn_egg
+	1567: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:small_amethyst_bud
+	339:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:small_dripleaf
+	1512: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:smithing_table
+	1507: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:smoker
+	438:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:smooth_basalt
+	372:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:smooth_quartz
+	813:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:smooth_quartz_slab
+	796:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:smooth_quartz_stairs
+	373:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:smooth_red_sandstone
+	807:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:smooth_red_sandstone_slab
+	789:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:smooth_red_sandstone_stairs
+	374:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:smooth_sandstone
+	812:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:smooth_sandstone_slab
+	795:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:smooth_sandstone_stairs
+	375:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:smooth_stone
+	356:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:smooth_stone_slab
+	754:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sniffer_egg
+	1315: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:sniffer_spawn_egg
+	1620: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 117},                                    // minecraft:snort_pottery_sherd
+	1588: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:snout_armor_trim_smithing_template
+	410:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:snow
+	412:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:snow_block
+	1319: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:snow_golem_spawn_egg
+	1132: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:snowball
+	1247: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 49, 83},                                     // minecraft:snowy_village_map
+	1528: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:soul_campfire
+	1516: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:soul_lantern
+	434:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:soul_sand
+	435:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:soul_soil
+	439:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:soul_torch
+	402:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:spawner
+	1443: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:spectral_arrow
+	1272: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83},                                 // minecraft:spider_eye
+	1338: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:spider_spawn_egg
+	1590: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:spire_armor_trim_smithing_template
+	1442: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 53, 83},                                     // minecraft:splash_potion
+	229:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sponge
+	316:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:spore_blossom
+	977:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:spruce_boat
+	859:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:spruce_button
+	978:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:spruce_chest_boat
+	890:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:spruce_door
+	418:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:spruce_fence
+	933:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:spruce_fence_gate
+	1116: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 118, 119},                           // minecraft:spruce_hanging_sign
+	216:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:spruce_leaves
+	164:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:spruce_log
+	64:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:spruce_planks
+	876:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:spruce_pressure_plate
+	78:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84, 85},                                 // minecraft:spruce_sapling
+	388:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83, 85},                                 // minecraft:spruce_shelf
+	1103: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 118, 119},                           // minecraft:spruce_sign
+	342:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:spruce_slab
+	516:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:spruce_stairs
+	912:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:spruce_trapdoor
+	204:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:spruce_wood
+	1188: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:spyglass
+	1309: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:squid_spawn_egg
+	1060: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:stick
+	830:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sticky_piston
+	1:    {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:stone
+	1038: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 43, 83},               // minecraft:stone_axe
+	362:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:stone_brick_slab
+	494:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:stone_brick_stairs
+	538:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:stone_brick_wall
+	449:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:stone_bricks
+	856:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:stone_button
+	1039: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 43, 83},               // minecraft:stone_hoe
+	1037: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 83},                   // minecraft:stone_pickaxe
+	871:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:stone_pressure_plate
+	1036: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 43, 83},               // minecraft:stone_shovel
+	355:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:stone_slab
+	1448: {1, 2, 3, 5, 7, 8, 9, 10, 11, 12, 13, 16, 18, 19, 29, 30, 31, 33, 38, 39, 40, 41, 83},     // minecraft:stone_spear
+	794:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:stone_stairs
+	1035: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 83},                   // minecraft:stone_sword
+	1513: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:stonecutter
+	1235: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:straw_bed
+	1330: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:stray_spawn_egg
+	1361: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:strider_spawn_egg
+	1062: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:string
+	182:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:stripped_acacia_log
+	194:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:stripped_acacia_wood
+	202:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:stripped_bamboo_block
+	180:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:stripped_birch_log
+	192:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:stripped_birch_wood
+	183:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:stripped_cherry_log
+	195:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:stripped_cherry_wood
+	200:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:stripped_crimson_hyphae
+	188:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:stripped_crimson_stem
+	184:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:stripped_dark_oak_log
+	196:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:stripped_dark_oak_wood
+	181:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:stripped_jungle_log
+	193:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:stripped_jungle_wood
+	186:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:stripped_mangrove_log
+	198:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:stripped_mangrove_wood
+	178:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:stripped_oak_log
+	190:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:stripped_oak_wood
+	185:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:stripped_pale_oak_log
+	197:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:stripped_pale_oak_wood
+	187:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:stripped_poplar_log
+	199:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:stripped_poplar_wood
+	179:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:stripped_spruce_log
+	191:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:stripped_spruce_wood
+	201:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:stripped_warped_hyphae
+	189:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:stripped_warped_stem
+	997:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:structure_block
+	655:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:structure_void
+	1217: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sugar
+	327:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:sugar_cane
+	26:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sulfur
+	36:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sulfur_brick_slab
+	37:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sulfur_brick_stairs
+	38:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sulfur_brick_wall
+	35:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sulfur_bricks
+	1140: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 61, 83},                                     // minecraft:sulfur_cube_bucket
+	1316: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:sulfur_cube_spawn_egg
+	28:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sulfur_slab
+	1572: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sulfur_spike
+	29:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sulfur_stairs
+	30:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:sulfur_wall
+	599:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:sunflower
+	90:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:suspicious_gravel
+	89:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:suspicious_sand
+	1492: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 25, 40, 41, 55, 83},                         // minecraft:suspicious_stew
+	1243: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 49, 83},                                     // minecraft:swamp_hut_map
+	1525: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83, 84},                             // minecraft:sweet_berries
+	1141: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 61, 83},                                     // minecraft:tadpole_bucket
+	1310: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:tadpole_spawn_egg
+	1248: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 49, 83},                                     // minecraft:taiga_village_map
+	247:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84, 85},                                 // minecraft:tall_dry_grass
+	603:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:tall_grass
+	838:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:target
+	596:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:terracotta
+	999:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 78, 83},                                     // minecraft:test_block
+	1000: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:test_instance_block
+	1587: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:tide_armor_trim_smithing_template
+	232:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:tinted_glass
+	1444: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 53, 54, 83},                                 // minecraft:tipped_arrow
+	853:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:tnt
+	969:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:tnt_minecart
+	395:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:torch
+	314:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:torchflower
+	1436: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:torchflower_seeds
+	1454: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 36, 40, 41, 83},                                     // minecraft:totem_of_undying
+	1320: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:trader_llama_spawn_egg
+	852:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83, 85},                                 // minecraft:trapped_chest
+	1654: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:trial_key
+	1653: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:trial_spawner
+	1483: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 40, 41, 83},                       // minecraft:trident
+	851:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:tripwire_hook
+	1192: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 24, 40, 41, 83},                                 // minecraft:tropical_fish
+	1138: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 23, 40, 41, 61, 83},                                 // minecraft:tropical_fish_bucket
+	1311: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:tropical_fish_spawn_egg
+	766:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:tube_coral
+	761:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:tube_coral_block
+	776:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:tube_coral_fan
+	12:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:tuff
+	22:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:tuff_brick_slab
+	23:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:tuff_brick_stairs
+	24:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:tuff_brick_wall
+	21:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:tuff_bricks
+	13:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:tuff_slab
+	14:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:tuff_stairs
+	15:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:tuff_wall
+	753:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:turtle_egg
+	1001: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 31, 32, 33, 40, 41, 83},                       // minecraft:turtle_helmet
+	1002: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:turtle_scute
+	1312: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:turtle_spawn_egg
+	326:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:twisting_vines
+	1656: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:vault
+	1574: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:verdant_froglight
+	1586: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:vex_armor_trim_smithing_template
+	1353: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:vex_spawn_egg
+	1321: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:villager_spawn_egg
+	1352: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:vindicator_spawn_egg
+	484:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:vine
+	1322: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:wandering_trader_spawn_egg
+	1584: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:ward_armor_trim_smithing_template
+	1347: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:warden_spawn_egg
+	1254: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 49, 83},                                     // minecraft:warm_ocean_ruins_map
+	870:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:warped_button
+	901:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:warped_door
+	429:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:warped_fence
+	944:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:warped_fence_gate
+	321:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:warped_fungus
+	972:  {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                   // minecraft:warped_fungus_on_a_stick
+	1127: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 118, 119},                               // minecraft:warped_hanging_sign
+	214:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:warped_hyphae
+	61:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:warped_nylium
+	75:   {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:warped_planks
+	887:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:warped_pressure_plate
+	323:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:warped_roots
+	389:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:warped_shelf
+	1114: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 118, 119},                               // minecraft:warped_sign
+	354:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:warped_slab
+	528:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:warped_stairs
+	176:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:warped_stem
+	923:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:warped_trapdoor
+	652:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:warped_wart_block
+	1129: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:water_bucket
+	135:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_chiseled_copper
+	469:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_copper_bars
+	124:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_copper_block
+	1633: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_copper_bulb
+	478:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_copper_chain
+	1641: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_copper_chest
+	906:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_copper_door
+	1649: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 78, 83},                                     // minecraft:waxed_copper_golem_statue
+	1625: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_copper_grate
+	1521: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_copper_lantern
+	928:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_copper_trapdoor
+	143:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_cut_copper
+	159:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_cut_copper_slab
+	151:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_cut_copper_stairs
+	136:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_exposed_chiseled_copper
+	125:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_exposed_copper
+	470:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_exposed_copper_bars
+	1634: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_exposed_copper_bulb
+	479:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_exposed_copper_chain
+	1642: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_exposed_copper_chest
+	907:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_exposed_copper_door
+	1650: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 78, 83},                                     // minecraft:waxed_exposed_copper_golem_statue
+	1626: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_exposed_copper_grate
+	1522: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_exposed_copper_lantern
+	929:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_exposed_copper_trapdoor
+	144:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_exposed_cut_copper
+	160:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_exposed_cut_copper_slab
+	152:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_exposed_cut_copper_stairs
+	845:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_exposed_lightning_rod
+	844:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_lightning_rod
+	138:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_oxidized_chiseled_copper
+	127:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_oxidized_copper
+	472:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_oxidized_copper_bars
+	1636: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_oxidized_copper_bulb
+	481:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_oxidized_copper_chain
+	1644: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_oxidized_copper_chest
+	909:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_oxidized_copper_door
+	1652: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 78, 83},                                     // minecraft:waxed_oxidized_copper_golem_statue
+	1628: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_oxidized_copper_grate
+	1524: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_oxidized_copper_lantern
+	931:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_oxidized_copper_trapdoor
+	146:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_oxidized_cut_copper
+	162:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_oxidized_cut_copper_slab
+	154:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_oxidized_cut_copper_stairs
+	847:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_oxidized_lightning_rod
+	137:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_weathered_chiseled_copper
+	126:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_weathered_copper
+	471:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_weathered_copper_bars
+	1635: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_weathered_copper_bulb
+	480:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_weathered_copper_chain
+	1643: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_weathered_copper_chest
+	908:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_weathered_copper_door
+	1651: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 78, 83},                                     // minecraft:waxed_weathered_copper_golem_statue
+	1627: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_weathered_copper_grate
+	1523: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_weathered_copper_lantern
+	930:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_weathered_copper_trapdoor
+	145:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_weathered_cut_copper
+	161:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_weathered_cut_copper_slab
+	153:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_weathered_cut_copper_stairs
+	846:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:waxed_weathered_lightning_rod
+	1591: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:wayfinder_armor_trim_smithing_template
+	133:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:weathered_chiseled_copper
+	122:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:weathered_copper
+	467:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:weathered_copper_bars
+	1631: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:weathered_copper_bulb
+	476:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:weathered_copper_chain
+	1639: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:weathered_copper_chest
+	904:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:weathered_copper_door
+	1647: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 78, 83},                                     // minecraft:weathered_copper_golem_statue
+	1623: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:weathered_copper_grate
+	1519: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:weathered_copper_lantern
+	926:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:weathered_copper_trapdoor
+	141:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:weathered_cut_copper
+	157:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:weathered_cut_copper_slab
+	149:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:weathered_cut_copper_stairs
+	842:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:weathered_lightning_rod
+	325:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:weeping_vines
+	230:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:wet_sponge
+	1066: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:wheat
+	1065: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:wheat_seeds
+	1417: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 74, 83, 85},                                 // minecraft:white_banner
+	1219: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:white_bed
+	1154: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 52, 83},                                     // minecraft:white_bundle
+	1551: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:white_candle
+	580:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83, 85},                                 // minecraft:white_carpet
+	689:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:white_concrete
+	737:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:white_concrete_powder
+	721:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:white_concrete_slab
+	705:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:white_concrete_stairs
+	1170: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 121},                                // minecraft:white_cushion
+	1199: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 46, 83},                                     // minecraft:white_dye
+	673:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:white_glazed_terracotta
+	950:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:white_harness
+	657:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:white_shulker_box
+	605:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:white_stained_glass
+	621:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:white_stained_glass_pane
+	561:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:white_terracotta
+	308:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:white_tulip
+	250:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:white_wool
+	282:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:white_wool_slab
+	266:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:white_wool_stairs
+	1583: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:wild_armor_trim_smithing_template
+	330:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:wildflowers
+	1370: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 26, 40, 41, 83},                                     // minecraft:wind_charge
+	1348: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:witch_spawn_egg
+	313:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:wither_rose
+	1385: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:wither_skeleton_skull
+	1332: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:wither_skeleton_spawn_egg
+	1331: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:wither_spawn_egg
+	1004: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 33, 40, 41, 83},                           // minecraft:wolf_armor
+	1290: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:wolf_spawn_egg
+	1028: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 43, 83, 85},           // minecraft:wooden_axe
+	1029: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 43, 83, 85},           // minecraft:wooden_hoe
+	1027: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 83, 85},               // minecraft:wooden_pickaxe
+	1026: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 43, 83, 85},           // minecraft:wooden_shovel
+	1447: {1, 2, 3, 5, 7, 8, 9, 10, 11, 12, 13, 16, 18, 19, 29, 30, 31, 33, 38, 39, 40, 41, 83, 85}, // minecraft:wooden_spear
+	1025: {1, 2, 3, 5, 9, 10, 11, 12, 13, 16, 18, 19, 28, 29, 31, 33, 40, 41, 83, 85},               // minecraft:wooden_sword
+	1240: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 49, 83},                                     // minecraft:woodland_mansion_map
+	1371: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 56, 83},                                     // minecraft:writable_book
+	1372: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 21, 40, 41, 83},                                     // minecraft:written_book
+	1421: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 74, 83, 85},                                 // minecraft:yellow_banner
+	1223: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:yellow_bed
+	1158: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 52, 83},                                     // minecraft:yellow_bundle
+	1555: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:yellow_candle
+	584:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83, 85},                                 // minecraft:yellow_carpet
+	693:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:yellow_concrete
+	741:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:yellow_concrete_powder
+	725:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:yellow_concrete_slab
+	709:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:yellow_concrete_stairs
+	1174: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85, 121},                                // minecraft:yellow_cushion
+	1203: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 46, 83},                                     // minecraft:yellow_dye
+	677:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:yellow_glazed_terracotta
+	954:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83},                                     // minecraft:yellow_harness
+	226:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 84},                                     // minecraft:yellow_poplar_leaves
+	661:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 77, 83},                                     // minecraft:yellow_shulker_box
+	609:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:yellow_stained_glass
+	625:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:yellow_stained_glass_pane
+	565:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83},                                         // minecraft:yellow_terracotta
+	254:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:yellow_wool
+	286:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:yellow_wool_slab
+	270:  {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 83, 85},                                     // minecraft:yellow_wool_stairs
+	1362: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:zoglin_spawn_egg
+	1387: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 32, 40, 41, 83, 87},                                 // minecraft:zombie_head
+	1334: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:zombie_horse_spawn_egg
+	1335: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:zombie_nautilus_spawn_egg
+	1333: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:zombie_spawn_egg
+	1336: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:zombie_villager_spawn_egg
+	1363: {1, 5, 9, 10, 11, 12, 13, 16, 18, 19, 40, 41, 60, 83},                                     // minecraft:zombified_piglin_spawn_egg
+}
+
 // defaultPotDecorationData holds the NBT of non-empty default pot decorations by item ID.
 var defaultPotDecorationData = map[int32][]byte{
 	392: {0xa, 0xa, 0x0, 0x4, 0x62, 0x61, 0x63, 0x6b, 0x8, 0x0, 0x2, 0x69, 0x64, 0x0, 0xf, 0x6d, 0x69, 0x6e, 0x65, 0x63, 0x72, 0x61, 0x66, 0x74, 0x3a, 0x62, 0x72, 0x69, 0x63, 0x6b, 0x0, 0xa, 0x0, 0x5, 0x66, 0x72, 0x6f, 0x6e, 0x74, 0x8, 0x0, 0x2, 0x69, 0x64, 0x0, 0xf, 0x6d, 0x69, 0x6e, 0x65, 0x63, 0x72, 0x61, 0x66, 0x74, 0x3a, 0x62, 0x72, 0x69, 0x63, 0x6b, 0x0, 0xa, 0x0, 0x4, 0x6c, 0x65, 0x66, 0x74, 0x8, 0x0, 0x2, 0x69, 0x64, 0x0, 0xf, 0x6d, 0x69, 0x6e, 0x65, 0x63, 0x72, 0x61, 0x66, 0x74, 0x3a, 0x62, 0x72, 0x69, 0x63, 0x6b, 0x0, 0xa, 0x0, 0x5, 0x72, 0x69, 0x67, 0x68, 0x74, 0x8, 0x0, 0x2, 0x69, 0x64, 0x0, 0xf, 0x6d, 0x69, 0x6e, 0x65, 0x63, 0x72, 0x61, 0x66, 0x74, 0x3a, 0x62, 0x72, 0x69, 0x63, 0x6b, 0x0, 0x0}, // minecraft:decorated_pot

@@ -138,6 +138,9 @@ func (s *Stack) ToSlot() (ns.Slot, error) {
 		}
 		differs, hv := componentDiffers(s.Components, defaults, id)
 		if !differs {
+			if s.Components.isRemoved(id) && defaultHasComponent(s.ID, id) {
+				slot.RemoveComponent(ns.VarInt(id))
+			}
 			continue
 		}
 		if hv {

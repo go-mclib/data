@@ -2,6 +2,7 @@ package items
 
 import (
 	"cmp"
+	"errors"
 	"fmt"
 	"maps"
 	"math"
@@ -51,10 +52,59 @@ func wireBridge(toNBT func(*ns.PacketBuffer) (nbt.Tag, error), fromNBT func(*ns.
 	}
 }
 
-func intFieldBridge(id int32, field func(*Components) *int32) nbtBridge {
+// intFieldBridge bridges an int component; check is the codec's bound
+// (nil for Codec.INT) returning its DataResult message for invalid values.
+func intFieldBridge(id int32, field func(*Components) *int32, check func(int32) string) nbtBridge {
 	return fieldBridge(id,
 		func(c *Components) nbt.Tag { return nbt.Int(*field(c)) },
-		func(c *Components, value nbt.Tag) error { *field(c) = intValue(value); return nil })
+		func(c *Components, value nbt.Tag) error {
+			v, err := codecInt(value)
+			if err != nil {
+				return err
+			}
+			if check != nil {
+				if msg := check(v); msg != "" {
+					return errors.New(msg)
+				}
+			}
+			*field(c) = v
+			return nil
+		})
+}
+
+// codecInt is Codec.INT through NbtOps: any numeric tag.
+func codecInt(value nbt.Tag) (int32, error) {
+	v, ok := nbt.NumericInt(value)
+	if !ok {
+		return 0, errors.New("Not a number")
+	}
+	return v, nil
+}
+
+// intRange is ExtraCodecs.intRange's check.
+func intRange(minimum, maximum int32) func(int32) string {
+	return func(v int32) string {
+		if v < minimum || v > maximum {
+			return fmt.Sprintf("Value must be within range [%d;%d]: %d", minimum, maximum, v)
+		}
+		return ""
+	}
+}
+
+// nonNegativeInt is ExtraCodecs.NON_NEGATIVE_INT's check.
+func nonNegativeInt(v int32) string {
+	if v < 0 {
+		return fmt.Sprintf("Value must be non-negative: %d", v)
+	}
+	return ""
+}
+
+// positiveInt is ExtraCodecs.POSITIVE_INT's check.
+func positiveInt(v int32) string {
+	if v < 1 {
+		return fmt.Sprintf("Value must be positive: %d", v)
+	}
+	return ""
 }
 
 func floatFieldBridge(id int32, field func(*Components) *float64) nbtBridge {
@@ -126,7 +176,10 @@ func textFieldBridge(id int32, field func(*Components) **ItemNameComponent) nbtB
 func enchantmentsFieldBridge(id int32, field func(*Components) *map[string]int32) nbtBridge {
 	return fieldBridge(id,
 		func(c *Components) nbt.Tag { return enchantmentsNBT(*field(c)) },
-		func(c *Components, value nbt.Tag) error { *field(c) = enchantmentsFromNBT(value); return nil })
+		func(c *Components, value nbt.Tag) (err error) {
+			*field(c), err = enchantmentsFromNBT(value)
+			return err
+		})
 }
 
 func dyeFieldBridge(id int32, field func(*Components) **int32) nbtBridge {
@@ -139,9 +192,12 @@ func dyeFieldBridge(id int32, field func(*Components) **int32) nbtBridge {
 		},
 		func(c *Components, value nbt.Tag) error {
 			name, ok := value.(nbt.String)
+			if !ok {
+				return fmt.Errorf("Not a string")
+			}
 			color := dyeID(string(name))
-			if !ok || color < 0 {
-				return fmt.Errorf("unknown dye color %v", value)
+			if color < 0 {
+				return fmt.Errorf("Unknown element name:%s", name)
 			}
 			*field(c) = &color
 			return nil
@@ -163,16 +219,17 @@ func aquaticVariantBridge(names map[int32]string) nbtBridge {
 			return nbt.String(name), nil
 		},
 		func(w *ns.PacketBuffer, value nbt.Tag) error {
+			// StringRepresentable.fromEnum codecs
 			name, ok := value.(nbt.String)
 			if !ok {
-				return fmt.Errorf("variant must be a string")
+				return fmt.Errorf("Not a string")
 			}
 			for id, candidate := range names {
 				if candidate == string(name) {
 					return w.WriteVarInt(ns.VarInt(id))
 				}
 			}
-			return fmt.Errorf("unknown variant %q", name)
+			return fmt.Errorf("Unknown element name:%s", name)
 		})
 }
 
@@ -313,12 +370,12 @@ func init() {
 		ComponentTropicalFishBaseColor:    aquaticVariantBridge(dyeNameMap()),
 		ComponentTropicalFishPatternColor: aquaticVariantBridge(dyeNameMap()),
 
-		ComponentDamage:                 intFieldBridge(ComponentDamage, func(c *Components) *int32 { return &c.Damage }),
-		ComponentMaxStackSize:           intFieldBridge(ComponentMaxStackSize, func(c *Components) *int32 { return &c.MaxStackSize }),
-		ComponentMaxDamage:              intFieldBridge(ComponentMaxDamage, func(c *Components) *int32 { return &c.MaxDamage }),
-		ComponentAdditionalTradeCost:    intFieldBridge(ComponentAdditionalTradeCost, func(c *Components) *int32 { return &c.AdditionalTradeCost }),
-		ComponentRepairCost:             intFieldBridge(ComponentRepairCost, func(c *Components) *int32 { return &c.RepairCost }),
-		ComponentOminousBottleAmplifier: intFieldBridge(ComponentOminousBottleAmplifier, func(c *Components) *int32 { return &c.OminousBottleAmplifier }),
+		ComponentDamage:                 intFieldBridge(ComponentDamage, func(c *Components) *int32 { return &c.Damage }, nonNegativeInt),
+		ComponentMaxStackSize:           intFieldBridge(ComponentMaxStackSize, func(c *Components) *int32 { return &c.MaxStackSize }, intRange(1, 99)),
+		ComponentMaxDamage:              intFieldBridge(ComponentMaxDamage, func(c *Components) *int32 { return &c.MaxDamage }, positiveInt),
+		ComponentAdditionalTradeCost:    intFieldBridge(ComponentAdditionalTradeCost, func(c *Components) *int32 { return &c.AdditionalTradeCost }, nil),
+		ComponentRepairCost:             intFieldBridge(ComponentRepairCost, func(c *Components) *int32 { return &c.RepairCost }, nonNegativeInt),
+		ComponentOminousBottleAmplifier: intFieldBridge(ComponentOminousBottleAmplifier, func(c *Components) *int32 { return &c.OminousBottleAmplifier }, intRange(0, 4)),
 		ComponentMapId: fieldBridge(ComponentMapId,
 			func(c *Components) nbt.Tag {
 				if c.MapID == nil {
@@ -330,8 +387,25 @@ func init() {
 		ComponentPotionDurationScale: floatFieldBridge(ComponentPotionDurationScale, func(c *Components) *float64 { return &c.PotionDurationScale }),
 		ComponentMinimumAttackCharge: floatFieldBridge(ComponentMinimumAttackCharge, func(c *Components) *float64 { return &c.MinimumAttackCharge }),
 		ComponentItemModel:           stringFieldBridge(ComponentItemModel, "minecraft:item_model", func(c *Components) *string { return &c.ItemModel }, nil),
-		ComponentRarity: stringFieldBridge(ComponentRarity, "minecraft:rarity", func(c *Components) *string { return &c.Rarity },
-			func(name string) bool { return slices.Contains(rarityNames, name) }),
+		ComponentRarity: fieldBridge(ComponentRarity,
+			func(c *Components) nbt.Tag {
+				if c.Rarity == "" {
+					return nil
+				}
+				return nbt.String(c.Rarity)
+			},
+			func(c *Components, value nbt.Tag) error {
+				// Rarity.CODEC (StringRepresentable.fromEnum)
+				name, ok := value.(nbt.String)
+				if !ok {
+					return fmt.Errorf("Not a string")
+				}
+				if !slices.Contains(rarityNames, string(name)) {
+					return fmt.Errorf("Unknown element name:%s", name)
+				}
+				c.Rarity = string(name)
+				return nil
+			}),
 		ComponentAttributeModifiers: fieldBridge(ComponentAttributeModifiers,
 			func(c *Components) nbt.Tag { return attributeModifiersNBT(c.AttributeModifiers) },
 			func(c *Components, value nbt.Tag) (err error) {
@@ -355,19 +429,26 @@ func init() {
 				if c.Food == nil {
 					return nil
 				}
-				return nbt.Compound{
-					"nutrition": nbt.Int(c.Food.Nutrition), "saturation": nbt.Float(c.Food.Saturation),
-					"can_always_eat": nbtBool(c.Food.CanAlwaysEat),
+				food := nbt.Compound{"nutrition": nbt.Int(c.Food.Nutrition), "saturation": nbt.Float(c.Food.Saturation)}
+				// optionalFieldOf("can_always_eat", false) omits its default
+				if c.Food.CanAlwaysEat {
+					food["can_always_eat"] = nbt.Byte(1)
 				}
+				return food
 			},
 			func(c *Components, value nbt.Tag) error {
 				compound, ok := value.(nbt.Compound)
 				if !ok {
 					return fmt.Errorf("food component must be a compound")
 				}
+				for _, key := range []string{"nutrition", "saturation"} {
+					if _, present := compound[key]; !present {
+						return fmt.Errorf("No key %s in MapLike[%s]", key, nbt.ToString(compound))
+					}
+				}
 				nutrition := intValue(compound["nutrition"])
 				if nutrition < 0 {
-					return fmt.Errorf("food nutrition must be non-negative")
+					return fmt.Errorf("Value must be non-negative: %d", nutrition)
 				}
 				c.Food = &Food{
 					Nutrition: nutrition, Saturation: floatValue(compound["saturation"]),
@@ -624,12 +705,75 @@ func init() {
 			func(c *Components) nbt.Tag { return fireworksNBT(c) },
 			fireworksFromNBT),
 	}
+	for _, group := range nbtBridgeGroups {
+		for id, bridge := range group() {
+			if _, dup := nbtBridges[id]; dup {
+				panic(fmt.Sprintf("items: duplicate NBT bridge for component %d", id))
+			}
+			nbtBridges[id] = bridge
+		}
+	}
+}
+
+// nbtBridgeGroups are the bridges defined beside their component data in
+// other files; registerNBTBridges runs during package variable
+// initialization, before init merges the groups into nbtBridges.
+var nbtBridgeGroups []func() map[int32]nbtBridge
+
+func registerNBTBridges(group func() map[int32]nbtBridge) bool {
+	nbtBridgeGroups = append(nbtBridgeGroups, group)
+	return true
 }
 
 // SupportsNBTComponent reports whether a component has an NBT/wire bridge.
 func SupportsNBTComponent(name string) bool {
 	_, ok := nbtBridges[registries.DataComponentType.Get(name)]
 	return ok
+}
+
+// HasComponent is ItemStack.has: whether the component is in the stack's
+// patch or, unless the patch removes it, in the item's prototype.
+func HasComponent(slot ns.Slot, name string) bool {
+	id := registries.DataComponentType.Get(name)
+	if slot.IsEmpty() || id < 0 || slices.Contains(slot.Components.Remove, ns.VarInt(id)) {
+		return false
+	}
+	for _, raw := range slot.Components.Add {
+		if int32(raw.ID) == id {
+			return true
+		}
+	}
+	return defaultHasComponent(int32(slot.ItemID), id)
+}
+
+// ComponentNBT is ItemStack.get encoded with the component's vanilla codec:
+// the stack's value of the component (patched or from the item's prototype)
+// as NBT. It reports false when the stack lacks the component or it has no
+// NBT bridge.
+func ComponentNBT(slot ns.Slot, name string) (nbt.Tag, bool) {
+	id := registries.DataComponentType.Get(name)
+	bridge, ok := nbtBridges[id]
+	if !ok || !HasComponent(slot, name) {
+		return nil, false
+	}
+	stack, err := FromSlot(slot)
+	if err != nil {
+		return nil, false
+	}
+	var data []byte
+	patched := false
+	for _, raw := range slot.Components.Add {
+		if int32(raw.ID) == id {
+			data, patched = raw.Data, true
+		}
+	}
+	if !patched {
+		if data, err = encodeComponent(stack.Components, id); err != nil {
+			return nil, false
+		}
+	}
+	value, err := bridge.toNBT(stack.Components, data)
+	return value, err == nil && value != nil
 }
 
 // HasWritableBookContent reports whether the effective stack is editable.
@@ -1769,14 +1913,67 @@ func enchantmentsNBT(enchantments map[string]int32) nbt.Compound {
 	return result
 }
 
-func enchantmentsFromNBT(value nbt.Tag) map[string]int32 {
-	result := map[string]int32{}
-	if compound, ok := value.(nbt.Compound); ok {
-		for name, level := range compound {
-			result[name] = intValue(level)
+// enchantmentsFromNBT is ItemEnchantments.CODEC: a map from enchantment ids
+// (Identifier syntax, namespace optional) to levels in [1;255].
+func enchantmentsFromNBT(value nbt.Tag) (map[string]int32, error) {
+	compound, ok := value.(nbt.Compound)
+	if !ok {
+		return nil, fmt.Errorf("Not a map: %s", nbt.ToString(value))
+	}
+	reg := registries.SynchronizedEntries["minecraft:enchantment"]
+	result := make(map[string]int32, len(compound))
+	// Codec.unboundedMap keeps the valid entries and reports the failed ones
+	// as "<errors> missed input: <failed entries>"
+	missed := nbt.Compound{}
+	var errs []string
+	for _, raw := range slices.Sorted(maps.Keys(compound)) {
+		name, valid := identifierOf(raw)
+		if !valid {
+			return nil, fmt.Errorf("Not a valid resource location: %s", raw)
+		}
+		if reg == nil || reg.Get(name) < 0 {
+			errs = append(errs, fmt.Sprintf("Failed to get element %s from registry minecraft:enchantment", name))
+			missed[raw] = compound[raw]
+			continue
+		}
+		level, err := codecInt(compound[raw])
+		if err == nil && (level < 1 || level > 255) {
+			// Codec.intRange
+			err = fmt.Errorf("Value %d outside of range [1:255]", level)
+		}
+		if err != nil {
+			errs = append(errs, err.Error())
+			missed[raw] = compound[raw]
+			continue
+		}
+		result[name] = level
+	}
+	if len(errs) > 0 {
+		return nil, fmt.Errorf("%s missed input: %s", strings.Join(errs, "; "), nbt.ToString(missed))
+	}
+	return result, nil
+}
+
+// identifierOf is Identifier.parse: "path" or "namespace:path", returned
+// namespaced.
+func identifierOf(raw string) (string, bool) {
+	namespace, path, found := strings.Cut(raw, ":")
+	if !found {
+		namespace, path = "minecraft", raw
+	} else if namespace == "" {
+		namespace = "minecraft"
+	}
+	for _, c := range namespace {
+		if !(c == '_' || c == '-' || c == '.' || c >= 'a' && c <= 'z' || c >= '0' && c <= '9') {
+			return "", false
 		}
 	}
-	return result
+	for _, c := range path {
+		if !(c == '_' || c == '-' || c == '.' || c == '/' || c >= 'a' && c <= 'z' || c >= '0' && c <= '9') {
+			return "", false
+		}
+	}
+	return namespace + ":" + path, namespace != ".."
 }
 
 func synchronizedHolderName(registry string, holderID ns.VarInt) (string, error) {

@@ -249,3 +249,51 @@ func TestBlockLight(t *testing.T) {
 		}
 	}
 }
+
+func TestProperties(t *testing.T) {
+	wheat := blocks.ID("minecraft:wheat")
+	age, ok := blocks.PropertyOf(wheat, "age")
+	if !ok || age.Kind != blocks.PropertyInt || len(age.Values) != 8 {
+		t.Fatalf("wheat age = %+v %v", age, ok)
+	}
+	for raw, want := range map[string]string{"7": "7", "07": "7", "+3": "3", "-0": "0"} {
+		if got, ok := age.Value(raw); !ok || got != want {
+			t.Errorf("age.Value(%q) = %q %v", raw, got, ok)
+		}
+	}
+	for _, raw := range []string{"8", "-1", "x", "", " 1"} {
+		if _, ok := age.Value(raw); ok {
+			t.Errorf("age.Value(%q) accepted", raw)
+		}
+	}
+	stairs := blocks.Properties(blocks.ID("minecraft:oak_stairs"))
+	var names []string
+	for _, p := range stairs {
+		names = append(names, p.Name)
+	}
+	if len(names) != 4 || names[0] != "facing" || names[3] != "waterlogged" {
+		t.Errorf("oak_stairs properties = %v", names)
+	}
+	if p, _ := blocks.PropertyOf(blocks.ID("minecraft:oak_stairs"), "waterlogged"); p.Kind != blocks.PropertyBool {
+		t.Errorf("waterlogged kind = %v", p.Kind)
+	}
+	if p, _ := blocks.PropertyOf(blocks.ID("minecraft:oak_stairs"), "facing"); p.Kind != blocks.PropertyEnum || p.Values[0] != "north" {
+		t.Errorf("facing = %+v", p)
+	}
+	if blocks.Properties(blocks.ID("minecraft:stone")) != nil {
+		t.Error("stone has no properties")
+	}
+}
+
+func TestBlockEntityTypes(t *testing.T) {
+	for block, want := range map[string]string{
+		"minecraft:chest": "minecraft:chest", "minecraft:red_wall_banner": "minecraft:banner",
+		"minecraft:white_shulker_box": "minecraft:shulker_box", "minecraft:oak_wall_hanging_sign": "minecraft:hanging_sign",
+		"minecraft:stone": "", "minecraft:white_bed": "",
+	} {
+		id := blocks.ID(block)
+		if got := blocks.BlockEntityType(id); got != want || blocks.HasBlockEntity(id) != (want != "") {
+			t.Errorf("%s: block entity type %q, want %q", block, got, want)
+		}
+	}
+}

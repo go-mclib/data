@@ -37,3 +37,63 @@ func TestGeneratedRecipeMetadata(t *testing.T) {
 		t.Fatalf("oak planks info = %+v", oakPlanks)
 	}
 }
+
+func TestSpecialRecipes(t *testing.T) {
+	types := map[string]string{}
+	for _, recipe := range recipes.SpecialRecipes {
+		types[recipe.Name] = recipe.Type
+	}
+	for name, want := range map[string]string{
+		"minecraft:repair_item":            "minecraft:crafting_special_repairitem",
+		"minecraft:decorated_pot":          "minecraft:crafting_decorated_pot",
+		"minecraft:firework_rocket":        "minecraft:crafting_special_firework_rocket",
+		"minecraft:white_banner_duplicate": "minecraft:crafting_special_bannerduplicate",
+	} {
+		if types[name] != want {
+			t.Errorf("special recipe %s type = %q, want %q", name, types[name], want)
+		}
+	}
+	// every vanilla recipe id is in exactly one table
+	seen := map[string]int{}
+	add := func(name string) { seen[name]++ }
+	for _, r := range recipes.ShapedRecipes {
+		add(r.Name)
+	}
+	for _, r := range recipes.ShapelessRecipes {
+		add(r.Name)
+	}
+	for _, r := range recipes.DyeRecipes {
+		add(r.Name)
+	}
+	for _, r := range recipes.ImbueRecipes {
+		add(r.Name)
+	}
+	for _, r := range recipes.TransmuteRecipes {
+		add(r.Name)
+	}
+	for _, r := range recipes.BrewingRecipes {
+		add(r.Name)
+	}
+	for _, list := range [][]recipes.Smelting{recipes.SmeltingRecipes, recipes.BlastingRecipes, recipes.SmokingRecipes, recipes.CampfireRecipes} {
+		for _, r := range list {
+			add(r.Name)
+		}
+	}
+	for _, r := range recipes.StonecuttingRecipes {
+		add(r.Name)
+	}
+	for _, r := range recipes.SmithingRecipes {
+		add(r.Name)
+	}
+	for _, r := range recipes.SpecialRecipes {
+		add(r.Name)
+	}
+	for name, n := range seen {
+		if n != 1 {
+			t.Errorf("recipe %s appears %d times", name, n)
+		}
+	}
+	if len(seen) != 2042 {
+		t.Errorf("recipe count = %d, want 2042 (vanilla 26.3 datapack)", len(seen))
+	}
+}

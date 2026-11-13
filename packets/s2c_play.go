@@ -5295,21 +5295,144 @@ func (p *S2CServerLinksPlay) Write(buf *ns.PacketBuffer) error {
 	return (*S2CServerLinksConfiguration)(p).Write(buf)
 }
 
-// S2CWaypoint represents "Waypoint".
+// Waypoint operations (ClientboundTrackedWaypointPacket.Operation).
+const (
+	WaypointTrack ns.VarInt = iota
+	WaypointUntrack
+	WaypointUpdate
+)
+
+// Tracked waypoint kinds (TrackedWaypoint.Type).
+const (
+	WaypointEmpty ns.VarInt = iota
+	WaypointVec3i
+	WaypointChunk
+	WaypointAzimuth
+)
+
+// S2CWaypoint represents "Waypoint" (ClientboundTrackedWaypointPacket): a
+// locator bar waypoint tracked, updated or untracked.
 //
 // https://minecraft.wiki/w/Java_Edition_protocol/Packets#Waypoint
 type S2CWaypoint struct {
-	Data ns.ByteArray // rest of the packet body, undecoded
+	Operation ns.VarInt
+	// The identifier is the source's UUID when IsUUID, else Name.
+	IsUUID bool
+	UUID   ns.UUID
+	Name   ns.String
+	// Icon (Waypoint.Icon): the waypoint_style_asset key and an optional RGB color.
+	Style    ns.Identifier
+	HasColor bool
+	Color    int32
+	Type     ns.VarInt
+	// X, Y, Z are the block (Vec3i) or chunk (X, Z) position; Angle the azimuth in radians.
+	X, Y, Z ns.VarInt
+	Angle   ns.Float32
 }
 
 func (p *S2CWaypoint) Read(buf *ns.PacketBuffer) error {
 	var err error
-	p.Data, err = buf.ReadRemaining()
+	if p.Operation, err = buf.ReadVarInt(); err != nil {
+		return err
+	}
+	isUUID, err := buf.ReadBool()
+	if err != nil {
+		return err
+	}
+	if p.IsUUID = bool(isUUID); p.IsUUID {
+		p.UUID, err = buf.ReadUUID()
+	} else {
+		p.Name, err = buf.ReadString(32767)
+	}
+	if err != nil {
+		return err
+	}
+	if p.Style, err = buf.ReadIdentifier(); err != nil {
+		return err
+	}
+	hasColor, err := buf.ReadBool()
+	if err != nil {
+		return err
+	}
+	p.HasColor, p.Color = bool(hasColor), 0
+	if p.HasColor {
+		var rgb [3]byte
+		if _, err := io.ReadFull(buf, rgb[:]); err != nil {
+			return err
+		}
+		p.Color = int32(rgb[0])<<16 | int32(rgb[1])<<8 | int32(rgb[2])
+	}
+	if p.Type, err = buf.ReadVarInt(); err != nil {
+		return err
+	}
+	switch p.Type {
+	case WaypointVec3i:
+		if p.X, err = buf.ReadVarInt(); err != nil {
+			return err
+		}
+		if p.Y, err = buf.ReadVarInt(); err != nil {
+			return err
+		}
+		p.Z, err = buf.ReadVarInt()
+	case WaypointChunk:
+		if p.X, err = buf.ReadVarInt(); err != nil {
+			return err
+		}
+		p.Z, err = buf.ReadVarInt()
+	case WaypointAzimuth:
+		p.Angle, err = buf.ReadFloat32()
+	}
 	return err
 }
 
 func (p *S2CWaypoint) Write(buf *ns.PacketBuffer) error {
-	return buf.WriteFixedByteArray(p.Data)
+	if err := buf.WriteVarInt(p.Operation); err != nil {
+		return err
+	}
+	if err := buf.WriteBool(ns.Boolean(p.IsUUID)); err != nil {
+		return err
+	}
+	var err error
+	if p.IsUUID {
+		err = buf.WriteUUID(p.UUID)
+	} else {
+		err = buf.WriteString(p.Name)
+	}
+	if err != nil {
+		return err
+	}
+	if err := buf.WriteIdentifier(p.Style); err != nil {
+		return err
+	}
+	if err := buf.WriteBool(ns.Boolean(p.HasColor)); err != nil {
+		return err
+	}
+	if p.HasColor {
+		if _, err := buf.Write([]byte{byte(p.Color >> 16), byte(p.Color >> 8), byte(p.Color)}); err != nil {
+			return err
+		}
+	}
+	if err := buf.WriteVarInt(p.Type); err != nil {
+		return err
+	}
+	switch p.Type {
+	case WaypointVec3i:
+		if err := buf.WriteVarInt(p.X); err != nil {
+			return err
+		}
+		if err := buf.WriteVarInt(p.Y); err != nil {
+			return err
+		}
+		return buf.WriteVarInt(p.Z)
+	case WaypointChunk:
+		if err := buf.WriteVarInt(p.X); err != nil {
+			return err
+		}
+		return buf.WriteVarInt(p.Z)
+	case WaypointAzimuth:
+		return buf.WriteFloat32(p.Angle)
+	}
+	return nil
 }
 
 // S2CClearDialogPlay represents "Clear Dialog (play)".
@@ -5320,21 +5443,31 @@ type S2CClearDialogPlay struct{}
 func (p *S2CClearDialogPlay) Read(*ns.PacketBuffer) error  { return nil }
 func (p *S2CClearDialogPlay) Write(*ns.PacketBuffer) error { return nil }
 
-// S2CShowDialogPlay represents "Show Dialog (play)".
+// S2CShowDialogPlay represents "Show Dialog (play)": a minecraft:dialog
+// holder (Dialog.STREAM_CODEC).
 //
 // https://minecraft.wiki/w/Java_Edition_protocol/Packets#Show_Dialog_(Play)
 type S2CShowDialogPlay struct {
-	Dialog ns.ByteArray // rest of the packet body, undecoded
+	// DialogID is the registry protocol id + 1, or 0 for the inline Dialog.
+	DialogID ns.VarInt
+	// Dialog is the inline definition (network NBT) when DialogID is 0.
+	Dialog nbt.Tag
 }
 
 func (p *S2CShowDialogPlay) Read(buf *ns.PacketBuffer) error {
 	var err error
-	p.Dialog, err = buf.ReadRemaining()
+	if p.DialogID, err = buf.ReadVarInt(); err != nil || p.DialogID != 0 {
+		return err
+	}
+	p.Dialog, err = buf.ReadNBT()
 	return err
 }
 
 func (p *S2CShowDialogPlay) Write(buf *ns.PacketBuffer) error {
-	return buf.WriteFixedByteArray(p.Dialog)
+	if err := buf.WriteVarInt(p.DialogID); err != nil || p.DialogID != 0 {
+		return err
+	}
+	return buf.WriteNBT(p.Dialog)
 }
 
 // S2CGameRuleValues represents "Game Rule Values" (new in 26.1).

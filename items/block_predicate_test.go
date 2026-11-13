@@ -75,6 +75,9 @@ func encodeBlockPredicates(t *testing.T, predicates ...wirePredicate) []byte {
 			w.WriteVarInt(1) // one partial: any value of a component type
 			w.WriteBool(false)
 			w.WriteVarInt(ns.VarInt(items.ComponentCustomName))
+			if err := w.WriteNBT(nbt.Compound{}); err != nil { // AnyValue's unit codec value
+				t.Fatal(err)
+			}
 		} else {
 			w.WriteVarInt(0)
 			w.WriteVarInt(0)

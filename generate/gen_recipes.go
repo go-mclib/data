@@ -59,9 +59,9 @@ func generateRecipes(recipeDir, outPath string) {
 	var sb strings.Builder
 	sb.WriteString(generatedFileHeader("recipes"))
 
-	var shaped, shapeless, dye, imbue, transmute, brewing, smelting, blasting, smoking, campfire, stonecutting, smithing strings.Builder
+	var shaped, shapeless, dye, imbue, transmute, brewing, smelting, blasting, smoking, campfire, stonecutting, smithing, special strings.Builder
 	nShaped, nShapeless, nDye, nImbue, nTransmute, nSmelting := 0, 0, 0, 0, 0, 0
-	nBlasting, nSmoking, nCampfire, nStonecutting, nSmithing, nBrewing := 0, 0, 0, 0, 0, 0
+	nBlasting, nSmoking, nCampfire, nStonecutting, nSmithing, nBrewing, nSpecial := 0, 0, 0, 0, 0, 0, 0
 	displayID := 0
 	groups := make(map[string]int)
 
@@ -159,6 +159,15 @@ func generateRecipes(recipeDir, outPath string) {
 			fmt.Fprintf(&smithing, "\t{%s, Type: %q, Template: %s, Base: %s, Addition: %s, Result: %q, Pattern: %q},\n",
 				info, r.Type, ingredientLiteral(parseIngredient(r.Template)), ingredientLiteral(parseIngredient(r.Base)), ingredientLiteral(parseIngredient(r.Addition)), res.ID, pattern)
 			nSmithing++
+		case "minecraft:crafting_decorated_pot":
+			fmt.Fprintf(&special, "\t{Name: %q, Type: %q},\n", recipeName, r.Type)
+			nSpecial++
+		default:
+			if !strings.HasPrefix(r.Type, "minecraft:crafting_special_") {
+				panic(fmt.Sprintf("unhandled recipe type %s in %s", r.Type, entry.Path))
+			}
+			fmt.Fprintf(&special, "\t{Name: %q, Type: %q},\n", recipeName, r.Type)
+			nSpecial++
 		}
 	}
 
@@ -186,6 +195,8 @@ func generateRecipes(recipeDir, outPath string) {
 	sb.WriteString(stonecutting.String())
 	sb.WriteString("}\n\nvar SmithingRecipes = []Smithing{\n")
 	sb.WriteString(smithing.String())
+	sb.WriteString("}\n\nvar SpecialRecipes = []Special{\n")
+	sb.WriteString(special.String())
 	sb.WriteString("}\n")
 
 	checkMinCount("shaped recipes", nShaped, 500)
@@ -200,9 +211,10 @@ func generateRecipes(recipeDir, outPath string) {
 	checkMinCount("campfire recipes", nCampfire, 8)
 	checkMinCount("stonecutting recipes", nStonecutting, 300)
 	checkMinCount("smithing recipes", nSmithing, 25)
+	checkMinCount("special recipes", nSpecial, 20)
 	writeFile(outPath, sb.String())
-	fmt.Printf("generated %d shaped, %d shapeless, %d dye, %d imbue, %d transmute, %d brewing, %d cooking, %d stonecutting, %d smithing recipes\n",
-		nShaped, nShapeless, nDye, nImbue, nTransmute, nBrewing, nSmelting+nBlasting+nSmoking+nCampfire, nStonecutting, nSmithing)
+	fmt.Printf("generated %d shaped, %d shapeless, %d dye, %d imbue, %d transmute, %d brewing, %d cooking, %d stonecutting, %d smithing, %d special recipes\n",
+		nShaped, nShapeless, nDye, nImbue, nTransmute, nBrewing, nSmelting+nBlasting+nSmoking+nCampfire, nStonecutting, nSmithing, nSpecial)
 }
 
 func recipeDisplayCount(recipe recipeJSON) int {

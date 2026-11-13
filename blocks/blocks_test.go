@@ -38,3 +38,21 @@ func TestBlockIDNotFound(t *testing.T) {
 		t.Errorf("BlockName for invalid ID = %q, want empty string", got)
 	}
 }
+
+func TestSolidFlags(t *testing.T) {
+	for _, c := range []struct {
+		block              string
+		solid, solidRender bool
+	}{
+		{"minecraft:stone", true, true},
+		{"minecraft:glass", true, false},
+		{"minecraft:oak_sign", true, false},
+		{"minecraft:air", false, false},
+		{"minecraft:short_grass", false, false},
+	} {
+		state := blocks.DefaultStateID(blocks.ID(c.block))
+		if blocks.IsSolid(state) != c.solid || blocks.IsSolidRender(state) != c.solidRender {
+			t.Errorf("%s: solid %v solidRender %v, want %v %v", c.block, blocks.IsSolid(state), blocks.IsSolidRender(state), c.solid, c.solidRender)
+		}
+	}
+}

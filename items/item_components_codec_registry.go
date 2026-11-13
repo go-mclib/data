@@ -746,11 +746,15 @@ func decodeDeathProtectionWire(buf *ns.PacketBuffer, w *ns.PacketBuffer) error {
 	return copyVarIntPrefixedList(buf, w, copyConsumeEffect)
 }
 
+// decodeKineticWeaponWire is KineticWeapon.STREAM_CODEC.
 func decodeKineticWeaponWire(buf *ns.PacketBuffer, w *ns.PacketBuffer) error {
-	if err := w.CopyFloat32(buf); err != nil { // damage multiplier
+	if err := w.CopyVarInt(buf); err != nil { // contact cooldown ticks
 		return err
 	}
-	// damage, dismount, knockback conditions
+	if err := w.CopyVarInt(buf); err != nil { // delay ticks
+		return err
+	}
+	// dismount, knockback, damage conditions
 	for range 3 {
 		if err := copyOptionalKineticConditions(buf, w); err != nil {
 			return err
@@ -759,7 +763,7 @@ func decodeKineticWeaponWire(buf *ns.PacketBuffer, w *ns.PacketBuffer) error {
 	if err := w.CopyFloat32(buf); err != nil { // forward movement
 		return err
 	}
-	if err := w.CopyVarInt(buf); err != nil { // delay ticks
+	if err := w.CopyFloat32(buf); err != nil { // damage multiplier
 		return err
 	}
 	if err := copyOptionalSoundEvent(buf, w); err != nil { // sound
@@ -768,16 +772,18 @@ func decodeKineticWeaponWire(buf *ns.PacketBuffer, w *ns.PacketBuffer) error {
 	return copyOptionalSoundEvent(buf, w) // hit sound
 }
 
+// decodePiercingWeaponWire is PiercingWeapon.STREAM_CODEC.
 func decodePiercingWeaponWire(buf *ns.PacketBuffer, w *ns.PacketBuffer) error {
-	// optional sound
-	if err := copyOptionalSoundEvent(buf, w); err != nil {
+	if err := w.CopyBool(buf); err != nil { // deals knockback
 		return err
 	}
-	// optional hit sound
-	if err := copyOptionalSoundEvent(buf, w); err != nil {
+	if err := w.CopyBool(buf); err != nil { // dismounts
 		return err
 	}
-	return nil
+	if err := copyOptionalSoundEvent(buf, w); err != nil { // sound
+		return err
+	}
+	return copyOptionalSoundEvent(buf, w) // hit sound
 }
 
 func decodePotionContentsWire(buf *ns.PacketBuffer, w *ns.PacketBuffer) error {
@@ -916,9 +922,10 @@ func decodeBlockStateWire(buf *ns.PacketBuffer, w *ns.PacketBuffer) error {
 	})
 }
 
+// decodeBeesWire is Bees.STREAM_CODEC: a list of BeehiveBlockEntity.Occupant.
 func decodeBeesWire(buf *ns.PacketBuffer, w *ns.PacketBuffer) error {
 	return copyVarIntPrefixedList(buf, w, func(buf, w *ns.PacketBuffer) error {
-		if err := copyNBT(buf, w); err != nil { // entity data
+		if err := decodeTypedEntityDataWire(buf, w); err != nil { // entity type + data
 			return err
 		}
 		if err := w.CopyVarInt(buf); err != nil { // ticks in hive

@@ -31,6 +31,17 @@ func IsFullBlock(stateID int32) bool {
 	return collisionFlags[stateID]&flagFullBlock != 0
 }
 
+// IsSolid is BlockState.isSolid (the legacy "solid" flag: forced, or a large
+// or full-height collision shape).
+func IsSolid(stateID int32) bool {
+	return stateID >= 0 && int(stateID) < len(collisionFlags) && collisionFlags[stateID]&flagSolid != 0
+}
+
+// IsSolidRender is BlockState.isSolidRender: the occlusion shape is a full block.
+func IsSolidRender(stateID int32) bool {
+	return stateID >= 0 && int(stateID) < len(collisionFlags) && collisionFlags[stateID]&flagSolidRender != 0
+}
+
 // CollisionCoordinates returns the original voxel grid planes for axis 0/1/2
 // (X/Y/Z), retaining internal planes relevant to clipping an initial overlap.
 func CollisionCoordinates(stateID int32, axis int) []float64 {

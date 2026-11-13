@@ -12,6 +12,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.LayeredRegistryAccess;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.component.DataComponentInitializers;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -28,15 +29,31 @@ import net.minecraft.server.packs.repository.ServerPacksSource;
 import net.minecraft.server.packs.resources.MultiPackResourceManager;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagLoader;
+import io.netty.buffer.Unpooled;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluids;
@@ -48,7 +65,10 @@ import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.io.Writer;
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.lang.reflect.ParameterizedType;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -57,7 +77,9 @@ import java.util.Base64;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
+import java.util.HexFormat;
 import java.util.Map;
+import java.util.Optional;
 import java.util.TreeMap;
 
 // standalone dumper: boots Minecraft's registries straight from the server jar
@@ -74,6 +96,8 @@ public final class Dump {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 	private static final Method FIRE_IGNITE_ODDS = fireOddsMethod("getIgniteOdds");
 	private static final Method FIRE_BURN_ODDS = fireOddsMethod("getBurnOdds");
+	private static final sun.misc.Unsafe UNSAFE = unsafe();
+	private static final Method DEFINE_SYNCHED_DATA = defineSynchedDataMethod();
 
 	public static void main(final String[] args) throws Exception {
 		final Path out = Path.of(args.length > 0 ? args[0] : "go-mclib-dump");
@@ -89,13 +113,17 @@ public final class Dump {
 				.forEach(Registry.PendingTags::apply);
 		}
 
+		final RegistryAccess.Frozen world = worldRegistries(packs);
+		// item components bind on data reload (ReloadableServerResources); entity
+		// defaults such as an empty thrown item construct ItemStacks
+		BuiltInRegistries.DATA_COMPONENT_INITIALIZERS.build(world).forEach(DataComponentInitializers.PendingComponents::apply);
 		write(out, "blocks.json", blocks());
-		write(out, "entities.json", entities());
+		write(out, "entities.json", entities(world));
 		write(out, "registries.json", registries());
 		write(out, "potions.json", potions());
 		write(out, "effects.json", effects());
 		write(out, "items.json", items());
-		write(out, "registry_network.json", registryNetwork(packs));
+		write(out, "registry_network.json", registryNetwork(world));
 
 		System.out.println("[mcdump] dump written to " + out.toAbsolutePath());
 	}
@@ -156,6 +184,24 @@ public final class Dump {
 			bobj.addProperty("hardness", round(def.getDestroySpeed(EmptyBlockGetter.INSTANCE, BlockPos.ZERO)));
 			bobj.addProperty("requiresTool", def.requiresCorrectToolForDrops());
 			bobj.addProperty("friction", block.getFriction());
+			// BlockBehaviour.getLootTable (Block.getDrops); "" for noLootTable blocks
+			bobj.addProperty("lootTable", block.getLootTable().map(k -> k.identifier().toString()).orElse(""));
+			// property kinds (Property subclass), keyed by name; values and their
+			// order come from the server report
+			final JsonObject kinds = new JsonObject();
+			for (final Property<?> prop : block.getStateDefinition().getProperties()) {
+				kinds.addProperty(prop.getName(), prop instanceof IntegerProperty ? "int" : prop instanceof BooleanProperty ? "bool" : "enum");
+			}
+			bobj.add("propertyKinds", kinds);
+			// BlockState.hasBlockEntity (EntityBlock) and the block entity type
+			// whose validBlocks contain the block
+			bobj.addProperty("hasBlockEntity", def.hasBlockEntity());
+			for (final BlockEntityType<?> type : sortedByKey(BuiltInRegistries.BLOCK_ENTITY_TYPE)) {
+				if (type.isValid(def)) {
+					bobj.addProperty("blockEntityType", BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type).toString());
+					break;
+				}
+			}
 
 			final JsonArray states = new JsonArray();
 			for (final BlockState state : block.getStateDefinition().getPossibleStates()) {
@@ -176,6 +222,8 @@ public final class Dump {
 				sobj.addProperty("blocksFluidFlow", state.is(BlockTags.BLOCKS_FLUID_FLOW));
 				sobj.addProperty("largeCollisionShape", state.hasLargeCollisionShape());
 				sobj.addProperty("suffocating", state.isSuffocating(EmptyBlockGetter.INSTANCE, BlockPos.ZERO));
+				sobj.addProperty("solid", state.isSolid());
+				sobj.addProperty("solidRender", state.isSolidRender());
 				int sturdyFaces = 0;
 				for (final Direction direction : Direction.values()) {
 					if (state.isFaceSturdy(EmptyBlockGetter.INSTANCE, BlockPos.ZERO, direction)) {
@@ -248,7 +296,8 @@ public final class Dump {
 	}
 
 	// entities: hitbox width/height, eye height, mob category, client tracking range.
-	private static JsonObject entities() {
+	private static JsonObject entities(final RegistryAccess access) throws ReflectiveOperationException {
+		final Map<EntityType<?>, Class<?>> classes = entityClasses();
 		final JsonObject root = new JsonObject();
 		for (final EntityType<?> type : sortedByKey(BuiltInRegistries.ENTITY_TYPE)) {
 			final EntityDimensions dim = type.getDimensions();
@@ -259,9 +308,91 @@ public final class Dump {
 			obj.addProperty("eyeHeight", round(dim.eyeHeight()));
 			obj.addProperty("category", type.getCategory().getName());
 			obj.addProperty("trackingRange", type.clientTrackingRange());
+			// EntityType.getDefaultLootTable; "" for noLootTable types
+			obj.addProperty("lootTable", type.getDefaultLootTable().map(k -> k.identifier().toString()).orElse(""));
+			obj.add("metadataDefaults", metadataDefaults(classes.get(type), access));
 			root.add(BuiltInRegistries.ENTITY_TYPE.getKey(type).toString(), obj);
 		}
 		return root;
+	}
+
+	// entityClasses maps each type to the class in its EntityTypes field's generic
+	// parameter (EntityType.getBaseClass is just Entity). Player is abstract; the
+	// server instantiates ServerPlayer.
+	private static Map<EntityType<?>, Class<?>> entityClasses() throws IllegalAccessException {
+		final Map<EntityType<?>, Class<?>> classes = new HashMap<>();
+		for (final Field field : EntityTypes.class.getFields()) {
+			if (Modifier.isStatic(field.getModifiers()) && field.getType() == EntityType.class
+				&& field.getGenericType() instanceof ParameterizedType parameterized
+				&& parameterized.getActualTypeArguments()[0] instanceof Class<?> cls) {
+				classes.put((EntityType<?>) field.get(null), cls == Player.class ? ServerPlayer.class : cls);
+			}
+		}
+		return classes;
+	}
+
+	// metadataDefaults: every SynchedEntityData item's defined (initial) value, the
+	// baseline ServerEntity compares against (getNonDefaultValues). The entity is
+	// allocated without running its constructor; only the Entity constructor's
+	// defines and defineSynchedData run, against a level carrying just the world
+	// registries (variant defaults) and a seeded random.
+	@SuppressWarnings("unchecked")
+	private static JsonArray metadataDefaults(final Class<?> cls, final RegistryAccess access) throws ReflectiveOperationException {
+		final Entity entity = (Entity) UNSAFE.allocateInstance(cls);
+		final Level level = (Level) UNSAFE.allocateInstance(ServerLevel.class);
+		putField(Level.class, "registryAccess", level, access);
+		putField(Entity.class, "level", entity, level);
+		putField(Entity.class, "random", entity, RandomSource.create(0L));
+		final SynchedEntityData.Builder builder = new SynchedEntityData.Builder(entity);
+		builder.define(entityAccessor("DATA_SHARED_FLAGS_ID"), (byte) 0);
+		builder.define(entityAccessor("DATA_AIR_SUPPLY_ID"), entity.getMaxAirSupply());
+		builder.define(entityAccessor("DATA_CUSTOM_NAME_VISIBLE"), false);
+		builder.define(entityAccessor("DATA_CUSTOM_NAME"), Optional.empty());
+		builder.define(entityAccessor("DATA_SILENT"), false);
+		builder.define(entityAccessor("DATA_NO_GRAVITY"), false);
+		builder.define(entityAccessor("DATA_POSE"), Pose.STANDING);
+		builder.define(entityAccessor("DATA_TICKS_FROZEN"), 0);
+		DEFINE_SYNCHED_DATA.invoke(entity, builder);
+		final SynchedEntityData data = builder.build();
+		final Field itemsField = SynchedEntityData.class.getDeclaredField("itemsById");
+		itemsField.setAccessible(true);
+		final JsonArray result = new JsonArray();
+		for (final SynchedEntityData.DataItem<?> item : (SynchedEntityData.DataItem<?>[]) itemsField.get(data)) {
+			final SynchedEntityData.DataValue<Object> value = (SynchedEntityData.DataValue<Object>) item.value();
+			final RegistryFriendlyByteBuf buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), access);
+			value.serializer().codec().encode(buf, value.value());
+			final byte[] bytes = new byte[buf.readableBytes()];
+			buf.readBytes(bytes);
+			final JsonObject entry = new JsonObject();
+			entry.addProperty("index", value.id());
+			entry.addProperty("serializer", EntityDataSerializers.getSerializedId(value.serializer()));
+			entry.addProperty("data", HexFormat.of().formatHex(bytes));
+			result.add(entry);
+		}
+		return result;
+	}
+
+	@SuppressWarnings("unchecked")
+	private static <T> EntityDataAccessor<T> entityAccessor(final String name) throws ReflectiveOperationException {
+		final Field field = Entity.class.getDeclaredField(name);
+		field.setAccessible(true);
+		return (EntityDataAccessor<T>) field.get(null);
+	}
+
+	private static void putField(final Class<?> owner, final String name, final Object target, final Object value) throws NoSuchFieldException {
+		UNSAFE.putObject(target, UNSAFE.objectFieldOffset(owner.getDeclaredField(name)), value);
+	}
+
+	// worldRegistries: the composite registry access a new world loads from the vanilla datapack
+	// (WorldLoader): static registries with their tags plus every datapack registry.
+	private static RegistryAccess.Frozen worldRegistries(final PackRepository packs) {
+		try (var resources = new MultiPackResourceManager(PackType.SERVER_DATA, packs.openAllSelected())) {
+			final LayeredRegistryAccess<RegistryLayer> initialLayers = RegistryLayer.createRegistryAccess();
+			final List<Registry.PendingTags<?>> staticTags = TagLoader.loadTagsForExistingRegistries(resources, initialLayers.getLayer(RegistryLayer.STATIC));
+			final List<HolderLookup.RegistryLookup<?>> context = TagLoader.buildUpdatedLookups(initialLayers.getAccessForLoading(RegistryLayer.WORLD), staticTags);
+			final RegistryAccess.Frozen world = RegistryDataLoader.load(resources, context, RegistryDataLoader.WORLD_REGISTRIES, Runnable::run).join();
+			return initialLayers.replaceFrom(RegistryLayer.WORLD, world).compositeAccess();
+		}
 	}
 
 	// registry_network: every synchronized registry, in RegistryDataLoader.SYNCHRONIZED_REGISTRIES
@@ -270,21 +401,13 @@ public final class Dump {
 	// listed element codec through the composite registry ops over NbtOps, entries in registry
 	// id order. Each element is the base64 of its network NBT (NbtIo.writeAnyTag), so tag types
 	// survive exactly. Compound key order is canonicalized (see canonical).
-	private static JsonArray registryNetwork(final PackRepository packs) {
-		try (var resources = new MultiPackResourceManager(PackType.SERVER_DATA, packs.openAllSelected())) {
-			final LayeredRegistryAccess<RegistryLayer> initialLayers = RegistryLayer.createRegistryAccess();
-			final List<Registry.PendingTags<?>> staticTags = TagLoader.loadTagsForExistingRegistries(resources, initialLayers.getLayer(RegistryLayer.STATIC));
-			final List<HolderLookup.RegistryLookup<?>> context = TagLoader.buildUpdatedLookups(initialLayers.getAccessForLoading(RegistryLayer.WORLD), staticTags);
-			final RegistryAccess.Frozen world = RegistryDataLoader.load(resources, context, RegistryDataLoader.WORLD_REGISTRIES, Runnable::run).join();
-			final RegistryAccess.Frozen composite = initialLayers.replaceFrom(RegistryLayer.WORLD, world).compositeAccess();
-			final DynamicOps<Tag> ops = composite.createSerializationContext(NbtOps.INSTANCE);
-
-			final JsonArray result = new JsonArray();
-			for (final RegistryDataLoader.RegistryData<?> data : RegistryDataLoader.SYNCHRONIZED_REGISTRIES) {
-				result.add(networkRegistry(ops, composite, data));
-			}
-			return result;
+	private static JsonArray registryNetwork(final RegistryAccess.Frozen composite) {
+		final DynamicOps<Tag> ops = composite.createSerializationContext(NbtOps.INSTANCE);
+		final JsonArray result = new JsonArray();
+		for (final RegistryDataLoader.RegistryData<?> data : RegistryDataLoader.SYNCHRONIZED_REGISTRIES) {
+			result.add(networkRegistry(ops, composite, data));
 		}
+		return result;
 	}
 
 	private static <T> JsonObject networkRegistry(final DynamicOps<Tag> ops, final RegistryAccess access, final RegistryDataLoader.RegistryData<T> data) {
@@ -355,6 +478,26 @@ public final class Dump {
 	}
 
 	// --- helpers ---
+
+	private static sun.misc.Unsafe unsafe() {
+		try {
+			final Field field = sun.misc.Unsafe.class.getDeclaredField("theUnsafe");
+			field.setAccessible(true);
+			return (sun.misc.Unsafe) field.get(null);
+		} catch (final ReflectiveOperationException exception) {
+			throw new ExceptionInInitializerError(exception);
+		}
+	}
+
+	private static Method defineSynchedDataMethod() {
+		try {
+			final Method method = Entity.class.getDeclaredMethod("defineSynchedData", SynchedEntityData.Builder.class);
+			method.setAccessible(true);
+			return method;
+		} catch (final ReflectiveOperationException exception) {
+			throw new ExceptionInInitializerError(exception);
+		}
+	}
 
 	private static Method fireOddsMethod(final String name) {
 		try {

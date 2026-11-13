@@ -35,6 +35,33 @@ func generateItems(items map[string]ItemJSON, registries map[string]RegistryJSON
 	}
 	sb.WriteString("}\n\n")
 
+	// default component presence: the typed literals cannot tell a component
+	// present with a zero value (damage 0, repair_cost 0) from an absent one
+	componentRegistry := registries["minecraft:data_component_type"]
+	sb.WriteString("// defaultComponentIDs lists, by item ID, the sorted IDs of the components\n")
+	sb.WriteString("// the item's prototype has.\n")
+	sb.WriteString("var defaultComponentIDs = map[int32][]int32{\n")
+	for _, itemName := range sortedKeys(items) {
+		var ids []int32
+		for name := range items[itemName].Components {
+			entry, ok := componentRegistry.Entries[name]
+			if !ok {
+				panic(fmt.Sprintf("%s: unknown default component %s", itemName, name))
+			}
+			ids = append(ids, entry.ProtocolID)
+		}
+		slices.Sort(ids)
+		fmt.Fprintf(&sb, "\t%d: {", itemRegistry.Entries[itemName].ProtocolID)
+		for i, id := range ids {
+			if i > 0 {
+				sb.WriteString(", ")
+			}
+			fmt.Fprintf(&sb, "%d", id)
+		}
+		fmt.Fprintf(&sb, "}, // %s\n", itemName)
+	}
+	sb.WriteString("}\n\n")
+
 	sb.WriteString("// defaultPotDecorationData holds the NBT of non-empty default pot decorations by item ID.\n")
 	sb.WriteString("var defaultPotDecorationData = map[int32][]byte{\n")
 	sb.WriteString(potDecorations.String())

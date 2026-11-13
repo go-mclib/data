@@ -14,6 +14,12 @@ type mcdumpEntity struct {
 	EyeHeight     float64 `json:"eyeHeight"`
 	Category      string  `json:"category"`
 	TrackingRange int     `json:"trackingRange"`
+	// MetadataDefaults are the SynchedEntityData defined values, in index order.
+	MetadataDefaults []struct {
+		Index      int    `json:"index"`
+		Serializer int    `json:"serializer"`
+		Data       string `json:"data"` // hex wire value
+	} `json:"metadataDefaults"`
 }
 
 // generateEntityDimensions emits standing hitbox dimensions (width, height, real eye

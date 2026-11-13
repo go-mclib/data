@@ -15,6 +15,10 @@ type Components struct {
 	present            [componentWords]uint64
 	rawPassthrough     map[int32][]byte
 	removedPassthrough map[int32]bool
+	// removed marks components the patch removes, so ToSlot can encode the
+	// removal of a prototype component whose typed value is the zero value
+	// (damage 0) and therefore indistinguishable from absent.
+	removed [componentWords]uint64
 
 	AdditionalTradeCost    int32
 	AttributeModifiers     []AttributeModifier

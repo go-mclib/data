@@ -26,15 +26,28 @@ func generateRegistryData(datapackDir string, synchronized map[string][]datapack
 		writeRegistryData(&sb, regID, synchronized[regID])
 	}
 	sb.WriteString("}\n\n")
-	sb.WriteString("// ReloadableRegistryData contains contextual number providers and their predicates.\n")
+	sb.WriteString("// ReloadableRegistryData contains the vanilla reloadable registries\n")
+	sb.WriteString("// (RegistryDataLoader.RELOADABLE_REGISTRIES): loot tables, predicates, item\n")
+	sb.WriteString("// modifiers and contextual number providers.\n")
 	sb.WriteString("// These server-side registries are not sent in configuration packets.\n")
 	sb.WriteString("var ReloadableRegistryData = map[string]map[string]json.RawMessage{\n")
 	for _, regID := range []string{
-		"minecraft:context_int_provider",
-		"minecraft:context_float_provider",
+		"minecraft:loot_table",
 		"minecraft:predicate",
+		"minecraft:context_float_provider",
+		"minecraft:context_int_provider",
+		"minecraft:item_modifier",
 	} {
-		writeRegistryData(&sb, regID, datapackEntries(filepath.Join(datapackDir, strings.TrimPrefix(regID, "minecraft:"))))
+		dir := filepath.Join(datapackDir, strings.TrimPrefix(regID, "minecraft:"))
+		var entries []datapackEntry
+		// vanilla ships no item modifiers: an absent directory is an empty registry
+		if _, err := os.Stat(dir); err == nil {
+			entries = datapackEntries(dir)
+		}
+		if regID == "minecraft:loot_table" {
+			checkMinCount("loot tables", len(entries), 1000)
+		}
+		writeRegistryData(&sb, regID, entries)
 	}
 	sb.WriteString("}\n")
 
