@@ -19,6 +19,13 @@ const DataVersion = data.DataVersion
 
 // ChunkToNBT serializes a chunks.Column to Anvil-format NBT bytes (uncompressed).
 func ChunkToNBT(col *chunks.Column) ([]byte, error) {
+	return nbt.EncodeFile(ChunkToTag(col), "")
+}
+
+// ChunkToTag serializes a chunks.Column to its Anvil-format root compound;
+// callers may add data the column does not hold (block entities) before
+// encoding it.
+func ChunkToTag(col *chunks.Column) nbt.Compound {
 	root := nbt.Compound{
 		"DataVersion": nbt.Int(DataVersion),
 		"xPos":        nbt.Int(col.X),
@@ -74,7 +81,7 @@ func ChunkToNBT(col *chunks.Column) ([]byte, error) {
 		root["structures"] = nbt.Compound{"starts": nbt.Compound{}, "References": nbt.Compound{}}
 	}
 
-	return nbt.EncodeFile(root, "")
+	return root
 }
 
 func sectionToNBT(sec *chunks.Section, sectionY int8, col *chunks.Column, sectionIdx int) nbt.Compound {
@@ -252,9 +259,6 @@ func NBTToChunk(data []byte) (*chunks.Column, error) {
 
 // NBTToChunkWithHeight deserializes a chunks.Column for a dimension height.
 func NBTToChunkWithHeight(data []byte, minY, sectionCount int) (*chunks.Column, error) {
-	if minY%16 != 0 || sectionCount <= 0 {
-		return nil, fmt.Errorf("invalid chunk height minY=%d sections=%d", minY, sectionCount)
-	}
 	tag, _, err := nbt.DecodeFile(data, nbt.WithMaxBytes(0))
 	if err != nil {
 		return nil, fmt.Errorf("decode NBT: %w", err)
@@ -262,6 +266,14 @@ func NBTToChunkWithHeight(data []byte, minY, sectionCount int) (*chunks.Column, 
 	root, ok := tag.(nbt.Compound)
 	if !ok {
 		return nil, fmt.Errorf("root is not compound")
+	}
+	return ChunkFromTag(root, minY, sectionCount)
+}
+
+// ChunkFromTag deserializes a chunk root compound for a dimension height.
+func ChunkFromTag(root nbt.Compound, minY, sectionCount int) (*chunks.Column, error) {
+	if minY%16 != 0 || sectionCount <= 0 {
+		return nil, fmt.Errorf("invalid chunk height minY=%d sections=%d", minY, sectionCount)
 	}
 
 	col := &chunks.Column{
@@ -371,11 +383,17 @@ func loadBlockStates(sec *chunks.Section, comp nbt.Compound) error {
 	stateIDs := make([]int32, paletteList.Len())
 	nonAir := int16(0)
 	for i, elem := range paletteList.Elements {
-		entry, ok := elem.(nbt.Compound)
-		if !ok {
-			continue
+		// BlockState.CODEC writes a state without properties as its block
+		// id; in a list mixed with compounds it is wrapped as {"": id}
+		var entry nbt.Compound
+		name := ""
+		switch e := elem.(type) {
+		case nbt.String:
+			name = string(e)
+		case nbt.Compound:
+			entry = e
+			name = cmp.Or(e.GetString("id"), e.GetString(""))
 		}
-		name := entry.GetString("id")
 		if name == "minecraft:air" || name == "" {
 			stateIDs[i] = 0
 			continue
