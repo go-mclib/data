@@ -165,6 +165,23 @@ func LightDampening(stateID int32) uint8 {
 	return lightDampening[stateID]
 }
 
+// PushReaction values: the 26.3 PushReaction ordinals.
+const (
+	PushNormal  uint8 = iota // PUSH_PULL
+	PushOnly                 // PUSH
+	PushDestroy              // POPPED
+	PushBlock                // IMMOVEABLE
+	PushIgnore               // IGNORE_ENTITY
+)
+
+// PushReaction is BlockState.getPistonPushReaction (a Push* value).
+func PushReaction(stateID int32) uint8 {
+	if stateID < 0 || int(stateID) >= len(pushReactions) {
+		return PushNormal
+	}
+	return pushReactions[stateID]
+}
+
 // blockStateData holds the data needed to calculate state IDs.
 type blockStateData struct {
 	BaseID     int32

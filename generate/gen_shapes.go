@@ -23,12 +23,20 @@ type mcdumpState struct {
 	Solid               bool  `json:"solid"`
 	SolidRender         bool  `json:"solidRender"`
 	SturdyFaces         uint8 `json:"sturdyFaces"`
+	RigidTop            bool  `json:"rigidTop"`  // UP face sturdy for SupportType.RIGID
+	CenterTop           bool  `json:"centerTop"` // UP face sturdy for SupportType.CENTER
 	FluidKind           uint8 `json:"fluidKind"`
 	FluidAmount         uint8 `json:"fluidAmount"`
 	FluidFalling        bool  `json:"fluidFalling"`
 	LightEmission       uint8 `json:"lightEmission"`
 	LightDampening      uint8 `json:"lightDampening"`
 	MapColor            uint8 `json:"mapColor"`
+	RedstoneConductor   bool  `json:"redstoneConductor"`
+	PushReaction        uint8 `json:"pushReaction"` // getPistonPushReaction ordinal
+	// CloneItem and CloneItemWithData are getCloneItemStack without a block
+	// entity (plain and includeData) as ItemStack.CODEC SNBT, "" when empty.
+	CloneItem         string `json:"cloneItem"`
+	CloneItemWithData string `json:"cloneItemWithData"`
 }
 
 // mcdumpBlock is one block of mcdump/blocks.json.
@@ -44,6 +52,7 @@ type mcdumpBlock struct {
 	HasBlockEntity  bool              `json:"hasBlockEntity"`
 	BlockEntityType string            `json:"blockEntityType"` // "" without one
 	LootTable       string            `json:"lootTable"`       // "" for noLootTable blocks
+	Instrument      string            `json:"instrument"`      // BlockBehaviour.Properties.instrument serialized name
 }
 
 // mcdumpBlocks is mcdump/blocks.json, loaded once and shared by the block
@@ -52,6 +61,9 @@ type mcdumpBlocks struct {
 	Blocks           map[string]mcdumpBlock `json:"blocks"`
 	Shapes           [][][]float64          `json:"shapes"`           // shape -> list of [minX,minY,minZ,maxX,maxY,maxZ]
 	ShapeCoordinates [][][]float64          `json:"shapeCoordinates"` // shape -> axis X/Y/Z -> voxel planes
+	// BlockEntityComponentKeys maps each block entity type to the keys its
+	// removeComponentsFromTag discards.
+	BlockEntityComponentKeys map[string][]string `json:"blockEntityComponentKeys"`
 }
 
 // states returns every block state ordered by state ID, so generated tables
@@ -80,6 +92,14 @@ const (
 	flagBlocksFluidFlow
 	flagSolid
 	flagSolidRender
+	flagRedstoneConductor
+)
+
+// sturdyFaces bits above the six directions: the UP face for the stricter
+// support types.
+const (
+	sturdyRigidTop  = 1 << 6
+	sturdyCenterTop = 1 << 7
 )
 
 const (
@@ -141,8 +161,17 @@ func generateBlockShapes(dump *mcdumpBlocks, states []mcdumpState, outPath strin
 		if s.SolidRender {
 			flags |= flagSolidRender
 		}
+		if s.RedstoneConductor {
+			flags |= flagRedstoneConductor
+		}
 		collisionFlags[s.ID] = flags
 		sturdyFaces[s.ID] = s.SturdyFaces
+		if s.RigidTop {
+			sturdyFaces[s.ID] |= sturdyRigidTop
+		}
+		if s.CenterTop {
+			sturdyFaces[s.ID] |= sturdyCenterTop
+		}
 		fluidStates[s.ID] = s.FluidKind | s.FluidAmount<<fluidAmountShift
 		if s.FluidFalling {
 			fluidStates[s.ID] |= fluidFalling
@@ -161,6 +190,11 @@ func generateBlockShapes(dump *mcdumpBlocks, states []mcdumpState, outPath strin
 	fmt.Fprintf(&sb, "\tflagBlocksFluidFlow = %d\n", flagBlocksFluidFlow)
 	fmt.Fprintf(&sb, "\tflagSolid = %d\n", flagSolid)
 	fmt.Fprintf(&sb, "\tflagSolidRender = %d\n", flagSolidRender)
+	fmt.Fprintf(&sb, "\tflagRedstoneConductor = %d\n", flagRedstoneConductor)
+	sb.WriteString(")\n\n")
+	sb.WriteString("// sturdyFaces bits beyond the six directions.\nconst (\n")
+	fmt.Fprintf(&sb, "\tsturdyRigidTop = %d\n", sturdyRigidTop)
+	fmt.Fprintf(&sb, "\tsturdyCenterTop = %d\n", sturdyCenterTop)
 	sb.WriteString(")\n\n")
 	sb.WriteString("// fluidStates layout: kind | amount<<fluidAmountShift | fluidFalling.\nconst (\n")
 	fmt.Fprintf(&sb, "\tfluidKindMask = %d\n", fluidKindMask)
@@ -220,14 +254,16 @@ func generateBlockShapes(dump *mcdumpBlocks, states []mcdumpState, outPath strin
 	fmt.Printf("block shapes: %d states, %d unique shapes\n", len(shapeByState), len(compact))
 }
 
-// generateBlockSupport emits the per-state fire, map-color, replaceability and
-// light tables plus per-block friction into the blocks package.
+// generateBlockSupport emits the per-state fire, map-color, replaceability,
+// light and piston push reaction tables plus per-block friction into the
+// blocks package.
 func generateBlockSupport(dump *mcdumpBlocks, states []mcdumpState, outPath string) {
 	igniteOdds := make([]uint8, len(states))
 	burnOdds := make([]uint8, len(states))
 	mapColors := make([]uint8, len(states))
 	lightEmission := make([]uint8, len(states))
 	lightDampening := make([]uint8, len(states))
+	pushReactions := make([]uint8, len(states))
 	replaceable := make([]uint64, (len(states)+63)/64)
 	for _, state := range states {
 		igniteOdds[state.ID] = state.IgniteOdds
@@ -235,6 +271,7 @@ func generateBlockSupport(dump *mcdumpBlocks, states []mcdumpState, outPath stri
 		mapColors[state.ID] = state.MapColor
 		lightEmission[state.ID] = state.LightEmission
 		lightDampening[state.ID] = state.LightDampening
+		pushReactions[state.ID] = state.PushReaction
 		if state.Replaceable {
 			replaceable[state.ID/64] |= 1 << (state.ID % 64)
 		}
@@ -256,6 +293,7 @@ func generateBlockSupport(dump *mcdumpBlocks, states []mcdumpState, outPath stri
 	writeUint8Array(&sb, "mapColors", mapColors)
 	writeUint8Array(&sb, "lightEmission", lightEmission)
 	writeUint8Array(&sb, "lightDampening", lightDampening)
+	writeUint8Array(&sb, "pushReactions", pushReactions)
 	writeUint64Array(&sb, "replaceableStates", replaceable)
 	sb.WriteString("// blockFriction is indexed by block protocol ID.\n")
 	sb.WriteString("var blockFriction = [...]float64{\n\t")

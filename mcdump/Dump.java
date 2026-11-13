@@ -47,17 +47,21 @@ import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.SupportType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -68,8 +72,10 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.io.Writer;
 import java.lang.reflect.Field;
+import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
+import java.lang.reflect.Proxy;
 import java.lang.reflect.ParameterizedType;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -119,7 +125,7 @@ public final class Dump {
 		// item components bind on data reload (ReloadableServerResources); entity
 		// defaults such as an empty thrown item construct ItemStacks
 		BuiltInRegistries.DATA_COMPONENT_INITIALIZERS.build(world).forEach(DataComponentInitializers.PendingComponents::apply);
-		write(out, "blocks.json", blocks());
+		write(out, "blocks.json", blocks(world));
 		write(out, "entities.json", entities(world));
 		write(out, "registries.json", registries());
 		write(out, "potions.json", potions());
@@ -200,8 +206,12 @@ public final class Dump {
 	}
 
 	// blocks: every state's palette id, properties, collision shape (deduped into
-	// a shapes table), replaceability, flammability, top-face sturdiness, hardness, and tool requirement.
-	private static JsonObject blocks() {
+	// a shapes table), replaceability, flammability, top-face sturdiness, hardness,
+	// tool requirement and clone item stack, plus the keys each block entity type's
+	// removeComponentsFromTag discards.
+	private static JsonObject blocks(final RegistryAccess world) {
+		final LevelReader level = cloneLevel(world);
+		final DynamicOps<Tag> ops = world.createSerializationContext(NbtOps.INSTANCE);
 		final JsonObject root = new JsonObject();
 		final JsonObject blocks = new JsonObject();
 		final List<JsonArray> shapeTable = new ArrayList<>();
@@ -219,6 +229,8 @@ public final class Dump {
 			bobj.addProperty("friction", block.getFriction());
 			// BlockBehaviour.getLootTable (Block.getDrops); "" for noLootTable blocks
 			bobj.addProperty("lootTable", block.getLootTable().map(k -> k.identifier().toString()).orElse(""));
+			// BlockBehaviour.Properties.instrument (constant per block)
+			bobj.addProperty("instrument", def.instrument().getSerializedName());
 			// property kinds (Property subclass), keyed by name; values and their
 			// order come from the server report
 			final JsonObject kinds = new JsonObject();
@@ -257,6 +269,8 @@ public final class Dump {
 				sobj.addProperty("suffocating", state.isSuffocating(EmptyBlockGetter.INSTANCE, BlockPos.ZERO));
 				sobj.addProperty("solid", state.isSolid());
 				sobj.addProperty("solidRender", state.isSolidRender());
+				sobj.addProperty("redstoneConductor", state.isRedstoneConductor(EmptyBlockGetter.INSTANCE, BlockPos.ZERO));
+				sobj.addProperty("pushReaction", state.getPistonPushReaction().ordinal());
 				int sturdyFaces = 0;
 				for (final Direction direction : Direction.values()) {
 					if (state.isFaceSturdy(EmptyBlockGetter.INSTANCE, BlockPos.ZERO, direction)) {
@@ -264,6 +278,8 @@ public final class Dump {
 					}
 				}
 				sobj.addProperty("sturdyFaces", sturdyFaces);
+				sobj.addProperty("rigidTop", state.isFaceSturdy(EmptyBlockGetter.INSTANCE, BlockPos.ZERO, Direction.UP, SupportType.RIGID));
+				sobj.addProperty("centerTop", state.isFaceSturdy(EmptyBlockGetter.INSTANCE, BlockPos.ZERO, Direction.UP, SupportType.CENTER));
 				final var fluid = state.getFluidState();
 				// Both source and flowing variants share the same contained-fluid kind.
 				sobj.addProperty("fluidKind", fluid.getType().isSame(Fluids.WATER) ? 1 : fluid.getType().isSame(Fluids.LAVA) ? 2 : 0);
@@ -272,6 +288,10 @@ public final class Dump {
 				sobj.addProperty("lightEmission", state.getLightEmission());
 				sobj.addProperty("lightDampening", state.getLightDampening());
 				sobj.addProperty("mapColor", Byte.toUnsignedInt(state.getMapColor(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).getPackedId(net.minecraft.world.level.material.MapColor.Brightness.NORMAL)) >> 2);
+				// BlockState.getCloneItemStack without a block entity, plain and
+				// with includeData (creative ctrl-pick)
+				sobj.addProperty("cloneItem", cloneItem(state, level, ops, false));
+				sobj.addProperty("cloneItemWithData", cloneItem(state, level, ops, true));
 				states.add(sobj);
 			}
 			bobj.add("states", states);
@@ -289,7 +309,68 @@ public final class Dump {
 			coordinates.add(coords);
 		}
 		root.add("shapeCoordinates", coordinates);
+		root.add("blockEntityComponentKeys", blockEntityComponentKeys());
 		return root;
+	}
+
+	// cloneItem is state.getCloneItemStack at the origin of level encoded with
+	// ItemStack.CODEC as SNBT; "" for ItemStack.EMPTY.
+	private static String cloneItem(final BlockState state, final LevelReader level, final DynamicOps<Tag> ops, final boolean includeData) {
+		final ItemStack stack = state.getCloneItemStack(level, BlockPos.ZERO, includeData);
+		if (stack.isEmpty()) {
+			return "";
+		}
+		return canonical(ItemStack.CODEC.encodeStart(ops, stack).getOrThrow()).toString();
+	}
+
+	// cloneLevel is the LevelReader getCloneItemStack reads: the world
+	// registries and no block entities. Default methods run as declared; any
+	// other abstract method is unexpected and fails the dump.
+	private static LevelReader cloneLevel(final RegistryAccess world) {
+		final InvocationHandler handler = (proxy, method, args) -> {
+			if (method.getName().equals("registryAccess") && method.getParameterCount() == 0) {
+				return world;
+			}
+			if (method.getName().equals("getBlockEntity") && method.getParameterCount() == 1) {
+				return null;
+			}
+			if (method.isDefault()) {
+				return InvocationHandler.invokeDefault(proxy, method, args);
+			}
+			throw new UnsupportedOperationException("getCloneItemStack called LevelReader." + method.getName());
+		};
+		return (LevelReader) Proxy.newProxyInstance(LevelReader.class.getClassLoader(), new Class<?>[]{LevelReader.class}, handler);
+	}
+
+	// blockEntityComponentKeys: per block entity type, the keys
+	// BlockEntity.removeComponentsFromTag discards (the saved fields its
+	// collected components carry), recorded through a ValueOutput.
+	private static JsonObject blockEntityComponentKeys() {
+		final JsonObject result = new JsonObject();
+		for (final BlockEntityType<?> type : sortedByKey(BuiltInRegistries.BLOCK_ENTITY_TYPE)) {
+			BlockState valid = null;
+			for (final Block block : sortedByKey(BuiltInRegistries.BLOCK)) {
+				if (type.isValid(block.defaultBlockState())) {
+					valid = block.defaultBlockState();
+					break;
+				}
+			}
+			if (valid == null) {
+				throw new IllegalStateException("no valid block for " + BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type));
+			}
+			final JsonArray keys = new JsonArray();
+			final InvocationHandler handler = (proxy, method, args) -> {
+				if (method.getName().equals("discard")) {
+					keys.add((String) args[0]);
+					return null;
+				}
+				throw new UnsupportedOperationException("removeComponentsFromTag called ValueOutput." + method.getName());
+			};
+			final ValueOutput output = (ValueOutput) Proxy.newProxyInstance(ValueOutput.class.getClassLoader(), new Class<?>[]{ValueOutput.class}, handler);
+			type.create(BlockPos.ZERO, valid).removeComponentsFromTag(output);
+			result.add(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type).toString(), keys);
+		}
+		return result;
 	}
 
 	private static int shapeIndexOf(final VoxelShape shape, final List<JsonArray> table, final List<JsonArray> coordinateTable, final Map<String, Integer> index) {

@@ -42,6 +42,12 @@ func IsSolidRender(stateID int32) bool {
 	return stateID >= 0 && int(stateID) < len(collisionFlags) && collisionFlags[stateID]&flagSolidRender != 0
 }
 
+// IsRedstoneConductor is BlockState.isRedstoneConductor without a level
+// (EmptyBlockGetter at the origin).
+func IsRedstoneConductor(stateID int32) bool {
+	return stateID >= 0 && int(stateID) < len(collisionFlags) && collisionFlags[stateID]&flagRedstoneConductor != 0
+}
+
 // CollisionCoordinates returns the original voxel grid planes for axis 0/1/2
 // (X/Y/Z), retaining internal planes relevant to clipping an initial overlap.
 func CollisionCoordinates(stateID int32, axis int) []float64 {
@@ -87,6 +93,16 @@ const (
 func IsFaceSturdy(stateID int32, direction int) bool {
 	return stateID >= 0 && int(stateID) < len(sturdyFaces) && direction >= 0 && direction < 6 &&
 		sturdyFaces[stateID]&(1<<direction) != 0
+}
+
+// IsTopRigid is BlockState.isFaceSturdy(UP, SupportType.RIGID).
+func IsTopRigid(stateID int32) bool {
+	return stateID >= 0 && int(stateID) < len(sturdyFaces) && sturdyFaces[stateID]&sturdyRigidTop != 0
+}
+
+// IsTopCenter is BlockState.isFaceSturdy(UP, SupportType.CENTER).
+func IsTopCenter(stateID int32) bool {
+	return stateID >= 0 && int(stateID) < len(sturdyFaces) && sturdyFaces[stateID]&sturdyCenterTop != 0
 }
 
 // FluidState returns the contained fluid: kind 0 empty, 1 water, 2 lava,

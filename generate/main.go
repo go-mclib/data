@@ -62,6 +62,8 @@ func main() {
 	generateTagData(filepath.Join(datapackDir, "tags"), filepath.Join(outDir, "registries", "tag_data_gen.go"))
 	generateLootTableIDs(&blockDump, entityDump, filepath.Join(outDir, "blocks", "block_loot_gen.go"), filepath.Join(outDir, "entities", "entity_loot_gen.go"))
 	generateBlockHardness(&blockDump, filepath.Join(outDir, "blocks", "block_hardness_gen.go"))
+	generateCloneItems(&blockDump, filepath.Join(outDir, "blocks", "clone_items_gen.go"))
+	generateBlockInstruments(&blockDump, filepath.Join(outDir, "blocks", "block_instruments_gen.go"))
 	generateBlockSupport(&blockDump, blockStates, filepath.Join(outDir, "blocks", "block_support_gen.go"))
 	generateMobEffectColors(filepath.Join(mcdumpDir, "effects.json"), filepath.Join(outDir, "registries", "mob_effect_colors_gen.go"))
 	generateCraftingRemainders(filepath.Join(mcdumpDir, "items.json"), registries, filepath.Join(outDir, "items", "crafting_remainders_gen.go"))
