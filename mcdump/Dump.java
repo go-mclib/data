@@ -295,7 +295,8 @@ public final class Dump {
 		return prop.getName(state.getValue(prop));
 	}
 
-	// entities: hitbox width/height, eye height, mob category, client tracking range.
+	// entities: hitbox width/height, eye height, mob category, client tracking
+	// range, update interval and delta tracking (ServerEntity).
 	private static JsonObject entities(final RegistryAccess access) throws ReflectiveOperationException {
 		final Map<EntityType<?>, Class<?>> classes = entityClasses();
 		final JsonObject root = new JsonObject();
@@ -308,12 +309,31 @@ public final class Dump {
 			obj.addProperty("eyeHeight", round(dim.eyeHeight()));
 			obj.addProperty("category", type.getCategory().getName());
 			obj.addProperty("trackingRange", type.clientTrackingRange());
+			// ChunkMap.addEntity: UpdateInterval.NEVER (0 here) when the type has none
+			obj.addProperty("updateInterval", type.hasUpdateInterval() ? type.updateInterval() : 0);
+			obj.addProperty("trackDeltas", type.trackDeltas());
+			obj.addProperty("steppedInterpolation", steppedInterpolation(classes.get(type)));
 			// EntityType.getDefaultLootTable; "" for noLootTable types
 			obj.addProperty("lootTable", type.getDefaultLootTable().map(k -> k.identifier().toString()).orElse(""));
 			obj.add("metadataDefaults", metadataDefaults(classes.get(type), access));
 			root.add(BuiltInRegistries.ENTITY_TYPE.getKey(type).toString(), obj);
 		}
 		return root;
+	}
+
+	// steppedInterpolation reports entities whose createInterpolationHandler is
+	// LivingEntity's (SteppedInterpolationHandler.create): on the server their
+	// movement is tracked as SteppedInterpolationTracker paths.
+	private static boolean steppedInterpolation(final Class<?> cls) {
+		for (Class<?> c = cls; c != null; c = c.getSuperclass()) {
+			try {
+				c.getDeclaredMethod("createInterpolationHandler");
+				return c == net.minecraft.world.entity.LivingEntity.class;
+			} catch (final NoSuchMethodException e) {
+				// inherited: keep walking up
+			}
+		}
+		return false;
 	}
 
 	// entityClasses maps each type to the class in its EntityTypes field's generic

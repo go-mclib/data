@@ -54,6 +54,7 @@ func main() {
 	generateEntityMetadata(filepath.Join(baseDir, "entity_metadata.include.json"), filepath.Join(outDir, "entities"))
 	generateBlockShapes(&blockDump, blockStates, filepath.Join(outDir, "blocks", "shapes_gen.go"))
 	generateEntityDimensions(entityDump, filepath.Join(outDir, "entities", "dimensions_gen.go"))
+	generateEntityTracking(entityDump, filepath.Join(outDir, "entities", "tracking_gen.go"))
 	generateEntityMetadataDefaults(entityDump, filepath.Join(outDir, "entities", "metadata_defaults_gen.go"))
 	generateRegistryData(datapackDir, synchronized, filepath.Join(outDir, "registries", "registry_data_gen.go"))
 	generateRegistryNetwork(networkDump, synchronized, filepath.Join(outDir, "registries", "registry_network_gen.go"))

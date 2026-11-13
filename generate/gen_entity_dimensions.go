@@ -14,6 +14,11 @@ type mcdumpEntity struct {
 	EyeHeight     float64 `json:"eyeHeight"`
 	Category      string  `json:"category"`
 	TrackingRange int     `json:"trackingRange"`
+	// UpdateInterval is 0 for types without one (UpdateInterval.NEVER).
+	UpdateInterval int  `json:"updateInterval"`
+	TrackDeltas    bool `json:"trackDeltas"`
+	// SteppedInterpolation: LivingEntity's SteppedInterpolationHandler.
+	SteppedInterpolation bool `json:"steppedInterpolation"`
 	// MetadataDefaults are the SynchedEntityData defined values, in index order.
 	MetadataDefaults []struct {
 		Index      int    `json:"index"`
@@ -41,6 +46,33 @@ func generateEntityDimensions(ents map[string]mcdumpEntity, outPath string) {
 
 	writeFile(outPath, sb.String())
 	fmt.Printf("entity hitboxes: %d entities\n", len(names))
+}
+
+// generateEntityTracking emits each entity type's ServerEntity tracking
+// settings, indexed by protocol id.
+func generateEntityTracking(ents map[string]mcdumpEntity, outPath string) {
+	byID := make([]string, len(ents))
+	for name, e := range ents {
+		if e.ProtocolID < 0 || e.ProtocolID >= len(byID) || byID[e.ProtocolID] != "" {
+			panic(fmt.Sprintf("entity tracking: bad protocol id %d for %s", e.ProtocolID, name))
+		}
+		byID[e.ProtocolID] = name
+	}
+	checkMinCount("entity tracking", len(byID), 100)
+
+	var sb strings.Builder
+	sb.WriteString(generatedFileHeader("entities"))
+	sb.WriteString("// tracking holds each entity type's tracking settings by protocol id.\n")
+	sb.WriteString("var tracking = [...]Tracking{\n")
+	for id, name := range byID {
+		e := ents[name]
+		fmt.Fprintf(&sb, "\t%d: {Range: %d, UpdateInterval: %d, TrackDeltas: %t, SteppedPaths: %t}, // %s\n",
+			id, e.TrackingRange, e.UpdateInterval, e.TrackDeltas, e.SteppedInterpolation, name)
+	}
+	sb.WriteString("}\n")
+
+	writeFile(outPath, sb.String())
+	fmt.Printf("entity tracking: %d entities\n", len(byID))
 }
 
 func formatFloat32(f float64) string {
