@@ -3,6 +3,7 @@ package items_test
 import (
 	"encoding/hex"
 	"reflect"
+	"strings"
 	"testing"
 
 	"github.com/go-mclib/data/items"
@@ -707,6 +708,68 @@ func TestWrittenBookContentNBTRoundTrip(t *testing.T) {
 	book := items.ComponentsToNBT(decoded).GetCompound("minecraft:written_book_content")
 	if book.GetString("author") != "Author" || book.GetInt("generation") != 2 || book.GetByte("resolved") != 1 || book.GetList("pages").Len() != 2 || book.GetCompound("title").GetString("filtered") != "Filtered" {
 		t.Fatalf("written book = %+v", book)
+	}
+}
+
+// TestWrittenBookContentVanillaForms checks WrittenBookContent.CODEC and
+// STREAM_CODEC against vanilla 26.3: bare pages decode as pass-through
+// Filterables, plain text pages collapse to strings, defaults are omitted.
+func TestWrittenBookContentVanillaForms(t *testing.T) {
+	patch := nbt.Compound{"minecraft:written_book_content": nbt.Compound{
+		"title": nbt.String("T"), "author": nbt.String("A"),
+		"pages": nbt.NewList(
+			nbt.Compound{"text": nbt.String("one")},
+			nbt.Compound{"selector": nbt.String("@p")},
+			nbt.Compound{"text": nbt.String("three"), "bold": nbt.Byte(1)},
+		),
+	}}
+	slot, err := items.ApplyNBTComponents(ns.NewSlot(ns.VarInt(items.ID("minecraft:written_book")), 1), patch)
+	if err != nil {
+		t.Fatalf("ApplyNBTComponents: %v", err)
+	}
+	// recorded from vanilla's S2CContainerSetSlot for the same /give
+	const vanillaWire = "015400014100030800036f6e65000a08000873656c6563746f720002407000000a010004626f6c64010800047465787400057468726565000000"
+	var wire []byte
+	for _, c := range slot.Components.Add {
+		if int32(c.ID) == items.ComponentWrittenBookContent {
+			wire = c.Data
+		}
+	}
+	if got := hex.EncodeToString(wire); got != vanillaWire {
+		t.Fatalf("wire = %s, want %s", got, vanillaWire)
+	}
+	const want = `{author:"A",pages:[{raw:"one"},{raw:{selector:"@p"}},{raw:{bold:1b,text:"three"}}],title:{raw:"T"}}`
+	if got := nbt.ToString(items.ComponentsToNBT(slot)["minecraft:written_book_content"]); got != want {
+		t.Fatalf("NBT = %s, want %s", got, want)
+	}
+	for _, bad := range []nbt.Tag{
+		nbt.Compound{"title": nbt.String("T"), "author": nbt.String("A"), "generation": nbt.Int(4)},
+		nbt.Compound{"title": nbt.String(strings.Repeat("x", 33)), "author": nbt.String("A")},
+		nbt.Compound{"title": nbt.String("T")},
+	} {
+		if _, err := items.ApplyNBTComponents(slot, nbt.Compound{"minecraft:written_book_content": bad}); err == nil {
+			t.Errorf("%s decoded", nbt.ToString(bad))
+		}
+	}
+}
+
+func TestWritableBookContentVanillaForms(t *testing.T) {
+	slot, err := items.ApplyNBTComponents(ns.NewSlot(ns.VarInt(items.ID("minecraft:writable_book")), 1), nbt.Compound{
+		"minecraft:writable_book_content": nbt.Compound{"pages": nbt.NewList(nbt.String("a"), nbt.String("b"))},
+	})
+	if err != nil {
+		t.Fatalf("ApplyNBTComponents: %v", err)
+	}
+	const want = `{pages:[{raw:"a"},{raw:"b"}]}`
+	if got := nbt.ToString(items.ComponentsToNBT(slot)["minecraft:writable_book_content"]); got != want {
+		t.Fatalf("NBT = %s, want %s", got, want)
+	}
+	pages := make([]nbt.Tag, 101)
+	for i := range pages {
+		pages[i] = nbt.String("p")
+	}
+	if _, err := items.ApplyNBTComponents(slot, nbt.Compound{"minecraft:writable_book_content": nbt.Compound{"pages": nbt.NewList(pages...)}}); err == nil {
+		t.Error("101 pages decoded")
 	}
 }
 

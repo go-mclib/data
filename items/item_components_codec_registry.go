@@ -841,39 +841,6 @@ func decodeSuspiciousStewWire(buf *ns.PacketBuffer, w *ns.PacketBuffer) error {
 	})
 }
 
-func decodeWritableBookWire(buf *ns.PacketBuffer, w *ns.PacketBuffer) error {
-	return copyVarIntPrefixedList(buf, w, func(buf, w *ns.PacketBuffer) error {
-		if err := w.CopyString(buf, maxStringLen); err != nil { // raw content
-			return err
-		}
-		return copyOptionalString(buf, w) // optional filtered content
-	})
-}
-
-func decodeWrittenBookWire(buf *ns.PacketBuffer, w *ns.PacketBuffer) error {
-	if err := w.CopyString(buf, maxStringLen); err != nil { // raw title
-		return err
-	}
-	if err := copyOptionalString(buf, w); err != nil { // filtered title
-		return err
-	}
-	if err := w.CopyString(buf, maxStringLen); err != nil { // author
-		return err
-	}
-	if err := w.CopyVarInt(buf); err != nil { // generation
-		return err
-	}
-	if err := copyVarIntPrefixedList(buf, w, func(buf, w *ns.PacketBuffer) error {
-		if err := copyNBT(buf, w); err != nil { // raw NBT
-			return err
-		}
-		return copyOptionalNBT(buf, w) // optional filtered NBT
-	}); err != nil {
-		return err
-	}
-	return w.CopyBool(buf) // resolved
-}
-
 func decodeTrimWire(buf *ns.PacketBuffer, w *ns.PacketBuffer) error {
 	// material
 	if err := copyTrimMaterial(buf, w); err != nil {
