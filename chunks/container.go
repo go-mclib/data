@@ -126,6 +126,19 @@ func (p *PalettedContainer) setXYZ(x, y, z int, value int32) {
 	p.Set(p.flatIndex(x, y, z), value)
 }
 
+// valueForZero is the container's palette.valueFor(0): the single value,
+// the first palette entry, or registry id 0 for the direct palette.
+func (p *PalettedContainer) valueForZero() int32 {
+	switch {
+	case p.bitsPerEntry == 0:
+		return p.singleValue
+	case p.palette != nil:
+		return p.palette[0]
+	default:
+		return 0
+	}
+}
+
 // BitsPerEntry returns the current bits per entry.
 func (p *PalettedContainer) BitsPerEntry() int {
 	return p.bitsPerEntry

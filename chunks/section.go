@@ -38,6 +38,23 @@ func (s *Section) GetBiome(x, y, z int) int32 {
 	return s.Biomes.getXYZ(x, y, z)
 }
 
+// FillBiomes is LevelChunkSection.fillBiomesFromNoise: the biomes are
+// rebuilt from a container holding only the old palette's first value
+// (PalettedContainer.recreate), setting every cell, x then y then z, to
+// what resolve returns for it; resolve sees the old biome of the cell.
+func (s *Section) FillBiomes(resolve func(x, y, z int, current int32) int32) {
+	old := s.Biomes
+	fresh := newSingleValue(old.kind, old.valueForZero())
+	for x := range 4 {
+		for y := range 4 {
+			for z := range 4 {
+				fresh.setXYZ(x, y, z, resolve(x, y, z, old.getXYZ(x, y, z)))
+			}
+		}
+	}
+	s.Biomes = fresh
+}
+
 // SetBiome sets the biome ID at local biome coordinates (0-3 each).
 func (s *Section) SetBiome(x, y, z int, biomeID int32) {
 	s.Biomes.setXYZ(x, y, z, biomeID)

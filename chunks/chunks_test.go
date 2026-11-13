@@ -350,3 +350,26 @@ func TestPalettedContainerRejectsBadPaletteLength(t *testing.T) {
 		assert.Error(t, c.Decode(ns.NewReader(w.Bytes())), "palette length %d", length)
 	}
 }
+
+func TestFillBiomesRecreatesThePalette(t *testing.T) {
+	s := chunks.NewEmptySection()
+	s.SetBiome(0, 0, 0, 5)
+	if s.Biomes.BitsPerEntry() == 0 {
+		t.Fatal("two biomes kept a single-value container")
+	}
+	// every cell back to biome 0: vanilla's recreated container stays single-valued
+	s.FillBiomes(func(_, _, _ int, _ int32) int32 { return 0 })
+	if s.Biomes.BitsPerEntry() != 0 || s.GetBiome(0, 0, 0) != 0 {
+		t.Fatalf("refilled biomes: bits %d, biome %d", s.Biomes.BitsPerEntry(), s.GetBiome(0, 0, 0))
+	}
+	// the palette starts from the old first value and grows in x, y, z order
+	s.FillBiomes(func(x, y, z int, current int32) int32 {
+		if x == 3 && y == 3 && z == 3 {
+			return 7
+		}
+		return current
+	})
+	if got := s.GetBiome(3, 3, 3); got != 7 || s.GetBiome(0, 0, 0) != 0 {
+		t.Fatalf("partial fill: corner %d, origin %d", got, s.GetBiome(0, 0, 0))
+	}
+}
