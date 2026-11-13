@@ -45,6 +45,7 @@ type mcdumpState struct {
 	// entity (plain and includeData) as ItemStack.CODEC SNBT, "" when empty.
 	CloneItem         string `json:"cloneItem"`
 	CloneItemWithData string `json:"cloneItemWithData"`
+	SoundType         int    `json:"soundType"` // index into mcdumpBlocks.SoundTypes
 }
 
 // mcdumpBlock is one block of mcdump/blocks.json.
@@ -74,6 +75,9 @@ type mcdumpBlocks struct {
 	Blocks           map[string]mcdumpBlock `json:"blocks"`
 	Shapes           [][][]float64          `json:"shapes"`           // shape -> list of [minX,minY,minZ,maxX,maxY,maxZ]
 	ShapeCoordinates [][][]float64          `json:"shapeCoordinates"` // shape -> axis X/Y/Z -> voxel planes
+	// SoundTypes are the deduped BlockState.getSoundType values as [volume,
+	// pitch, break, step, place, hit, fall].
+	SoundTypes [][]any `json:"soundTypes"`
 	// BlockEntityComponentKeys maps each block entity type to the keys its
 	// removeComponentsFromTag discards.
 	BlockEntityComponentKeys map[string][]string `json:"blockEntityComponentKeys"`

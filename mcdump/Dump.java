@@ -91,6 +91,7 @@ import java.util.HexFormat;
 import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
+import net.minecraft.world.level.block.SoundType;
 
 // standalone dumper: boots Minecraft's registries straight from the server jar
 // (real Mojang names — no Fabric, no remapping) and writes the game's own data
@@ -234,6 +235,8 @@ public final class Dump {
 		final List<JsonArray> shapeTable = new ArrayList<>();
 		final List<JsonArray> coordinateTable = new ArrayList<>();
 		final Map<String, Integer> shapeIndex = new HashMap<>();
+		final JsonArray soundTypes = new JsonArray();
+		final Map<String, Integer> soundTypeIndex = new HashMap<>();
 
 		for (final Block block : sortedByKey(BuiltInRegistries.BLOCK)) {
 			final Identifier key = BuiltInRegistries.BLOCK.getKey(block);
@@ -333,6 +336,8 @@ public final class Dump {
 				// with includeData (creative ctrl-pick)
 				sobj.addProperty("cloneItem", cloneItem(state, level, ops, false));
 				sobj.addProperty("cloneItemWithData", cloneItem(state, level, ops, true));
+				// BlockState.getSoundType: index into the deduped soundTypes table
+				sobj.addProperty("soundType", soundTypeIndexOf(state.getSoundType(), soundTypes, soundTypeIndex));
 				states.add(sobj);
 			}
 			bobj.add("states", states);
@@ -350,8 +355,26 @@ public final class Dump {
 			coordinates.add(coords);
 		}
 		root.add("shapeCoordinates", coordinates);
+		root.add("soundTypes", soundTypes);
 		root.add("blockEntityComponentKeys", blockEntityComponentKeys());
 		return root;
+	}
+
+	// soundTypeIndexOf dedupes a SoundType as [volume, pitch, break, step, place,
+	// hit, fall] (sound event locations).
+	private static int soundTypeIndexOf(final SoundType type, final JsonArray table, final Map<String, Integer> index) {
+		final JsonArray entry = new JsonArray();
+		entry.add(type.getVolume());
+		entry.add(type.getPitch());
+		entry.add(type.getBreakSound().location().toString());
+		entry.add(type.getStepSound().location().toString());
+		entry.add(type.getPlaceSound().location().toString());
+		entry.add(type.getHitSound().location().toString());
+		entry.add(type.getFallSound().location().toString());
+		return index.computeIfAbsent(entry.toString(), k -> {
+			table.add(entry);
+			return table.size() - 1;
+		});
 	}
 
 	// cloneItem is state.getCloneItemStack at the origin of level encoded with
