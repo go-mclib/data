@@ -28,7 +28,7 @@ func generateRegistryData(datapackDir string, synchronized map[string][]datapack
 	sb.WriteString("}\n\n")
 	sb.WriteString("// ReloadableRegistryData contains the vanilla reloadable registries\n")
 	sb.WriteString("// (RegistryDataLoader.RELOADABLE_REGISTRIES): loot tables, predicates, item\n")
-	sb.WriteString("// modifiers and contextual number providers.\n")
+	sb.WriteString("// modifiers, slot sources and contextual number providers.\n")
 	sb.WriteString("// These server-side registries are not sent in configuration packets.\n")
 	sb.WriteString("var ReloadableRegistryData = map[string]map[string]json.RawMessage{\n")
 	for _, regID := range []string{
@@ -37,10 +37,12 @@ func generateRegistryData(datapackDir string, synchronized map[string][]datapack
 		"minecraft:context_float_provider",
 		"minecraft:context_int_provider",
 		"minecraft:item_modifier",
+		"minecraft:slot_source",
 	} {
 		dir := filepath.Join(datapackDir, strings.TrimPrefix(regID, "minecraft:"))
 		var entries []datapackEntry
-		// vanilla ships no item modifiers: an absent directory is an empty registry
+		// vanilla ships no item modifiers or slot sources: an absent
+		// directory is an empty registry
 		if _, err := os.Stat(dir); err == nil {
 			entries = datapackEntries(dir)
 		}

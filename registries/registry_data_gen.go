@@ -509,7 +509,7 @@ var SynchronizedRegistryData = map[string]map[string]json.RawMessage{
 
 // ReloadableRegistryData contains the vanilla reloadable registries
 // (RegistryDataLoader.RELOADABLE_REGISTRIES): loot tables, predicates, item
-// modifiers and contextual number providers.
+// modifiers, slot sources and contextual number providers.
 // These server-side registries are not sent in configuration packets.
 var ReloadableRegistryData = map[string]map[string]json.RawMessage{
 	"minecraft:loot_table": {
@@ -2001,4 +2001,5 @@ var ReloadableRegistryData = map[string]map[string]json.RawMessage{
 		"minecraft:cooking/time_wool_slabs":                   json.RawMessage("{\"type\":\"minecraft:div\",\"left\":50,\"right\":{\"type\":\"minecraft:conditional\",\"condition\":\"minecraft:block/fast_cooking\",\"on_false\":\"minecraft:cooking/normal_burn_time_reduction_factor\",\"on_true\":\"minecraft:cooking/fast_burn_time_reduction_factor\"}}"),
 	},
 	"minecraft:item_modifier": {},
+	"minecraft:slot_source":   {},
 }
