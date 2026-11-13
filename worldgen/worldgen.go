@@ -30,23 +30,30 @@ func Raw(registry, id string) (json.RawMessage, bool) {
 	return data, true
 }
 
-var ids sync.Map // registry -> []string
+var ids sync.Map // directory -> []string
 
 // IDs lists the entries of a worldgen registry, sorted.
 func IDs(registry string) []string {
-	if cached, ok := ids.Load(registry); ok {
+	return listIDs(path.Join("datapack", "worldgen", registry), ".json")
+}
+
+// StructureTemplateIDs lists the structure templates, sorted.
+func StructureTemplateIDs() []string { return listIDs(path.Join("datapack", "structure"), ".nbt") }
+
+// listIDs lists the files with the extension below root as minecraft ids.
+func listIDs(root, ext string) []string {
+	if cached, ok := ids.Load(root); ok {
 		return cached.([]string)
 	}
-	root := path.Join("datapack", "worldgen", registry)
 	var result []string
 	_ = fs.WalkDir(datapack, root, func(p string, d fs.DirEntry, err error) error {
-		if err == nil && !d.IsDir() {
-			result = append(result, "minecraft:"+strings.TrimSuffix(strings.TrimPrefix(p, root+"/"), ".json"))
+		if err == nil && !d.IsDir() && strings.HasSuffix(p, ext) {
+			result = append(result, "minecraft:"+strings.TrimSuffix(strings.TrimPrefix(p, root+"/"), ext))
 		}
 		return nil
 	})
 	slices.Sort(result)
-	ids.Store(registry, result)
+	ids.Store(root, result)
 	return result
 }
 
