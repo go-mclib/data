@@ -11,21 +11,26 @@ import (
 )
 
 // generateWorldgen copies vanilla's worldgen datapack (every
-// data/minecraft/worldgen registry, compacted JSON), the structure templates
-// (data/minecraft/structure/**.nbt) and the dumped multi-noise parameter lists
-// into the worldgen package's embedded datapack directory.
+// data/minecraft/worldgen registry and the trial_spawner registry, compacted
+// JSON), the structure templates (data/minecraft/structure/**.nbt) and the
+// dumped multi-noise parameter lists into the worldgen package's embedded
+// datapack directory.
 func generateWorldgen(datapackDir, mcdumpDir, outDir string) {
 	if err := os.RemoveAll(outDir); err != nil {
 		panic(err)
 	}
-	jsonCount := copyTree(filepath.Join(datapackDir, "worldgen"), filepath.Join(outDir, "worldgen"), ".json", func(raw []byte) []byte {
+	compact := func(raw []byte) []byte {
 		var buf bytes.Buffer
 		if err := json.Compact(&buf, raw); err != nil {
 			panic(err)
 		}
 		return buf.Bytes()
-	})
+	}
+	jsonCount := copyTree(filepath.Join(datapackDir, "worldgen"), filepath.Join(outDir, "worldgen"), ".json", compact)
 	checkMinCount("worldgen registry entries", jsonCount, 1000)
+	// RegistryDataLoader.WORLDGEN_REGISTRIES also loads the trial spawner configs
+	trialCount := copyTree(filepath.Join(datapackDir, "trial_spawner"), filepath.Join(outDir, "trial_spawner"), ".json", compact)
+	checkMinCount("trial spawner configs", trialCount, 20)
 	nbtCount := copyTree(filepath.Join(datapackDir, "structure"), filepath.Join(outDir, "structure"), ".nbt", nil)
 	checkMinCount("structure templates", nbtCount, 1000)
 
