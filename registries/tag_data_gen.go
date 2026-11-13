@@ -20456,62 +20456,61 @@ var TagData = map[string]map[string][]string{
 			"minecraft:villager_schedule",
 		},
 	},
-	"minecraft:villager_trade/armorer": {
-		"minecraft:level_1": {
+	"minecraft:villager_trade": {
+		"minecraft:armorer/level_1": {
+			"minecraft:smith/1/coal_emerald",
 			"minecraft:armorer/1/emerald_iron_leggings",
 			"minecraft:armorer/1/emerald_iron_boots",
 			"minecraft:armorer/1/emerald_iron_helmet",
 			"minecraft:armorer/1/emerald_iron_chestplate",
 		},
-		"minecraft:level_2": {
+		"minecraft:armorer/level_2": {
+			"minecraft:smith/2/iron_ingot_emerald",
+			"minecraft:smith/2/emerald_bell",
 			"minecraft:armorer/2/emerald_chainmail_boots",
 			"minecraft:armorer/2/emerald_chainmail_leggings",
 		},
-		"minecraft:level_3": {
+		"minecraft:armorer/level_3": {
 			"minecraft:armorer/3/lava_bucket_emerald",
 			"minecraft:armorer/3/emerald_chainmail_helmet",
 			"minecraft:armorer/3/emerald_chainmail_chestplate",
 			"minecraft:armorer/3/emerald_shield",
 			"minecraft:armorer/3/diamond_emerald",
 		},
-		"minecraft:level_4": {
+		"minecraft:armorer/level_4": {
 			"minecraft:armorer/4/emerald_enchanted_diamond_leggings",
 			"minecraft:armorer/4/emerald_enchanted_diamond_boots",
 		},
-		"minecraft:level_5": {
+		"minecraft:armorer/level_5": {
 			"minecraft:armorer/5/emerald_enchanted_diamond_helmet",
 			"minecraft:armorer/5/emerald_enchanted_diamond_chestplate",
 		},
-	},
-	"minecraft:villager_trade/butcher": {
-		"minecraft:level_1": {
+		"minecraft:butcher/level_1": {
 			"minecraft:butcher/1/chicken_emerald",
 			"minecraft:butcher/1/porkchop_emerald",
 			"minecraft:butcher/1/rabbit_emerald",
 			"minecraft:butcher/1/emerald_rabbit_stew",
 		},
-		"minecraft:level_2": {
+		"minecraft:butcher/level_2": {
 			"minecraft:butcher/2/coal_emerald",
 			"minecraft:butcher/2/emerald_cooked_porkchop",
 			"minecraft:butcher/2/emerald_cooked_chicken",
 		},
-		"minecraft:level_3": {
+		"minecraft:butcher/level_3": {
 			"minecraft:butcher/3/mutton_emerald",
 			"minecraft:butcher/3/beef_emerald",
 		},
-		"minecraft:level_4": {
+		"minecraft:butcher/level_4": {
 			"minecraft:butcher/4/dried_kelp_block_emerald",
 		},
-		"minecraft:level_5": {
+		"minecraft:butcher/level_5": {
 			"minecraft:butcher/5/sweet_berries_emerald",
 		},
-	},
-	"minecraft:villager_trade/cartographer": {
-		"minecraft:level_1": {
+		"minecraft:cartographer/level_1": {
 			"minecraft:cartographer/1/paper_emerald",
 			"minecraft:cartographer/1/emerald_map",
 		},
-		"minecraft:level_2": {
+		"minecraft:cartographer/level_2": {
 			"minecraft:cartographer/2/glass_pane_emerald",
 			"minecraft:cartographer/2/emerald_and_compass_village_taiga_map",
 			"minecraft:cartographer/2/emerald_and_compass_explorer_swamp_map",
@@ -20521,12 +20520,12 @@ var TagData = map[string]map[string][]string{
 			"minecraft:cartographer/2/emerald_and_compass_explorer_jungle_map",
 			"minecraft:cartographer/2/emerald_and_compass_village_desert_map",
 		},
-		"minecraft:level_3": {
+		"minecraft:cartographer/level_3": {
 			"minecraft:cartographer/3/compass_emerald",
 			"minecraft:cartographer/3/emerald_and_compass_ocean_monument_map",
 			"minecraft:cartographer/3/emerald_and_compass_buried_trial_chambers_map",
 		},
-		"minecraft:level_4": {
+		"minecraft:cartographer/level_4": {
 			"minecraft:cartographer/4/emerald_item_frame",
 			"minecraft:cartographer/4/emerald_white_banner",
 			"minecraft:cartographer/4/emerald_orange_banner",
@@ -20544,92 +20543,84 @@ var TagData = map[string]map[string][]string{
 			"minecraft:cartographer/4/emerald_red_banner",
 			"minecraft:cartographer/4/emerald_black_banner",
 		},
-		"minecraft:level_5": {
+		"minecraft:cartographer/level_5": {
 			"minecraft:cartographer/5/emerald_globe_banner_pattern",
 			"minecraft:cartographer/5/emerald_and_compass_woodland_mansion_map",
 		},
-	},
-	"minecraft:villager_trade/cleric": {
-		"minecraft:level_1": {
+		"minecraft:cleric/level_1": {
 			"minecraft:cleric/1/rotten_flesh_emerald",
 			"minecraft:cleric/1/emerald_redstone",
 		},
-		"minecraft:level_2": {
+		"minecraft:cleric/level_2": {
 			"minecraft:cleric/2/gold_ingot_emerald",
 			"minecraft:cleric/2/emerald_lapis_lazuli",
 		},
-		"minecraft:level_3": {
+		"minecraft:cleric/level_3": {
 			"minecraft:cleric/3/rabbit_foot_emerald",
 			"minecraft:cleric/3/emerald_glowstone",
 		},
-		"minecraft:level_4": {
+		"minecraft:cleric/level_4": {
 			"minecraft:cleric/4/turtle_scute_emerald",
 			"minecraft:cleric/4/glass_bottle_emerald",
 			"minecraft:cleric/4/emerald_ender_pearl",
 		},
-		"minecraft:level_5": {
+		"minecraft:cleric/level_5": {
 			"minecraft:cleric/5/nether_wart_emerald",
 			"minecraft:cleric/5/emerald_experience_bottle",
 		},
-	},
-	"minecraft:villager_trade/common_smith": {
-		"minecraft:level_1": {
+		"minecraft:common_smith/level_1": {
 			"minecraft:smith/1/coal_emerald",
 		},
-		"minecraft:level_2": {
+		"minecraft:common_smith/level_2": {
 			"minecraft:smith/2/iron_ingot_emerald",
 			"minecraft:smith/2/emerald_bell",
 		},
-		"minecraft:level_3": {},
-		"minecraft:level_4": {},
-		"minecraft:level_5": {},
-	},
-	"minecraft:villager_trade/farmer": {
-		"minecraft:level_1": {
+		"minecraft:common_smith/level_3": {},
+		"minecraft:common_smith/level_4": {},
+		"minecraft:common_smith/level_5": {},
+		"minecraft:farmer/level_1": {
 			"minecraft:farmer/1/wheat_emerald",
 			"minecraft:farmer/1/potato_emerald",
 			"minecraft:farmer/1/carrot_emerald",
 			"minecraft:farmer/1/beetroot_emerald",
 			"minecraft:farmer/1/emerald_bread",
 		},
-		"minecraft:level_2": {
+		"minecraft:farmer/level_2": {
 			"minecraft:farmer/2/pumpkin_emerald",
 			"minecraft:farmer/2/emerald_pumpkin_pie",
 			"minecraft:farmer/2/emerald_apple",
 		},
-		"minecraft:level_3": {
+		"minecraft:farmer/level_3": {
 			"minecraft:farmer/3/emerald_cookie",
 			"minecraft:farmer/3/melon_emerald",
 		},
-		"minecraft:level_4": {
+		"minecraft:farmer/level_4": {
 			"minecraft:farmer/4/emerald_cake",
 			"minecraft:farmer/4/emerald_suspicious_stew",
 		},
-		"minecraft:level_5": {
+		"minecraft:farmer/level_5": {
 			"minecraft:farmer/5/emerald_golden_carrot",
 			"minecraft:farmer/5/emerald_glistening_melon_slice",
 		},
-	},
-	"minecraft:villager_trade/fisherman": {
-		"minecraft:level_1": {
+		"minecraft:fisherman/level_1": {
 			"minecraft:fisherman/1/string_emerald",
 			"minecraft:fisherman/1/coal_emerald",
 			"minecraft:fisherman/1/raw_cod_and_emerald_cooked_cod",
 			"minecraft:fisherman/1/emerald_cod_bucket",
 		},
-		"minecraft:level_2": {
+		"minecraft:fisherman/level_2": {
 			"minecraft:fisherman/2/cod_emerald",
 			"minecraft:fisherman/2/salmon_and_emerald_cooked_salmon",
 			"minecraft:fisherman/2/emerald_campfire",
 		},
-		"minecraft:level_3": {
+		"minecraft:fisherman/level_3": {
 			"minecraft:fisherman/3/salmon_emerald",
 			"minecraft:fisherman/3/emerald_enchanted_fishing_rod",
 		},
-		"minecraft:level_4": {
+		"minecraft:fisherman/level_4": {
 			"minecraft:fisherman/4/tropical_fish_emerald",
 		},
-		"minecraft:level_5": {
+		"minecraft:fisherman/level_5": {
 			"minecraft:fisherman/5/pufferfish_emerald",
 			"minecraft:fisherman/5/oak_boat_emerald",
 			"minecraft:fisherman/5/spruce_boat_emerald",
@@ -20637,92 +20628,84 @@ var TagData = map[string]map[string][]string{
 			"minecraft:fisherman/5/acacia_boat_emerald",
 			"minecraft:fisherman/5/dark_oak_boat_emerald",
 		},
-	},
-	"minecraft:villager_trade/fletcher": {
-		"minecraft:level_1": {
+		"minecraft:fletcher/level_1": {
 			"minecraft:fletcher/1/stick_emerald",
 			"minecraft:fletcher/1/emerald_arrow",
 			"minecraft:fletcher/1/gravel_and_emerald_flint",
 		},
-		"minecraft:level_2": {
+		"minecraft:fletcher/level_2": {
 			"minecraft:fletcher/2/flint_emerald",
 			"minecraft:fletcher/2/emerald_bow",
 		},
-		"minecraft:level_3": {
+		"minecraft:fletcher/level_3": {
 			"minecraft:fletcher/3/string_emerald",
 			"minecraft:fletcher/3/emerald_crossbow",
 		},
-		"minecraft:level_4": {
+		"minecraft:fletcher/level_4": {
 			"minecraft:fletcher/4/feather_emerald",
 			"minecraft:fletcher/4/emerald_enchanted_bow",
 		},
-		"minecraft:level_5": {
+		"minecraft:fletcher/level_5": {
 			"minecraft:fletcher/5/tripwire_hook_emerald",
 			"minecraft:fletcher/5/emerald_enchanted_crossbow",
 			"minecraft:fletcher/5/arrow_and_emerald_tipped_arrow",
 		},
-	},
-	"minecraft:villager_trade/leatherworker": {
-		"minecraft:level_1": {
+		"minecraft:leatherworker/level_1": {
 			"minecraft:leatherworker/1/leather_emerald",
 			"minecraft:leatherworker/1/emerald_dyed_leather_leggings",
 			"minecraft:leatherworker/1/emerald_dyed_leather_chestplate",
 		},
-		"minecraft:level_2": {
+		"minecraft:leatherworker/level_2": {
 			"minecraft:leatherworker/2/flint_emerald",
 			"minecraft:leatherworker/2/emerald_dyed_leather_helmet",
 			"minecraft:leatherworker/2/emerald_dyed_leather_boots",
 		},
-		"minecraft:level_3": {
+		"minecraft:leatherworker/level_3": {
 			"minecraft:leatherworker/3/rabbit_hide_emerald",
 			"minecraft:leatherworker/3/emerald_dyed_leather_chestplate",
 		},
-		"minecraft:level_4": {
+		"minecraft:leatherworker/level_4": {
 			"minecraft:leatherworker/4/turtle_scute_emerald",
 			"minecraft:leatherworker/4/emerald_dyed_leather_horse_armor",
 		},
-		"minecraft:level_5": {
+		"minecraft:leatherworker/level_5": {
 			"minecraft:leatherworker/5/emerald_saddle",
 			"minecraft:leatherworker/5/emerald_dyed_leather_helmet",
 		},
-	},
-	"minecraft:villager_trade/librarian": {
-		"minecraft:level_1": {
+		"minecraft:librarian/level_1": {
 			"minecraft:librarian/1/paper_emerald",
 			"minecraft:librarian/1/emerald_and_book_enchanted_book",
 			"minecraft:librarian/1/emerald_bookshelf",
 		},
-		"minecraft:level_2": {
+		"minecraft:librarian/level_2": {
 			"minecraft:librarian/2/book_emerald",
 			"minecraft:librarian/2/emerald_and_book_enchanted_book",
 			"minecraft:librarian/2/emerald_lantern",
 		},
-		"minecraft:level_3": {
+		"minecraft:librarian/level_3": {
 			"minecraft:librarian/3/ink_sac_emerald",
 			"minecraft:librarian/3/emerald_and_book_enchanted_book",
 			"minecraft:librarian/3/emerald_glass",
 		},
-		"minecraft:level_4": {
+		"minecraft:librarian/level_4": {
 			"minecraft:librarian/4/writable_book_emerald",
 			"minecraft:librarian/4/emerald_book_and_enchanted_book",
 			"minecraft:librarian/4/emerald_clock",
 			"minecraft:librarian/4/emerald_compass",
 		},
-		"minecraft:level_5": {
+		"minecraft:librarian/level_5": {
 			"minecraft:librarian/5/emerald_yellow_candle",
 			"minecraft:librarian/5/emerald_red_candle",
 		},
-	},
-	"minecraft:villager_trade/mason": {
-		"minecraft:level_1": {
+		"minecraft:mason/level_1": {
 			"minecraft:mason/1/clay_ball_emerald",
 			"minecraft:mason/1/emerald_brick",
 		},
-		"minecraft:level_2": {
+		"minecraft:mason/level_2": {
 			"minecraft:mason/2/stone_emerald",
 			"minecraft:mason/2/emerald_chiseled_stone_bricks",
 		},
-		"minecraft:level_3": {
+		"minecraft:mason/level_3": {
 			"minecraft:mason/3/granite_emerald",
 			"minecraft:mason/3/andesite_emerald",
 			"minecraft:mason/3/diorite_emerald",
@@ -20731,7 +20714,7 @@ var TagData = map[string]map[string][]string{
 			"minecraft:mason/3/emerald_polished_diorite",
 			"minecraft:mason/3/emerald_polished_granite",
 		},
-		"minecraft:level_4": {
+		"minecraft:mason/level_4": {
 			"minecraft:mason/4/quartz_emerald",
 			"minecraft:mason/4/emerald_white_terracotta",
 			"minecraft:mason/4/emerald_orange_terracotta",
@@ -20766,20 +20749,18 @@ var TagData = map[string]map[string][]string{
 			"minecraft:mason/4/emerald_red_glazed_terracotta",
 			"minecraft:mason/4/emerald_black_glazed_terracotta",
 		},
-		"minecraft:level_5": {
+		"minecraft:mason/level_5": {
 			"minecraft:mason/5/emerald_quartz_pillar",
 			"minecraft:mason/5/emerald_quartz_block",
 		},
-	},
-	"minecraft:villager_trade/shepherd": {
-		"minecraft:level_1": {
+		"minecraft:shepherd/level_1": {
 			"minecraft:shepherd/1/white_wool_emerald",
 			"minecraft:shepherd/1/brown_wool_emerald",
 			"minecraft:shepherd/1/gray_wool_emerald",
 			"minecraft:shepherd/1/black_wool_emerald",
 			"minecraft:shepherd/1/emerald_shears",
 		},
-		"minecraft:level_2": {
+		"minecraft:shepherd/level_2": {
 			"minecraft:shepherd/2/white_dye_emerald",
 			"minecraft:shepherd/2/gray_dye_emerald",
 			"minecraft:shepherd/2/black_dye_emerald",
@@ -20818,7 +20799,7 @@ var TagData = map[string]map[string][]string{
 			"minecraft:shepherd/2/emerald_red_carpet",
 			"minecraft:shepherd/2/emerald_black_carpet",
 		},
-		"minecraft:level_3": {
+		"minecraft:shepherd/level_3": {
 			"minecraft:shepherd/3/yellow_dye_emerald",
 			"minecraft:shepherd/3/light_gray_dye_emerald",
 			"minecraft:shepherd/3/orange_dye_emerald",
@@ -20841,7 +20822,7 @@ var TagData = map[string]map[string][]string{
 			"minecraft:shepherd/3/emerald_red_bed",
 			"minecraft:shepherd/3/emerald_black_bed",
 		},
-		"minecraft:level_4": {
+		"minecraft:shepherd/level_4": {
 			"minecraft:shepherd/4/brown_dye_emerald",
 			"minecraft:shepherd/4/purple_dye_emerald",
 			"minecraft:shepherd/4/blue_dye_emerald",
@@ -20865,36 +20846,36 @@ var TagData = map[string]map[string][]string{
 			"minecraft:shepherd/4/emerald_red_banner",
 			"minecraft:shepherd/4/emerald_black_banner",
 		},
-		"minecraft:level_5": {
+		"minecraft:shepherd/level_5": {
 			"minecraft:shepherd/5/emerald_painting",
 		},
-	},
-	"minecraft:villager_trade/toolsmith": {
-		"minecraft:level_1": {
+		"minecraft:toolsmith/level_1": {
+			"minecraft:smith/1/coal_emerald",
 			"minecraft:toolsmith/1/emerald_stone_axe",
 			"minecraft:toolsmith/1/emerald_stone_shovel",
 			"minecraft:toolsmith/1/emerald_stone_pickaxe",
 			"minecraft:toolsmith/1/emerald_stone_hoe",
 		},
-		"minecraft:level_2": {},
-		"minecraft:level_3": {
+		"minecraft:toolsmith/level_2": {
+			"minecraft:smith/2/iron_ingot_emerald",
+			"minecraft:smith/2/emerald_bell",
+		},
+		"minecraft:toolsmith/level_3": {
 			"minecraft:toolsmith/3/flint_emerald",
 			"minecraft:toolsmith/3/emerald_enchanted_iron_axe",
 			"minecraft:toolsmith/3/emerald_enchanted_iron_shovel",
 			"minecraft:toolsmith/3/emerald_enchanted_iron_pickaxe",
 			"minecraft:toolsmith/3/emerald_diamond_hoe",
 		},
-		"minecraft:level_4": {
+		"minecraft:toolsmith/level_4": {
 			"minecraft:toolsmith/4/emerald_enchanted_diamond_axe",
 			"minecraft:toolsmith/4/emerald_enchanted_diamond_shovel",
 			"minecraft:toolsmith/4/diamond_emerald",
 		},
-		"minecraft:level_5": {
+		"minecraft:toolsmith/level_5": {
 			"minecraft:toolsmith/5/emerald_enchanted_diamond_pickaxe",
 		},
-	},
-	"minecraft:villager_trade/wandering_trader": {
-		"minecraft:buying": {
+		"minecraft:wandering_trader/buying": {
 			"minecraft:wandering_trader/water_bottle_emerald",
 			"minecraft:wandering_trader/water_bucket_emerald",
 			"minecraft:wandering_trader/milk_bucket_emerald",
@@ -20902,7 +20883,7 @@ var TagData = map[string]map[string][]string{
 			"minecraft:wandering_trader/baked_potato_emerald",
 			"minecraft:wandering_trader/hay_block_emerald",
 		},
-		"minecraft:common": {
+		"minecraft:wandering_trader/common": {
 			"minecraft:wandering_trader/emerald_white_dye",
 			"minecraft:wandering_trader/emerald_orange_dye",
 			"minecraft:wandering_trader/emerald_magenta_dye",
@@ -20982,7 +20963,7 @@ var TagData = map[string]map[string][]string{
 			"minecraft:wandering_trader/emerald_name_tag",
 			"minecraft:wandering_trader/emerald_shelf_mushroom",
 		},
-		"minecraft:uncommon": {
+		"minecraft:wandering_trader/uncommon": {
 			"minecraft:wandering_trader/emerald_packed_ice",
 			"minecraft:wandering_trader/emerald_blue_ice",
 			"minecraft:wandering_trader/emerald_gunpowder",
@@ -21000,21 +20981,23 @@ var TagData = map[string]map[string][]string{
 			"minecraft:wandering_trader/emerald_enchanted_iron_pickaxe",
 			"minecraft:wandering_trader/emerald_long_invisibility_potion",
 		},
-	},
-	"minecraft:villager_trade/weaponsmith": {
-		"minecraft:level_1": {
+		"minecraft:weaponsmith/level_1": {
+			"minecraft:smith/1/coal_emerald",
 			"minecraft:weaponsmith/1/emerald_iron_axe",
 			"minecraft:weaponsmith/1/emerald_enchanted_iron_sword",
 		},
-		"minecraft:level_2": {},
-		"minecraft:level_3": {
+		"minecraft:weaponsmith/level_2": {
+			"minecraft:smith/2/iron_ingot_emerald",
+			"minecraft:smith/2/emerald_bell",
+		},
+		"minecraft:weaponsmith/level_3": {
 			"minecraft:weaponsmith/3/flint_emerald",
 		},
-		"minecraft:level_4": {
+		"minecraft:weaponsmith/level_4": {
 			"minecraft:weaponsmith/4/emerald_enchanted_diamond_axe",
 			"minecraft:weaponsmith/4/diamond_emerald",
 		},
-		"minecraft:level_5": {
+		"minecraft:weaponsmith/level_5": {
 			"minecraft:weaponsmith/5/emerald_enchanted_diamond_sword",
 		},
 	},

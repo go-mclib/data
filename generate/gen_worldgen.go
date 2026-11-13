@@ -11,10 +11,10 @@ import (
 )
 
 // generateWorldgen copies vanilla's worldgen datapack (every
-// data/minecraft/worldgen registry and the trial_spawner registry, compacted
-// JSON), the structure templates (data/minecraft/structure/**.nbt) and the
-// dumped multi-noise parameter lists into the worldgen package's embedded
-// datapack directory.
+// data/minecraft/worldgen registry, the trial_spawner, villager_trade and
+// trade_set registries, compacted JSON), the structure templates
+// (data/minecraft/structure/**.nbt) and the dumped multi-noise parameter
+// lists into the worldgen package's embedded datapack directory.
 func generateWorldgen(datapackDir, mcdumpDir, outDir string) {
 	if err := os.RemoveAll(outDir); err != nil {
 		panic(err)
@@ -31,6 +31,11 @@ func generateWorldgen(datapackDir, mcdumpDir, outDir string) {
 	// RegistryDataLoader.WORLDGEN_REGISTRIES also loads the trial spawner configs
 	trialCount := copyTree(filepath.Join(datapackDir, "trial_spawner"), filepath.Join(outDir, "trial_spawner"), ".json", compact)
 	checkMinCount("trial spawner configs", trialCount, 20)
+	// ... and the villager trades with their trade sets
+	tradeCount := copyTree(filepath.Join(datapackDir, "villager_trade"), filepath.Join(outDir, "villager_trade"), ".json", compact)
+	checkMinCount("villager trades", tradeCount, 300)
+	tradeSetCount := copyTree(filepath.Join(datapackDir, "trade_set"), filepath.Join(outDir, "trade_set"), ".json", compact)
+	checkMinCount("trade sets", tradeSetCount, 60)
 	nbtCount := copyTree(filepath.Join(datapackDir, "structure"), filepath.Join(outDir, "structure"), ".nbt", nil)
 	checkMinCount("structure templates", nbtCount, 1000)
 

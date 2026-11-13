@@ -42,8 +42,8 @@ type regDir struct {
 
 // discoverRegistryDirs finds all registry root directories under tagsDir.
 // Top-level dirs map directly (e.g., block → minecraft:block).
-// Dirs without JSON files (like worldgen/) recurse one level deeper
-// (e.g., worldgen/biome → minecraft:worldgen/biome).
+// The worldgen dir (without JSON files of its own) recurses one level
+// deeper (e.g., worldgen/biome → minecraft:worldgen/biome).
 func discoverRegistryDirs(tagsDir string) []regDir {
 	var result []regDir
 
@@ -57,7 +57,9 @@ func discoverRegistryDirs(tagsDir string) []regDir {
 			continue
 		}
 		dirPath := filepath.Join(tagsDir, e.Name())
-		if dirHasJSON(dirPath) {
+		// only worldgen registries nest (worldgen/biome); others keep
+		// their tags in subdirectories (villager_trade/armorer/level_1)
+		if e.Name() != "worldgen" || dirHasJSON(dirPath) {
 			result = append(result, regDir{"minecraft:" + e.Name(), dirPath})
 			continue
 		}
