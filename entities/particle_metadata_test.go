@@ -11,9 +11,14 @@ import (
 
 func TestParticleMetadataPreservesFollowingUseFlags(t *testing.T) {
 	particles := ns.NewWriter()
-	particles.WriteVarInt(12)
+	particles.WriteVarInt(15)
 	particle := func(name string) { particles.WriteVarInt(ns.VarInt(registries.ParticleType.Get("minecraft:" + name))) }
 	particle("cloud")
+	particle("current_down")
+	particles.WriteFloat32(1.25)
+	particle("bubble_column_up")
+	particles.WriteFloat32(.5)
+	particle("freezing")
 	particle("entity_effect")
 	particles.WriteInt32(0x00123456)
 	particle("effect")

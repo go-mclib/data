@@ -1,4 +1,4 @@
-// Code generated for Minecraft 26.3 (Protocol 777); DO NOT EDIT.
+// Code generated for Minecraft 26.4 (Protocol 778); DO NOT EDIT.
 
 package entities
 
@@ -748,6 +748,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 16, Serializer: 8, Data: []byte{0x00}},
 		{Index: 17, Serializer: 1, Data: []byte{0x00}},
 		{Index: 18, Serializer: 8, Data: []byte{0x00}},
+		{Index: 19, Serializer: 8, Data: []byte{0x00}},
 	},
 	40: { // minecraft:egg
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
@@ -758,7 +759,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 5, Serializer: 8, Data: []byte{0x00}},
 		{Index: 6, Serializer: 20, Data: []byte{0x00}},
 		{Index: 7, Serializer: 1, Data: []byte{0x00}},
-		{Index: 8, Serializer: 7, Data: []byte{0x01, 0xfc, 0x08, 0x00, 0x00}},
+		{Index: 8, Serializer: 7, Data: []byte{0x01, 0x94, 0x09, 0x00, 0x00}},
 	},
 	41: { // minecraft:elder_guardian
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
@@ -847,7 +848,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 5, Serializer: 8, Data: []byte{0x00}},
 		{Index: 6, Serializer: 20, Data: []byte{0x00}},
 		{Index: 7, Serializer: 1, Data: []byte{0x00}},
-		{Index: 8, Serializer: 7, Data: []byte{0x01, 0xf1, 0x09, 0x00, 0x00}},
+		{Index: 8, Serializer: 7, Data: []byte{0x01, 0x89, 0x0a, 0x00, 0x00}},
 	},
 	46: { // minecraft:end_crystal
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
@@ -900,7 +901,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 5, Serializer: 8, Data: []byte{0x00}},
 		{Index: 6, Serializer: 20, Data: []byte{0x00}},
 		{Index: 7, Serializer: 1, Data: []byte{0x00}},
-		{Index: 8, Serializer: 7, Data: []byte{0x01, 0xd8, 0x0a, 0x00, 0x00}},
+		{Index: 8, Serializer: 7, Data: []byte{0x01, 0xf1, 0x0a, 0x00, 0x00}},
 	},
 	50: { // minecraft:experience_orb
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
@@ -922,7 +923,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 5, Serializer: 8, Data: []byte{0x00}},
 		{Index: 6, Serializer: 20, Data: []byte{0x00}},
 		{Index: 7, Serializer: 1, Data: []byte{0x00}},
-		{Index: 8, Serializer: 7, Data: []byte{0x01, 0xfe, 0x09, 0x00, 0x00}},
+		{Index: 8, Serializer: 7, Data: []byte{0x01, 0x96, 0x0a, 0x00, 0x00}},
 	},
 	52: { // minecraft:falling_block
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
@@ -944,7 +945,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 5, Serializer: 8, Data: []byte{0x00}},
 		{Index: 6, Serializer: 20, Data: []byte{0x00}},
 		{Index: 7, Serializer: 1, Data: []byte{0x00}},
-		{Index: 8, Serializer: 7, Data: []byte{0x01, 0xd9, 0x0a, 0x00, 0x00}},
+		{Index: 8, Serializer: 7, Data: []byte{0x01, 0xf2, 0x0a, 0x00, 0x00}},
 	},
 	54: { // minecraft:firework_rocket
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
@@ -955,7 +956,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 5, Serializer: 8, Data: []byte{0x00}},
 		{Index: 6, Serializer: 20, Data: []byte{0x00}},
 		{Index: 7, Serializer: 1, Data: []byte{0x00}},
-		{Index: 8, Serializer: 7, Data: []byte{0x01, 0xf1, 0x0a, 0x00, 0x00}},
+		{Index: 8, Serializer: 7, Data: []byte{0x01, 0x8a, 0x0b, 0x00, 0x00}},
 		{Index: 9, Serializer: 19, Data: []byte{0x00}},
 		{Index: 10, Serializer: 8, Data: []byte{0x00}},
 	},
@@ -1005,7 +1006,29 @@ var metadataDefaults = [...]Metadata{
 		{Index: 18, Serializer: 27, Data: []byte{0x01}},
 		{Index: 19, Serializer: 19, Data: []byte{0x00}},
 	},
-	57: { // minecraft:furnace_minecart
+	57: { // minecraft:frostbite
+		{Index: 0, Serializer: 0, Data: []byte{0x00}},
+		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
+		{Index: 2, Serializer: 6, Data: []byte{0x00}},
+		{Index: 3, Serializer: 8, Data: []byte{0x00}},
+		{Index: 4, Serializer: 8, Data: []byte{0x00}},
+		{Index: 5, Serializer: 8, Data: []byte{0x00}},
+		{Index: 6, Serializer: 20, Data: []byte{0x00}},
+		{Index: 7, Serializer: 1, Data: []byte{0x00}},
+		{Index: 8, Serializer: 0, Data: []byte{0x00}},
+		{Index: 9, Serializer: 3, Data: []byte{0x3f, 0x80, 0x00, 0x00}},
+		{Index: 10, Serializer: 17, Data: []byte{0x00}},
+		{Index: 11, Serializer: 8, Data: []byte{0x00}},
+		{Index: 12, Serializer: 1, Data: []byte{0x00}},
+		{Index: 13, Serializer: 1, Data: []byte{0x00}},
+		{Index: 14, Serializer: 11, Data: []byte{0x00}},
+		{Index: 15, Serializer: 0, Data: []byte{0x00}},
+		{Index: 16, Serializer: 8, Data: []byte{0x00}},
+		{Index: 17, Serializer: 1, Data: []byte{0x00}},
+		{Index: 18, Serializer: 8, Data: []byte{0x00}},
+		{Index: 19, Serializer: 8, Data: []byte{0x00}},
+	},
+	58: { // minecraft:furnace_minecart
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1021,7 +1044,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 12, Serializer: 1, Data: []byte{0x06}},
 		{Index: 13, Serializer: 8, Data: []byte{0x00}},
 	},
-	58: { // minecraft:ghast
+	59: { // minecraft:ghast
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1040,7 +1063,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 15, Serializer: 0, Data: []byte{0x00}},
 		{Index: 16, Serializer: 8, Data: []byte{0x00}},
 	},
-	59: { // minecraft:happy_ghast
+	60: { // minecraft:happy_ghast
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1062,7 +1085,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 18, Serializer: 8, Data: []byte{0x00}},
 		{Index: 19, Serializer: 8, Data: []byte{0x00}},
 	},
-	60: { // minecraft:giant
+	61: { // minecraft:giant
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1080,7 +1103,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 14, Serializer: 11, Data: []byte{0x00}},
 		{Index: 15, Serializer: 0, Data: []byte{0x00}},
 	},
-	61: { // minecraft:glow_item_frame
+	62: { // minecraft:glow_item_frame
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1093,7 +1116,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 9, Serializer: 7, Data: []byte{0x00}},
 		{Index: 10, Serializer: 1, Data: []byte{0x00}},
 	},
-	62: { // minecraft:glow_squid
+	63: { // minecraft:glow_squid
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1114,7 +1137,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 17, Serializer: 8, Data: []byte{0x00}},
 		{Index: 18, Serializer: 1, Data: []byte{0x00}},
 	},
-	63: { // minecraft:goat
+	64: { // minecraft:goat
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1137,7 +1160,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 19, Serializer: 8, Data: []byte{0x01}},
 		{Index: 20, Serializer: 8, Data: []byte{0x01}},
 	},
-	64: { // minecraft:guardian
+	65: { // minecraft:guardian
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1157,7 +1180,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 16, Serializer: 8, Data: []byte{0x00}},
 		{Index: 17, Serializer: 1, Data: []byte{0x00}},
 	},
-	65: { // minecraft:hoglin
+	66: { // minecraft:hoglin
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1178,7 +1201,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 17, Serializer: 8, Data: []byte{0x00}},
 		{Index: 18, Serializer: 8, Data: []byte{0x00}},
 	},
-	66: { // minecraft:hopper_minecart
+	67: { // minecraft:hopper_minecart
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1193,7 +1216,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 11, Serializer: 15, Data: []byte{0x00}},
 		{Index: 12, Serializer: 1, Data: []byte{0x01}},
 	},
-	67: { // minecraft:horse
+	68: { // minecraft:horse
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1215,7 +1238,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 18, Serializer: 0, Data: []byte{0x00}},
 		{Index: 19, Serializer: 1, Data: []byte{0x00}},
 	},
-	68: { // minecraft:husk
+	69: { // minecraft:husk
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1235,8 +1258,20 @@ var metadataDefaults = [...]Metadata{
 		{Index: 16, Serializer: 8, Data: []byte{0x00}},
 		{Index: 17, Serializer: 1, Data: []byte{0x00}},
 		{Index: 18, Serializer: 8, Data: []byte{0x00}},
+		{Index: 19, Serializer: 8, Data: []byte{0x00}},
 	},
-	69: { // minecraft:illusioner
+	70: { // minecraft:ice_ball
+		{Index: 0, Serializer: 0, Data: []byte{0x00}},
+		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
+		{Index: 2, Serializer: 6, Data: []byte{0x00}},
+		{Index: 3, Serializer: 8, Data: []byte{0x00}},
+		{Index: 4, Serializer: 8, Data: []byte{0x00}},
+		{Index: 5, Serializer: 8, Data: []byte{0x00}},
+		{Index: 6, Serializer: 20, Data: []byte{0x00}},
+		{Index: 7, Serializer: 1, Data: []byte{0x00}},
+		{Index: 8, Serializer: 7, Data: []byte{0x01, 0x84, 0x09, 0x00, 0x00}},
+	},
+	71: { // minecraft:illusioner
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1256,7 +1291,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 16, Serializer: 8, Data: []byte{0x00}},
 		{Index: 17, Serializer: 0, Data: []byte{0x00}},
 	},
-	70: { // minecraft:interaction
+	72: { // minecraft:interaction
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1269,7 +1304,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 9, Serializer: 3, Data: []byte{0x3f, 0x80, 0x00, 0x00}},
 		{Index: 10, Serializer: 8, Data: []byte{0x00}},
 	},
-	71: { // minecraft:iron_golem
+	73: { // minecraft:iron_golem
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1288,7 +1323,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 15, Serializer: 0, Data: []byte{0x00}},
 		{Index: 16, Serializer: 0, Data: []byte{0x00}},
 	},
-	72: { // minecraft:item
+	74: { // minecraft:item
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1299,7 +1334,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 7, Serializer: 1, Data: []byte{0x00}},
 		{Index: 8, Serializer: 7, Data: []byte{0x00}},
 	},
-	73: { // minecraft:item_display
+	75: { // minecraft:item_display
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1326,7 +1361,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 23, Serializer: 7, Data: []byte{0x00}},
 		{Index: 24, Serializer: 0, Data: []byte{0x00}},
 	},
-	74: { // minecraft:item_frame
+	76: { // minecraft:item_frame
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1339,7 +1374,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 9, Serializer: 7, Data: []byte{0x00}},
 		{Index: 10, Serializer: 1, Data: []byte{0x00}},
 	},
-	75: { // minecraft:jungle_boat
+	77: { // minecraft:jungle_boat
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1355,7 +1390,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 12, Serializer: 8, Data: []byte{0x00}},
 		{Index: 13, Serializer: 1, Data: []byte{0x00}},
 	},
-	76: { // minecraft:jungle_chest_boat
+	78: { // minecraft:jungle_chest_boat
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1371,7 +1406,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 12, Serializer: 8, Data: []byte{0x00}},
 		{Index: 13, Serializer: 1, Data: []byte{0x00}},
 	},
-	77: { // minecraft:leash_knot
+	79: { // minecraft:leash_knot
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1381,7 +1416,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 6, Serializer: 20, Data: []byte{0x00}},
 		{Index: 7, Serializer: 1, Data: []byte{0x00}},
 	},
-	78: { // minecraft:lightning_bolt
+	80: { // minecraft:lightning_bolt
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1391,7 +1426,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 6, Serializer: 20, Data: []byte{0x00}},
 		{Index: 7, Serializer: 1, Data: []byte{0x00}},
 	},
-	79: { // minecraft:llama
+	81: { // minecraft:llama
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1415,7 +1450,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 20, Serializer: 1, Data: []byte{0x00}},
 		{Index: 21, Serializer: 1, Data: []byte{0x00}},
 	},
-	80: { // minecraft:llama_spit
+	82: { // minecraft:llama_spit
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1425,7 +1460,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 6, Serializer: 20, Data: []byte{0x00}},
 		{Index: 7, Serializer: 1, Data: []byte{0x00}},
 	},
-	81: { // minecraft:magma_cube
+	83: { // minecraft:magma_cube
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1446,7 +1481,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 17, Serializer: 8, Data: []byte{0x00}},
 		{Index: 18, Serializer: 1, Data: []byte{0x01}},
 	},
-	82: { // minecraft:mangrove_boat
+	84: { // minecraft:mangrove_boat
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1462,7 +1497,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 12, Serializer: 8, Data: []byte{0x00}},
 		{Index: 13, Serializer: 1, Data: []byte{0x00}},
 	},
-	83: { // minecraft:mangrove_chest_boat
+	85: { // minecraft:mangrove_chest_boat
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1478,7 +1513,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 12, Serializer: 8, Data: []byte{0x00}},
 		{Index: 13, Serializer: 1, Data: []byte{0x00}},
 	},
-	84: { // minecraft:mannequin
+	86: { // minecraft:mannequin
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1500,7 +1535,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 18, Serializer: 8, Data: []byte{0x00}},
 		{Index: 19, Serializer: 6, Data: []byte{0x01, 0x0a, 0x08, 0x00, 0x09, 0x74, 0x72, 0x61, 0x6e, 0x73, 0x6c, 0x61, 0x74, 0x65, 0x00, 0x20, 0x65, 0x6e, 0x74, 0x69, 0x74, 0x79, 0x2e, 0x6d, 0x69, 0x6e, 0x65, 0x63, 0x72, 0x61, 0x66, 0x74, 0x2e, 0x6d, 0x61, 0x6e, 0x6e, 0x65, 0x71, 0x75, 0x69, 0x6e, 0x2e, 0x6c, 0x61, 0x62, 0x65, 0x6c, 0x00}},
 	},
-	85: { // minecraft:marker
+	87: { // minecraft:marker
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1510,7 +1545,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 6, Serializer: 20, Data: []byte{0x00}},
 		{Index: 7, Serializer: 1, Data: []byte{0x00}},
 	},
-	86: { // minecraft:minecart
+	88: { // minecraft:minecart
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1525,7 +1560,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 11, Serializer: 15, Data: []byte{0x00}},
 		{Index: 12, Serializer: 1, Data: []byte{0x06}},
 	},
-	87: { // minecraft:mooshroom
+	89: { // minecraft:mooshroom
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1546,7 +1581,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 17, Serializer: 8, Data: []byte{0x00}},
 		{Index: 18, Serializer: 1, Data: []byte{0x00}},
 	},
-	88: { // minecraft:mule
+	90: { // minecraft:mule
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1568,7 +1603,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 18, Serializer: 0, Data: []byte{0x00}},
 		{Index: 19, Serializer: 8, Data: []byte{0x00}},
 	},
-	89: { // minecraft:nautilus
+	91: { // minecraft:nautilus
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1591,7 +1626,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 19, Serializer: 13, Data: []byte{0x00}},
 		{Index: 20, Serializer: 8, Data: []byte{0x00}},
 	},
-	90: { // minecraft:oak_boat
+	92: { // minecraft:oak_boat
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1607,7 +1642,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 12, Serializer: 8, Data: []byte{0x00}},
 		{Index: 13, Serializer: 1, Data: []byte{0x00}},
 	},
-	91: { // minecraft:oak_chest_boat
+	93: { // minecraft:oak_chest_boat
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1623,7 +1658,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 12, Serializer: 8, Data: []byte{0x00}},
 		{Index: 13, Serializer: 1, Data: []byte{0x00}},
 	},
-	92: { // minecraft:ocelot
+	94: { // minecraft:ocelot
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1644,7 +1679,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 17, Serializer: 8, Data: []byte{0x00}},
 		{Index: 18, Serializer: 8, Data: []byte{0x00}},
 	},
-	93: { // minecraft:ominous_item_spawner
+	95: { // minecraft:ominous_item_spawner
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1655,7 +1690,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 7, Serializer: 1, Data: []byte{0x00}},
 		{Index: 8, Serializer: 7, Data: []byte{0x00}},
 	},
-	94: { // minecraft:painting
+	96: { // minecraft:painting
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1667,7 +1702,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 8, Serializer: 12, Data: []byte{0x03}},
 		{Index: 9, Serializer: 34, Data: []byte{0x01}},
 	},
-	95: { // minecraft:pale_oak_boat
+	97: { // minecraft:pale_oak_boat
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1683,7 +1718,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 12, Serializer: 8, Data: []byte{0x00}},
 		{Index: 13, Serializer: 1, Data: []byte{0x00}},
 	},
-	96: { // minecraft:pale_oak_chest_boat
+	98: { // minecraft:pale_oak_chest_boat
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1699,7 +1734,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 12, Serializer: 8, Data: []byte{0x00}},
 		{Index: 13, Serializer: 1, Data: []byte{0x00}},
 	},
-	97: { // minecraft:panda
+	99: { // minecraft:panda
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1725,7 +1760,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 22, Serializer: 0, Data: []byte{0x00}},
 		{Index: 23, Serializer: 0, Data: []byte{0x00}},
 	},
-	98: { // minecraft:parched
+	100: { // minecraft:parched
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1743,7 +1778,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 14, Serializer: 11, Data: []byte{0x00}},
 		{Index: 15, Serializer: 0, Data: []byte{0x00}},
 	},
-	99: { // minecraft:parrot
+	101: { // minecraft:parrot
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1766,7 +1801,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 19, Serializer: 13, Data: []byte{0x00}},
 		{Index: 20, Serializer: 1, Data: []byte{0x00}},
 	},
-	100: { // minecraft:phantom
+	102: { // minecraft:phantom
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1785,7 +1820,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 15, Serializer: 0, Data: []byte{0x00}},
 		{Index: 16, Serializer: 1, Data: []byte{0x00}},
 	},
-	101: { // minecraft:pig
+	103: { // minecraft:pig
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1808,7 +1843,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 19, Serializer: 28, Data: []byte{0x01}},
 		{Index: 20, Serializer: 29, Data: []byte{0x01}},
 	},
-	102: { // minecraft:piglin
+	104: { // minecraft:piglin
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1830,7 +1865,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 18, Serializer: 8, Data: []byte{0x00}},
 		{Index: 19, Serializer: 8, Data: []byte{0x00}},
 	},
-	103: { // minecraft:piglin_brute
+	105: { // minecraft:piglin_brute
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1849,7 +1884,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 15, Serializer: 0, Data: []byte{0x00}},
 		{Index: 16, Serializer: 8, Data: []byte{0x00}},
 	},
-	104: { // minecraft:pillager
+	106: { // minecraft:pillager
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1869,7 +1904,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 16, Serializer: 8, Data: []byte{0x00}},
 		{Index: 17, Serializer: 8, Data: []byte{0x00}},
 	},
-	105: { // minecraft:polar_bear
+	107: { // minecraft:polar_bear
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1890,7 +1925,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 17, Serializer: 8, Data: []byte{0x00}},
 		{Index: 18, Serializer: 8, Data: []byte{0x00}},
 	},
-	106: { // minecraft:poplar_boat
+	108: { // minecraft:poplar_boat
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1906,7 +1941,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 12, Serializer: 8, Data: []byte{0x00}},
 		{Index: 13, Serializer: 1, Data: []byte{0x00}},
 	},
-	107: { // minecraft:poplar_chest_boat
+	109: { // minecraft:poplar_chest_boat
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1922,7 +1957,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 12, Serializer: 8, Data: []byte{0x00}},
 		{Index: 13, Serializer: 1, Data: []byte{0x00}},
 	},
-	108: { // minecraft:splash_potion
+	110: { // minecraft:splash_potion
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1931,9 +1966,9 @@ var metadataDefaults = [...]Metadata{
 		{Index: 5, Serializer: 8, Data: []byte{0x00}},
 		{Index: 6, Serializer: 20, Data: []byte{0x00}},
 		{Index: 7, Serializer: 1, Data: []byte{0x00}},
-		{Index: 8, Serializer: 7, Data: []byte{0x01, 0xa2, 0x0b, 0x00, 0x00}},
+		{Index: 8, Serializer: 7, Data: []byte{0x01, 0xbb, 0x0b, 0x00, 0x00}},
 	},
-	109: { // minecraft:lingering_potion
+	111: { // minecraft:lingering_potion
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1942,9 +1977,9 @@ var metadataDefaults = [...]Metadata{
 		{Index: 5, Serializer: 8, Data: []byte{0x00}},
 		{Index: 6, Serializer: 20, Data: []byte{0x00}},
 		{Index: 7, Serializer: 1, Data: []byte{0x00}},
-		{Index: 8, Serializer: 7, Data: []byte{0x01, 0xa5, 0x0b, 0x00, 0x00}},
+		{Index: 8, Serializer: 7, Data: []byte{0x01, 0xbe, 0x0b, 0x00, 0x00}},
 	},
-	110: { // minecraft:pufferfish
+	112: { // minecraft:pufferfish
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1964,7 +1999,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 16, Serializer: 8, Data: []byte{0x00}},
 		{Index: 17, Serializer: 1, Data: []byte{0x00}},
 	},
-	111: { // minecraft:rabbit
+	113: { // minecraft:rabbit
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -1985,7 +2020,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 17, Serializer: 8, Data: []byte{0x00}},
 		{Index: 18, Serializer: 1, Data: []byte{0x00}},
 	},
-	112: { // minecraft:ravager
+	114: { // minecraft:ravager
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2004,7 +2039,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 15, Serializer: 0, Data: []byte{0x00}},
 		{Index: 16, Serializer: 8, Data: []byte{0x00}},
 	},
-	113: { // minecraft:salmon
+	115: { // minecraft:salmon
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2024,7 +2059,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 16, Serializer: 8, Data: []byte{0x00}},
 		{Index: 17, Serializer: 1, Data: []byte{0x01}},
 	},
-	114: { // minecraft:sheep
+	116: { // minecraft:sheep
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2045,7 +2080,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 17, Serializer: 8, Data: []byte{0x00}},
 		{Index: 18, Serializer: 0, Data: []byte{0x00}},
 	},
-	115: { // minecraft:shulker
+	117: { // minecraft:shulker
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2066,7 +2101,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 17, Serializer: 0, Data: []byte{0x00}},
 		{Index: 18, Serializer: 0, Data: []byte{0x10}},
 	},
-	116: { // minecraft:shulker_bullet
+	118: { // minecraft:shulker_bullet
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2076,7 +2111,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 6, Serializer: 20, Data: []byte{0x00}},
 		{Index: 7, Serializer: 1, Data: []byte{0x00}},
 	},
-	117: { // minecraft:silverfish
+	119: { // minecraft:silverfish
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2094,7 +2129,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 14, Serializer: 11, Data: []byte{0x00}},
 		{Index: 15, Serializer: 0, Data: []byte{0x00}},
 	},
-	118: { // minecraft:skeleton
+	120: { // minecraft:skeleton
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2113,7 +2148,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 15, Serializer: 0, Data: []byte{0x00}},
 		{Index: 16, Serializer: 8, Data: []byte{0x00}},
 	},
-	119: { // minecraft:skeleton_horse
+	121: { // minecraft:skeleton_horse
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2134,7 +2169,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 17, Serializer: 8, Data: []byte{0x00}},
 		{Index: 18, Serializer: 0, Data: []byte{0x00}},
 	},
-	120: { // minecraft:slime
+	122: { // minecraft:slime
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2155,7 +2190,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 17, Serializer: 8, Data: []byte{0x00}},
 		{Index: 18, Serializer: 1, Data: []byte{0x01}},
 	},
-	121: { // minecraft:small_fireball
+	123: { // minecraft:small_fireball
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2164,9 +2199,9 @@ var metadataDefaults = [...]Metadata{
 		{Index: 5, Serializer: 8, Data: []byte{0x00}},
 		{Index: 6, Serializer: 20, Data: []byte{0x00}},
 		{Index: 7, Serializer: 1, Data: []byte{0x00}},
-		{Index: 8, Serializer: 7, Data: []byte{0x01, 0xd9, 0x0a, 0x00, 0x00}},
+		{Index: 8, Serializer: 7, Data: []byte{0x01, 0xf2, 0x0a, 0x00, 0x00}},
 	},
-	122: { // minecraft:sniffer
+	124: { // minecraft:sniffer
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2188,7 +2223,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 18, Serializer: 35, Data: []byte{0x00}},
 		{Index: 19, Serializer: 1, Data: []byte{0x00}},
 	},
-	123: { // minecraft:snowball
+	125: { // minecraft:snowball
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2197,9 +2232,9 @@ var metadataDefaults = [...]Metadata{
 		{Index: 5, Serializer: 8, Data: []byte{0x00}},
 		{Index: 6, Serializer: 20, Data: []byte{0x00}},
 		{Index: 7, Serializer: 1, Data: []byte{0x00}},
-		{Index: 8, Serializer: 7, Data: []byte{0x01, 0xec, 0x08, 0x00, 0x00}},
+		{Index: 8, Serializer: 7, Data: []byte{0x01, 0x83, 0x09, 0x00, 0x00}},
 	},
-	124: { // minecraft:snow_golem
+	126: { // minecraft:snow_golem
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2218,7 +2253,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 15, Serializer: 0, Data: []byte{0x00}},
 		{Index: 16, Serializer: 0, Data: []byte{0x10}},
 	},
-	125: { // minecraft:spawner_minecart
+	127: { // minecraft:spawner_minecart
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2233,7 +2268,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 11, Serializer: 15, Data: []byte{0x00}},
 		{Index: 12, Serializer: 1, Data: []byte{0x06}},
 	},
-	126: { // minecraft:spectral_arrow
+	128: { // minecraft:spectral_arrow
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2246,7 +2281,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 9, Serializer: 0, Data: []byte{0x00}},
 		{Index: 10, Serializer: 8, Data: []byte{0x00}},
 	},
-	127: { // minecraft:spider
+	129: { // minecraft:spider
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2265,7 +2300,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 15, Serializer: 0, Data: []byte{0x00}},
 		{Index: 16, Serializer: 0, Data: []byte{0x00}},
 	},
-	128: { // minecraft:spruce_boat
+	130: { // minecraft:spruce_boat
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2281,7 +2316,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 12, Serializer: 8, Data: []byte{0x00}},
 		{Index: 13, Serializer: 1, Data: []byte{0x00}},
 	},
-	129: { // minecraft:spruce_chest_boat
+	131: { // minecraft:spruce_chest_boat
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2297,7 +2332,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 12, Serializer: 8, Data: []byte{0x00}},
 		{Index: 13, Serializer: 1, Data: []byte{0x00}},
 	},
-	130: { // minecraft:squid
+	132: { // minecraft:squid
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2317,7 +2352,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 16, Serializer: 8, Data: []byte{0x00}},
 		{Index: 17, Serializer: 8, Data: []byte{0x00}},
 	},
-	131: { // minecraft:stray
+	133: { // minecraft:stray
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2335,7 +2370,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 14, Serializer: 11, Data: []byte{0x00}},
 		{Index: 15, Serializer: 0, Data: []byte{0x00}},
 	},
-	132: { // minecraft:strider
+	134: { // minecraft:strider
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2357,7 +2392,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 18, Serializer: 1, Data: []byte{0x00}},
 		{Index: 19, Serializer: 8, Data: []byte{0x00}},
 	},
-	133: { // minecraft:sulfur_cube
+	135: { // minecraft:sulfur_cube
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2380,7 +2415,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 19, Serializer: 1, Data: []byte{0xff, 0xff, 0xff, 0xff, 0x0f}},
 		{Index: 20, Serializer: 8, Data: []byte{0x00}},
 	},
-	134: { // minecraft:tadpole
+	136: { // minecraft:tadpole
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2400,7 +2435,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 16, Serializer: 8, Data: []byte{0x00}},
 		{Index: 17, Serializer: 8, Data: []byte{0x00}},
 	},
-	135: { // minecraft:text_display
+	137: { // minecraft:text_display
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2430,7 +2465,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 26, Serializer: 0, Data: []byte{0xff}},
 		{Index: 27, Serializer: 0, Data: []byte{0x00}},
 	},
-	136: { // minecraft:tnt
+	138: { // minecraft:tnt
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2442,7 +2477,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 8, Serializer: 1, Data: []byte{0x50}},
 		{Index: 9, Serializer: 14, Data: []byte{0xfa, 0x1d}},
 	},
-	137: { // minecraft:tnt_minecart
+	139: { // minecraft:tnt_minecart
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2457,7 +2492,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 11, Serializer: 15, Data: []byte{0x00}},
 		{Index: 12, Serializer: 1, Data: []byte{0x06}},
 	},
-	138: { // minecraft:trader_llama
+	140: { // minecraft:trader_llama
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2481,7 +2516,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 20, Serializer: 1, Data: []byte{0x00}},
 		{Index: 21, Serializer: 1, Data: []byte{0x00}},
 	},
-	139: { // minecraft:trident
+	141: { // minecraft:trident
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2496,7 +2531,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 11, Serializer: 0, Data: []byte{0x00}},
 		{Index: 12, Serializer: 8, Data: []byte{0x00}},
 	},
-	140: { // minecraft:tropical_fish
+	142: { // minecraft:tropical_fish
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2516,7 +2551,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 16, Serializer: 8, Data: []byte{0x00}},
 		{Index: 17, Serializer: 1, Data: []byte{0x00}},
 	},
-	141: { // minecraft:turtle
+	143: { // minecraft:turtle
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2538,7 +2573,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 18, Serializer: 8, Data: []byte{0x00}},
 		{Index: 19, Serializer: 8, Data: []byte{0x00}},
 	},
-	142: { // minecraft:vex
+	144: { // minecraft:vex
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2557,7 +2592,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 15, Serializer: 0, Data: []byte{0x00}},
 		{Index: 16, Serializer: 0, Data: []byte{0x00}},
 	},
-	143: { // minecraft:villager
+	145: { // minecraft:villager
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2580,7 +2615,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 19, Serializer: 18, Data: []byte{0x02, 0x00, 0x01}},
 		{Index: 20, Serializer: 8, Data: []byte{0x00}},
 	},
-	144: { // minecraft:vindicator
+	146: { // minecraft:vindicator
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2599,7 +2634,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 15, Serializer: 0, Data: []byte{0x00}},
 		{Index: 16, Serializer: 8, Data: []byte{0x00}},
 	},
-	145: { // minecraft:wandering_trader
+	147: { // minecraft:wandering_trader
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2620,7 +2655,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 17, Serializer: 8, Data: []byte{0x00}},
 		{Index: 18, Serializer: 1, Data: []byte{0x00}},
 	},
-	146: { // minecraft:warden
+	148: { // minecraft:warden
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2639,7 +2674,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 15, Serializer: 0, Data: []byte{0x00}},
 		{Index: 16, Serializer: 1, Data: []byte{0x00}},
 	},
-	147: { // minecraft:wind_charge
+	149: { // minecraft:wind_charge
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2649,7 +2684,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 6, Serializer: 20, Data: []byte{0x00}},
 		{Index: 7, Serializer: 1, Data: []byte{0x00}},
 	},
-	148: { // minecraft:witch
+	150: { // minecraft:witch
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2669,7 +2704,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 16, Serializer: 8, Data: []byte{0x00}},
 		{Index: 17, Serializer: 8, Data: []byte{0x00}},
 	},
-	149: { // minecraft:wither
+	151: { // minecraft:wither
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2691,7 +2726,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 18, Serializer: 1, Data: []byte{0x00}},
 		{Index: 19, Serializer: 1, Data: []byte{0x00}},
 	},
-	150: { // minecraft:wither_skeleton
+	152: { // minecraft:wither_skeleton
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2709,7 +2744,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 14, Serializer: 11, Data: []byte{0x00}},
 		{Index: 15, Serializer: 0, Data: []byte{0x00}},
 	},
-	151: { // minecraft:wither_skull
+	153: { // minecraft:wither_skull
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2720,7 +2755,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 7, Serializer: 1, Data: []byte{0x00}},
 		{Index: 8, Serializer: 8, Data: []byte{0x00}},
 	},
-	152: { // minecraft:wolf
+	154: { // minecraft:wolf
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2747,7 +2782,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 23, Serializer: 25, Data: []byte{0x03}},
 		{Index: 24, Serializer: 26, Data: []byte{0x02}},
 	},
-	153: { // minecraft:zoglin
+	155: { // minecraft:zoglin
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2766,7 +2801,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 15, Serializer: 0, Data: []byte{0x00}},
 		{Index: 16, Serializer: 8, Data: []byte{0x00}},
 	},
-	154: { // minecraft:zombie
+	156: { // minecraft:zombie
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2786,8 +2821,9 @@ var metadataDefaults = [...]Metadata{
 		{Index: 16, Serializer: 8, Data: []byte{0x00}},
 		{Index: 17, Serializer: 1, Data: []byte{0x00}},
 		{Index: 18, Serializer: 8, Data: []byte{0x00}},
+		{Index: 19, Serializer: 8, Data: []byte{0x00}},
 	},
-	155: { // minecraft:zombie_horse
+	157: { // minecraft:zombie_horse
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2808,7 +2844,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 17, Serializer: 8, Data: []byte{0x00}},
 		{Index: 18, Serializer: 0, Data: []byte{0x00}},
 	},
-	156: { // minecraft:zombie_nautilus
+	158: { // minecraft:zombie_nautilus
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2832,7 +2868,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 20, Serializer: 8, Data: []byte{0x00}},
 		{Index: 21, Serializer: 32, Data: []byte{0x00}},
 	},
-	157: { // minecraft:zombie_villager
+	159: { // minecraft:zombie_villager
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2853,10 +2889,11 @@ var metadataDefaults = [...]Metadata{
 		{Index: 17, Serializer: 1, Data: []byte{0x00}},
 		{Index: 18, Serializer: 8, Data: []byte{0x00}},
 		{Index: 19, Serializer: 8, Data: []byte{0x00}},
-		{Index: 20, Serializer: 18, Data: []byte{0x02, 0x00, 0x01}},
-		{Index: 21, Serializer: 8, Data: []byte{0x00}},
+		{Index: 20, Serializer: 8, Data: []byte{0x00}},
+		{Index: 21, Serializer: 18, Data: []byte{0x02, 0x00, 0x01}},
+		{Index: 22, Serializer: 8, Data: []byte{0x00}},
 	},
-	158: { // minecraft:zombified_piglin
+	160: { // minecraft:zombified_piglin
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2876,8 +2913,9 @@ var metadataDefaults = [...]Metadata{
 		{Index: 16, Serializer: 8, Data: []byte{0x00}},
 		{Index: 17, Serializer: 1, Data: []byte{0x00}},
 		{Index: 18, Serializer: 8, Data: []byte{0x00}},
+		{Index: 19, Serializer: 8, Data: []byte{0x00}},
 	},
-	159: { // minecraft:player
+	161: { // minecraft:player
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},
@@ -2900,7 +2938,7 @@ var metadataDefaults = [...]Metadata{
 		{Index: 19, Serializer: 19, Data: []byte{0x00}},
 		{Index: 20, Serializer: 19, Data: []byte{0x00}},
 	},
-	160: { // minecraft:fishing_bobber
+	162: { // minecraft:fishing_bobber
 		{Index: 0, Serializer: 0, Data: []byte{0x00}},
 		{Index: 1, Serializer: 1, Data: []byte{0xac, 0x02}},
 		{Index: 2, Serializer: 6, Data: []byte{0x00}},

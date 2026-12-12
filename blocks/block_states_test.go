@@ -187,6 +187,7 @@ func TestBlockFriction(t *testing.T) {
 		"minecraft:ice":         0.98,
 		"minecraft:packed_ice":  0.98,
 		"minecraft:frosted_ice": 0.98,
+		"minecraft:brittle_ice": 0.98,
 		"minecraft:blue_ice":    0.989,
 		"minecraft:slime_block": 0.8,
 	}

@@ -13,6 +13,7 @@ type StatusResponse struct {
 	Version            StatusVersion    `json:"version"`
 	Favicon            string           `json:"favicon,omitempty"`
 	EnforcesSecureChat bool             `json:"enforcesSecureChat,omitempty"`
+	Contact            string           `json:"contact,omitempty"`
 }
 
 // StatusPlayers is the player count and sample of a [StatusResponse].

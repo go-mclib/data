@@ -62,7 +62,7 @@ func TestComponentCodecChecks(t *testing.T) {
 		{"minecraft:max_damage", nbt.Int(0), "Value must be positive: 0"},
 		{"minecraft:repair_cost", nbt.Int(-2), "Value must be non-negative: -2"},
 		{"minecraft:ominous_bottle_amplifier", nbt.Int(5), "Value must be within range [0;4]: 5"},
-		{"minecraft:rarity", nbt.String("foo"), "Unknown element name:foo"},
+		{"minecraft:rarity", nbt.String("foo"), "Unknown element name: foo"},
 		{"minecraft:enchantments", nbt.Compound{"minecraft:foo": nbt.Int(1)}, `Failed to get element minecraft:foo from registry minecraft:enchantment missed input: {"minecraft:foo":1}`},
 		{"minecraft:enchantments", nbt.Compound{"sharpness": nbt.Int(256)}, "Value 256 outside of range [1:255] missed input: {sharpness:256}"},
 		{"minecraft:food", nbt.Compound{"nutrition": nbt.Int(1)}, "No key saturation in MapLike"},

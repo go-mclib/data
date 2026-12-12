@@ -1,4 +1,4 @@
-// Code generated for Minecraft 26.3 (Protocol 777); DO NOT EDIT.
+// Code generated for Minecraft 26.4 (Protocol 778); DO NOT EDIT.
 
 package items
 
@@ -7,12 +7,14 @@ package items
 var PotionEffects = map[string][]StatusEffect{
 	"minecraft:awkward":              {},
 	"minecraft:fire_resistance":      {{ID: "minecraft:fire_resistance", Amplifier: 0, Duration: 3600, Ambient: false, ShowParticles: true, ShowIcon: true, Hidden: nil}},
+	"minecraft:freezing":             {{ID: "minecraft:freezing", Amplifier: 0, Duration: 900, Ambient: false, ShowParticles: true, ShowIcon: true, Hidden: nil}},
 	"minecraft:harming":              {{ID: "minecraft:instant_damage", Amplifier: 0, Duration: 1, Ambient: false, ShowParticles: true, ShowIcon: true, Hidden: nil}},
 	"minecraft:healing":              {{ID: "minecraft:instant_health", Amplifier: 0, Duration: 1, Ambient: false, ShowParticles: true, ShowIcon: true, Hidden: nil}},
 	"minecraft:infested":             {{ID: "minecraft:infested", Amplifier: 0, Duration: 3600, Ambient: false, ShowParticles: true, ShowIcon: true, Hidden: nil}},
 	"minecraft:invisibility":         {{ID: "minecraft:invisibility", Amplifier: 0, Duration: 3600, Ambient: false, ShowParticles: true, ShowIcon: true, Hidden: nil}},
 	"minecraft:leaping":              {{ID: "minecraft:jump_boost", Amplifier: 0, Duration: 3600, Ambient: false, ShowParticles: true, ShowIcon: true, Hidden: nil}},
 	"minecraft:long_fire_resistance": {{ID: "minecraft:fire_resistance", Amplifier: 0, Duration: 9600, Ambient: false, ShowParticles: true, ShowIcon: true, Hidden: nil}},
+	"minecraft:long_freezing":        {{ID: "minecraft:freezing", Amplifier: 0, Duration: 1800, Ambient: false, ShowParticles: true, ShowIcon: true, Hidden: nil}},
 	"minecraft:long_invisibility":    {{ID: "minecraft:invisibility", Amplifier: 0, Duration: 9600, Ambient: false, ShowParticles: true, ShowIcon: true, Hidden: nil}},
 	"minecraft:long_leaping":         {{ID: "minecraft:jump_boost", Amplifier: 0, Duration: 9600, Ambient: false, ShowParticles: true, ShowIcon: true, Hidden: nil}},
 	"minecraft:long_night_vision":    {{ID: "minecraft:night_vision", Amplifier: 0, Duration: 9600, Ambient: false, ShowParticles: true, ShowIcon: true, Hidden: nil}},

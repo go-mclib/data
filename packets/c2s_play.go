@@ -1286,7 +1286,7 @@ func (p *C2SPlayerAbilities) Write(buf *ns.PacketBuffer) error {
 	return buf.WriteInt8(p.Flags)
 }
 
-// Player action ordinals in the 26.3 protocol.
+// Player action ordinals in ServerboundPlayerActionPacket.Action.
 const (
 	PlayerActionStartDestroyBlock ns.VarInt = iota
 	PlayerActionChangeDestroyDirection
@@ -1295,6 +1295,7 @@ const (
 	PlayerActionDropAllItems
 	PlayerActionDropItem
 	PlayerActionReleaseUseItem
+	PlayerActionCancelUseItem
 	PlayerActionSwapItemWithOffhand
 	PlayerActionStab
 )

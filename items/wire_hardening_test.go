@@ -44,6 +44,10 @@ func TestHostileHolderSetAndListCountsAreRejected(t *testing.T) {
 	enchantments.WriteVarInt(-1)
 	bees := ns.NewWriter()
 	bees.WriteVarInt(-1)
+	tooltip := ns.NewWriter()
+	tooltip.WriteBool(true)
+	tooltip.WriteBool(false)
+	tooltip.WriteVarInt(-1)
 
 	for name, test := range map[string]struct {
 		id   int32
@@ -55,6 +59,7 @@ func TestHostileHolderSetAndListCountsAreRejected(t *testing.T) {
 		"negative lore":  {items.ComponentLore, lore.Bytes()},
 		"negative enchs": {items.ComponentEnchantments, enchantments.Bytes()},
 		"negative bees":  {items.ComponentBees, bees.Bytes()},
+		"hidden count":   {items.ComponentTooltipDisplay, tooltip.Bytes()},
 	} {
 		if _, err := decodeSlot(slotWithComponent(stone, test.id, test.data)); err == nil {
 			t.Errorf("%s: hostile payload decoded without error", name)

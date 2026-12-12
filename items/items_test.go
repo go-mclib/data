@@ -712,7 +712,7 @@ func TestWrittenBookContentNBTRoundTrip(t *testing.T) {
 }
 
 // TestWrittenBookContentVanillaForms checks WrittenBookContent.CODEC and
-// STREAM_CODEC against vanilla 26.3: bare pages decode as pass-through
+// STREAM_CODEC against vanilla. Bare pages decode as pass-through
 // Filterables, plain text pages collapse to strings, defaults are omitted.
 func TestWrittenBookContentVanillaForms(t *testing.T) {
 	patch := nbt.Compound{"minecraft:written_book_content": nbt.Compound{
@@ -920,10 +920,119 @@ func TestTypedEntityDataComponentRoundTrip(t *testing.T) {
 	}
 }
 
+func TestTooltipDisplaySplitLines(t *testing.T) {
+	const key = "minecraft:tooltip_display"
+	stone := applied(t, "minecraft:stone", nbt.Compound{key: nbt.Compound{}})
+	if len(stone.Components.Add) != 0 {
+		t.Fatalf("default tooltip patched stack: %+v", stone.Components)
+	}
+	if got, ok := items.ComponentNBT(stone, key); !ok || nbt.ToString(got) != "{}" {
+		t.Fatalf("default tooltip = %v, %v", got, ok)
+	}
+	for _, tt := range []struct {
+		value nbt.Compound
+		wire  string
+	}{
+		{nbt.Compound{"hide_tooltip": nbt.Byte(1)}, "010100"},
+		{nbt.Compound{
+			"split_lines":       nbt.Byte(0),
+			"hidden_components": nbt.NewList(nbt.String("minecraft:damage")),
+		}, "00000103"},
+	} {
+		slot := applied(t, "minecraft:stone", nbt.Compound{key: tt.value})
+		if len(slot.Components.Add) != 1 || slot.Components.Add[0].ID != items.ComponentTooltipDisplay {
+			t.Fatalf("unexpected component patch: %+v", slot.Components)
+		}
+		assertComponentWire(t, slot.Components.Add[0], tt.wire)
+		if got, ok := items.ComponentNBT(slot, key); !ok || !reflect.DeepEqual(got, tt.value) {
+			t.Fatalf("tooltip = %v, %v, want %v", got, ok, tt.value)
+		}
+	}
+}
+
+func TestOptionalSoundComponentWire(t *testing.T) {
+	for _, tt := range []struct {
+		name  string
+		id    ns.VarInt
+		value nbt.Compound
+		wire  string
+	}{
+		{"minecraft:consumable", items.ComponentConsumable, nbt.Compound{}, "3fcccccd01000100"},
+		{"minecraft:consumable", items.ComponentConsumable, nbt.Compound{
+			"sound": nbt.String("minecraft:entity.generic.eat"),
+		}, "3fcccccd0101f5030100"},
+		{"minecraft:equippable", items.ComponentEquippable, nbt.Compound{
+			"slot": nbt.String("head"),
+		}, "0400000000010101000000"},
+		{"minecraft:equippable", items.ComponentEquippable, nbt.Compound{
+			"slot": nbt.String("head"), "equip_sound": nbt.String("minecraft:item.armor.equip_generic"),
+			"shearing_sound": nbt.String("minecraft:item.shears.snip"),
+		}, "040133000000010101000001e807"},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			slot := applied(t, "minecraft:stone", nbt.Compound{tt.name: tt.value})
+			if len(slot.Components.Add) != 1 || slot.Components.Add[0].ID != tt.id {
+				t.Fatalf("unexpected component patch: %+v", slot.Components)
+			}
+			assertComponentWire(t, slot.Components.Add[0], tt.wire)
+			got := items.ComponentsToNBT(slot)[tt.name]
+			if !reflect.DeepEqual(got, tt.value) {
+				t.Fatalf("NBT = %v, want %v", got, tt.value)
+			}
+		})
+	}
+}
+
+func assertComponentWire(t *testing.T, component ns.RawSlotComponent, want string) {
+	t.Helper()
+	if got := hex.EncodeToString(component.Data); got != want {
+		t.Fatalf("payload = %s, want %s", got, want)
+	}
+	// The next field immediately follows an unframed component.
+	r := ns.NewReader(append(component.Data, 37))
+	got, err := items.Decoder()(r, component.ID)
+	if err != nil || hex.EncodeToString(got) != want {
+		t.Fatalf("decoded payload = %x, %v, want %s", got, err, want)
+	}
+	if next, err := r.ReadVarInt(); err != nil || next != 37 {
+		t.Fatalf("next field = %d, %v, want 37", next, err)
+	}
+}
+
+func TestDispenseBehaviorWire(t *testing.T) {
+	const key = "minecraft:dispense_behavior"
+	for _, tt := range []struct {
+		value nbt.Tag
+		wire  string
+	}{
+		{nbt.String("minecraft:dropper"), "0800116d696e6563726166743a64726f70706572"},
+		{nbt.NewList(nbt.Compound{"type": nbt.String("minecraft:drop_item")}), "090a000000010800047479706500136d696e6563726166743a64726f705f6974656d00"},
+		{nbt.NewList(), "090000000000"},
+	} {
+		slot := applied(t, "minecraft:stone", nbt.Compound{key: tt.value})
+		if len(slot.Components.Add) != 1 || slot.Components.Add[0].ID != items.ComponentDispenseBehavior {
+			t.Fatalf("unexpected component patch: %+v", slot.Components)
+		}
+		assertComponentWire(t, slot.Components.Add[0], tt.wire)
+		if got, ok := items.ComponentNBT(slot, key); !ok || nbt.ToString(got) != nbt.ToString(tt.value) {
+			t.Fatalf("dispense_behavior = %v, %v, want %v", got, ok, tt.value)
+		}
+	}
+	stone := applied(t, "minecraft:stone", nbt.Compound{key: nbt.String("default")})
+	if len(stone.Components.Add) != 0 {
+		t.Fatalf("redundant default patch: %+v", stone.Components)
+	}
+	removed := applied(t, "minecraft:stone", nbt.Compound{"!" + key: nbt.Compound{}})
+	if len(removed.Components.Remove) != 1 || removed.Components.Remove[0] != items.ComponentDispenseBehavior {
+		t.Fatalf("dispense_behavior removal = %+v", removed.Components)
+	}
+}
+
 func TestConsumableDirectSoundRangesRoundTrip(t *testing.T) {
 	writer := ns.NewWriter()
 	writer.WriteFloat32(1.6)
 	writer.WriteVarInt(1)
+	writer.WriteBool(true)
 	writer.WriteVarInt(0)
 	writer.WriteString("minecraft:test.consume")
 	writer.WriteBool(true)

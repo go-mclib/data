@@ -61,8 +61,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.minecraft.world.level.material.FlowingFluid;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -91,7 +92,6 @@ import java.util.HexFormat;
 import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
-import net.minecraft.world.level.block.SoundType;
 
 // standalone dumper: boots Minecraft's registries straight from the server jar
 // (real Mojang names — no Fabric, no remapping) and writes the game's own data
@@ -245,6 +245,7 @@ public final class Dump {
 			final JsonObject bobj = new JsonObject();
 			bobj.addProperty("protocolId", BuiltInRegistries.BLOCK.getId(block));
 			bobj.addProperty("hardness", round(def.getDestroySpeed(EmptyBlockGetter.INSTANCE, BlockPos.ZERO)));
+			bobj.addProperty("explosionResistance", block.getExplosionResistance());
 			bobj.addProperty("requiresTool", def.requiresCorrectToolForDrops());
 			bobj.addProperty("friction", block.getFriction());
 			// BlockBehaviour.getLootTable (Block.getDrops); "" for noLootTable blocks
@@ -323,12 +324,12 @@ public final class Dump {
 				}
 				sobj.addProperty("sturdyFaces", sturdyFaces);
 				sobj.addProperty("rigidTop", state.isFaceSturdy(EmptyBlockGetter.INSTANCE, BlockPos.ZERO, Direction.UP, SupportType.RIGID));
+				sobj.addProperty("landPathfindable", state.isPathfindable(PathComputationType.LAND));
 				sobj.addProperty("centerTop", state.isFaceSturdy(EmptyBlockGetter.INSTANCE, BlockPos.ZERO, Direction.UP, SupportType.CENTER));
 				final var fluid = state.getFluidState();
-				// Both source and flowing variants share the same contained-fluid kind.
-				sobj.addProperty("fluidKind", fluid.getType().isSame(Fluids.WATER) ? 1 : fluid.getType().isSame(Fluids.LAVA) ? 2 : 0);
+				sobj.addProperty("fluidKind", fluid.is(Fluids.WATER) ? 1 : fluid.is(Fluids.LAVA) ? 2 : 0);
 				sobj.addProperty("fluidAmount", fluid.getAmount());
-				sobj.addProperty("fluidFalling", !fluid.isEmpty() && fluid.hasProperty(FlowingFluid.FALLING) && fluid.getValue(FlowingFluid.FALLING));
+				sobj.addProperty("fluidFalling", fluid.isFalling());
 				sobj.addProperty("lightEmission", state.getLightEmission());
 				sobj.addProperty("lightDampening", state.getLightDampening());
 				sobj.addProperty("mapColor", Byte.toUnsignedInt(state.getMapColor(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).getPackedId(net.minecraft.world.level.material.MapColor.Brightness.NORMAL)) >> 2);
@@ -336,8 +337,7 @@ public final class Dump {
 				// with includeData (creative ctrl-pick)
 				sobj.addProperty("cloneItem", cloneItem(state, level, ops, false));
 				sobj.addProperty("cloneItemWithData", cloneItem(state, level, ops, true));
-				// BlockState.getSoundType: index into the deduped soundTypes table
-				sobj.addProperty("soundType", soundTypeIndexOf(state.getSoundType(), soundTypes, soundTypeIndex));
+				sobj.addProperty("soundType", soundTypeIndexOf(state.getSounds(level), soundTypes, soundTypeIndex));
 				states.add(sobj);
 			}
 			bobj.add("states", states);
@@ -360,17 +360,14 @@ public final class Dump {
 		return root;
 	}
 
-	// soundTypeIndexOf dedupes a SoundType as [volume, pitch, break, step, place,
-	// hit, fall] (sound event locations).
-	private static int soundTypeIndexOf(final SoundType type, final JsonArray table, final Map<String, Integer> index) {
+	// The sound set is datapack-defined. Missing events mean silence.
+	private static int soundTypeIndexOf(final BlockSoundSet type, final JsonArray table, final Map<String, Integer> index) {
 		final JsonArray entry = new JsonArray();
-		entry.add(type.getVolume());
-		entry.add(type.getPitch());
-		entry.add(type.getBreakSound().location().toString());
-		entry.add(type.getStepSound().location().toString());
-		entry.add(type.getPlaceSound().location().toString());
-		entry.add(type.getHitSound().location().toString());
-		entry.add(type.getFallSound().location().toString());
+		entry.add(type.volume());
+		entry.add(type.pitch());
+		for (final var sound : List.of(type.breakSound(), type.stepSound(), type.placeSound(), type.hitSound(), type.fallSound())) {
+			entry.add(sound.map(event -> event.value().location().toString()).orElse(""));
+		}
 		return index.computeIfAbsent(entry.toString(), k -> {
 			table.add(entry);
 			return table.size() - 1;
@@ -554,14 +551,13 @@ public final class Dump {
 		}
 	}
 
-	// steppedInterpolation reports entities whose createInterpolationHandler is
-	// LivingEntity's (SteppedInterpolationHandler.create): on the server their
-	// movement is tracked as SteppedInterpolationTracker paths.
+	// Both LivingEntity and Player create stepped handlers. Player overrides
+	// the method to select a different interpolation interval.
 	private static boolean steppedInterpolation(final Class<?> cls) {
 		for (Class<?> c = cls; c != null; c = c.getSuperclass()) {
 			try {
 				c.getDeclaredMethod("createInterpolationHandler");
-				return c == net.minecraft.world.entity.LivingEntity.class;
+				return c == net.minecraft.world.entity.LivingEntity.class || c == Player.class;
 			} catch (final NoSuchMethodException e) {
 				// inherited: keep walking up
 			}

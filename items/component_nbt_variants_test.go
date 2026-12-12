@@ -93,7 +93,7 @@ func TestEnumVariantComponents(t *testing.T) {
 		if got := variantRoundTrip(t, component, nbt.String(name)); got != nbt.String(name) {
 			t.Errorf("%s: got %v, want %s", component, got, name)
 		}
-		expectVariantRejected(t, component, nbt.String("purple_polka"), "Unknown element name:purple_polka")
+		expectVariantRejected(t, component, nbt.String("purple_polka"), "Unknown element name: purple_polka")
 		expectVariantRejected(t, component, nbt.Int(0), "Not a string")
 	}
 }

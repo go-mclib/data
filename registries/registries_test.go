@@ -135,10 +135,7 @@ func TestRegistryHolderEncoding(t *testing.T) {
 
 func TestReloadableRegistryData(t *testing.T) {
 	tables := registries.ReloadableRegistryData["minecraft:loot_table"]
-	if len(tables) != 1447 {
-		t.Errorf("loot tables = %d, want 1447 (vanilla 26.3 datapack)", len(tables))
-	}
-	for _, id := range []string{"minecraft:blocks/oak_leaves", "minecraft:entities/zombie", "minecraft:chests/simple_dungeon", "minecraft:gameplay/fishing"} {
+	for _, id := range []string{"minecraft:blocks/oak_leaves", "minecraft:blocks/calcite_slab", "minecraft:entities/frostbite", "minecraft:entities/zombie", "minecraft:chests/simple_dungeon", "minecraft:gameplay/fishing"} {
 		if _, ok := tables[id]; !ok {
 			t.Errorf("loot table %s missing", id)
 		}

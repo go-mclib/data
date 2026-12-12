@@ -31,6 +31,7 @@ type mcdumpState struct {
 	Solid               bool  `json:"solid"`
 	SolidRender         bool  `json:"solidRender"`
 	SturdyFaces         uint8 `json:"sturdyFaces"`
+	LandPathfindable    bool  `json:"landPathfindable"`
 	RigidTop            bool  `json:"rigidTop"`  // UP face sturdy for SupportType.RIGID
 	CenterTop           bool  `json:"centerTop"` // UP face sturdy for SupportType.CENTER
 	FluidKind           uint8 `json:"fluidKind"`
@@ -50,11 +51,12 @@ type mcdumpState struct {
 
 // mcdumpBlock is one block of mcdump/blocks.json.
 type mcdumpBlock struct {
-	ProtocolID   int32         `json:"protocolId"`
-	Hardness     float64       `json:"hardness"`
-	RequiresTool bool          `json:"requiresTool"`
-	Friction     float64       `json:"friction"`
-	States       []mcdumpState `json:"states"`
+	ProtocolID          int32         `json:"protocolId"`
+	Hardness            float64       `json:"hardness"`
+	ExplosionResistance float64       `json:"explosionResistance"`
+	RequiresTool        bool          `json:"requiresTool"`
+	Friction            float64       `json:"friction"`
+	States              []mcdumpState `json:"states"`
 	// PropertyKinds maps each state property to "int", "bool" or "enum"
 	// (its vanilla Property subclass).
 	PropertyKinds   map[string]string `json:"propertyKinds"`
@@ -336,6 +338,7 @@ func generateBlockSupport(dump *mcdumpBlocks, states []mcdumpState, outPath stri
 	lightDampening := make([]uint8, len(states))
 	pushReactions := make([]uint8, len(states))
 	replaceable := make([]uint64, (len(states)+63)/64)
+	land := make([]uint64, len(replaceable))
 	for _, state := range states {
 		igniteOdds[state.ID] = state.IgniteOdds
 		burnOdds[state.ID] = state.BurnOdds
@@ -343,6 +346,9 @@ func generateBlockSupport(dump *mcdumpBlocks, states []mcdumpState, outPath stri
 		lightEmission[state.ID] = state.LightEmission
 		lightDampening[state.ID] = state.LightDampening
 		pushReactions[state.ID] = state.PushReaction
+		if state.LandPathfindable {
+			land[state.ID/64] |= 1 << (state.ID % 64)
+		}
 		if state.Replaceable {
 			replaceable[state.ID/64] |= 1 << (state.ID % 64)
 		}
@@ -366,6 +372,7 @@ func generateBlockSupport(dump *mcdumpBlocks, states []mcdumpState, outPath stri
 	writeUint8Array(&sb, "lightDampening", lightDampening)
 	writeUint8Array(&sb, "pushReactions", pushReactions)
 	writeUint64Array(&sb, "replaceableStates", replaceable)
+	writeUint64Array(&sb, "landPathfindableStates", land)
 	sb.WriteString("// blockFriction is indexed by block protocol ID.\n")
 	sb.WriteString("var blockFriction = [...]float64{\n\t")
 	for i, value := range friction {

@@ -198,7 +198,7 @@ func writeProfileNBT(w *ns.PacketBuffer, value nbt.Tag) error {
 	if tag, present := compound["model"]; present {
 		text, ok := tag.(nbt.String)
 		if !ok || text != "slim" && text != "wide" {
-			return fmt.Errorf("Unknown element name:%v", nbt.ToString(tag))
+			return fmt.Errorf("Unknown element name: %v", nbt.ToString(tag))
 		}
 		model = string(text)
 	}

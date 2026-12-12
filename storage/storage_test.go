@@ -54,6 +54,7 @@ func TestChunkNBTRoundTrip(t *testing.T) {
 	logID := blocks.StateID(blocks.ID("minecraft:oak_log"), map[string]string{"axis": "x"})
 	col.Sections[0].SetBlockState(3, 0, 0, logID)
 	col.Sections[0].BlockCount = 3
+	col.Sections[0].SetBiome(15, 15, 15, 5)
 
 	// compute sky light so it round-trips
 	col.ComputeSkylight()
@@ -64,7 +65,7 @@ func TestChunkNBTRoundTrip(t *testing.T) {
 	tag, _, err := nbt.DecodeFile(data, nbt.WithMaxBytes(0))
 	require.NoError(t, err)
 	root := tag.(nbt.Compound)
-	assert.Equal(t, int32(5023), root.GetInt("DataVersion"))
+	assert.Equal(t, int32(storage.DataVersion), root.GetInt("DataVersion"))
 	var savedLog nbt.Compound
 	for _, sectionTag := range root.GetList("sections").Elements {
 		section := sectionTag.(nbt.Compound)
@@ -91,6 +92,8 @@ func TestChunkNBTRoundTrip(t *testing.T) {
 	assert.Equal(t, stoneID, loaded.GetBlockState(1, -64, 0))
 	assert.Equal(t, int32(0), loaded.GetBlockState(2, -64, 0)) // air
 	assert.Equal(t, logID, loaded.GetBlockState(3, -64, 0))
+	assert.Equal(t, int32(5), loaded.Sections[0].GetBiome(15, 15, 15))
+	assert.Equal(t, int32(0), loaded.Sections[0].GetBiome(14, 15, 15))
 	assert.Equal(t, int16(3), loaded.Sections[0].BlockCount)
 }
 

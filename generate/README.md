@@ -11,10 +11,10 @@ Two producers, both reading the actual game:
 ```bash
 # Run both commands from the data module root.
 # 1. vanilla server datagen -> blocks/items/registries/packets/commands + tags
-(cd vanilla_server_reports && ./generate.sh 26.3)
+(cd vanilla_server_reports && ./generate.sh 26.4)
 
 # 2. mcdump -> collision shapes, entity hitboxes, hardness, mob categories, light, friction, effect colors, crafting remainders, registry network NBT
-./mcdump/dump.sh 26.3
+./mcdump/dump.sh 26.4
 ```
 
 ## Files

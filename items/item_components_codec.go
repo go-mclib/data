@@ -58,7 +58,18 @@ func makeCapped[T any](count ns.VarInt) []T {
 	return make([]T, 0, min(int(count), maxPrealloc))
 }
 
-// registerCodec registers the codec for a component ID; each ID has exactly one codec.
+func readVarIntArrayCount(buf *ns.PacketBuffer) (ns.VarInt, error) {
+	count, err := buf.ReadVarInt()
+	if err != nil {
+		return 0, err
+	}
+	if count < 0 {
+		return 0, fmt.Errorf("negative VarInt array count %d", count)
+	}
+	return count, nil
+}
+
+// registerCodec registers a single codec for a component ID.
 func registerCodec(id int32, codec componentCodec) {
 	if _, duplicate := componentCodecs[id]; duplicate {
 		panic(fmt.Sprintf("items: duplicate codec for component %d", id))
@@ -913,6 +924,76 @@ func (codec *passthroughCodec) Encode(c *Components) ([]byte, error) {
 		return nil, fmt.Errorf("passthrough component %d is absent", codec.id)
 	}
 	return slices.Clone(data), nil
+}
+
+// DispenseBehavior.CODEC has no explicit stream codec. Both a named
+// reference and a direct list travel as an unnamed NBT tag.
+type dispenseBehaviorCodec struct{}
+
+func (dispenseBehaviorCodec) DecodeWire(buf *ns.PacketBuffer) ([]byte, error) {
+	w := ns.NewWriter()
+	if err := copyNBT(buf, w); err != nil {
+		return nil, err
+	}
+	return w.Bytes(), nil
+}
+
+func (dispenseBehaviorCodec) Apply(c *Components, data []byte) error {
+	tag, err := ns.NewReader(data).ReadNBT()
+	if err != nil {
+		return err
+	}
+	switch value := tag.(type) {
+	case nbt.String:
+		name, ok := identifierOf(string(value))
+		if !ok || value == "" {
+			return fmt.Errorf("invalid dispense behavior reference %q", value)
+		}
+		c.DispenseBehavior = name
+		delete(c.rawPassthrough, ComponentDispenseBehavior)
+	case nbt.List:
+		for _, raw := range value.Elements {
+			entry, ok := raw.(nbt.Compound)
+			if !ok || registries.DispenseBehaviorType.Get(qualifiedID(entry.GetString("type"))) < 0 {
+				return fmt.Errorf("invalid dispense behavior %v", raw)
+			}
+		}
+		c.DispenseBehavior = ""
+		if c.rawPassthrough == nil {
+			c.rawPassthrough = make(map[int32][]byte)
+		}
+		c.rawPassthrough[ComponentDispenseBehavior] = slices.Clone(data)
+	default:
+		return fmt.Errorf("dispense_behavior must be an identifier or a list, got %T", tag)
+	}
+	return nil
+}
+
+func (dispenseBehaviorCodec) Clear(c *Components) {
+	c.DispenseBehavior = ""
+	delete(c.rawPassthrough, ComponentDispenseBehavior)
+}
+
+func (dispenseBehaviorCodec) Differs(c, defaults *Components) (bool, bool) {
+	if c.DispenseBehavior == "" && c.rawPassthrough[ComponentDispenseBehavior] != nil {
+		return true, true
+	}
+	var base string
+	if defaults != nil {
+		base = defaults.DispenseBehavior
+	}
+	return c.DispenseBehavior != base, c.DispenseBehavior != ""
+}
+
+func (dispenseBehaviorCodec) Encode(c *Components) ([]byte, error) {
+	if c.DispenseBehavior == "" {
+		return slices.Clone(c.rawPassthrough[ComponentDispenseBehavior]), nil
+	}
+	w := ns.NewWriter()
+	if err := w.WriteNBT(nbt.String(c.DispenseBehavior)); err != nil {
+		return nil, err
+	}
+	return w.Bytes(), nil
 }
 
 // copyNBT copies an NBT tag from reader to writer.

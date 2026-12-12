@@ -20,8 +20,8 @@ var spawnEggs = sync.OnceValue(func() map[string]int32 {
 	return eggs
 })
 
-// SpawnEgg is SpawnEggItem.byId: the item whose default entity_data spawns
-// entityType; false when there is none.
+// SpawnEgg mirrors SpawnEggItem.byId. The lookup finds any item with matching
+// default entity_data, including a boat or minecart for its vehicle type.
 func SpawnEgg(entityType string) (int32, bool) {
 	id, ok := spawnEggs()[entityType]
 	return id, ok

@@ -197,7 +197,7 @@ func dyeFieldBridge(id int32, field func(*Components) **int32) nbtBridge {
 			}
 			color := dyeID(string(name))
 			if color < 0 {
-				return fmt.Errorf("Unknown element name:%s", name)
+				return fmt.Errorf("Unknown element name: %s", name)
 			}
 			*field(c) = &color
 			return nil
@@ -229,7 +229,7 @@ func aquaticVariantBridge(names map[int32]string) nbtBridge {
 					return w.WriteVarInt(ns.VarInt(id))
 				}
 			}
-			return fmt.Errorf("Unknown element name:%s", name)
+			return fmt.Errorf("Unknown element name: %s", name)
 		})
 }
 
@@ -401,7 +401,7 @@ func init() {
 					return fmt.Errorf("Not a string")
 				}
 				if !slices.Contains(rarityNames, string(name)) {
-					return fmt.Errorf("Unknown element name:%s", name)
+					return fmt.Errorf("Unknown element name: %s", name)
 				}
 				c.Rarity = string(name)
 				return nil
@@ -627,6 +627,13 @@ func init() {
 		ComponentMapDecorations:   rawNBTBridge(isCompound),
 		ComponentLock:             rawNBTBridge(isCompound),
 		ComponentContainerLoot:    rawNBTBridge(isCompound),
+		ComponentDispenseBehavior: rawNBTBridge(func(value nbt.Tag) bool {
+			switch value.(type) {
+			case nbt.String, nbt.List:
+				return true
+			}
+			return false
+		}),
 		ComponentRecipes: rawNBTBridge(func(value nbt.Tag) bool {
 			list, ok := value.(nbt.List)
 			return ok && list.ElementType == nbt.TagString && len(list.Elements) <= maxPrealloc
@@ -958,11 +965,23 @@ func consumableNBT(consumable *Consumable) nbt.Tag {
 	if consumable == nil {
 		return nil
 	}
-	return nbt.Compound{
-		"consume_seconds": nbt.Float(consumable.ConsumeSeconds), "animation": nbt.String(consumable.Animation),
-		"sound":                 componentSoundNBT(consumable.Sound, consumable.SoundDirect, consumable.SoundRange),
-		"has_consume_particles": nbtBool(consumable.HasParticles), "on_consume_effects": consumeEffectsNBT(consumable.OnConsumeEffects),
+	result := nbt.Compound{}
+	if float32(consumable.ConsumeSeconds) != defaultConsumeSeconds {
+		result["consume_seconds"] = nbt.Float(consumable.ConsumeSeconds)
 	}
+	if consumable.Animation != defaultConsumeAnimation {
+		result["animation"] = nbt.String(consumable.Animation)
+	}
+	if consumable.Sound != "" {
+		result["sound"] = componentSoundNBT(consumable.Sound, consumable.SoundDirect, consumable.SoundRange)
+	}
+	if !consumable.HasParticles {
+		result["has_consume_particles"] = nbt.Byte(0)
+	}
+	if len(consumable.OnConsumeEffects) != 0 {
+		result["on_consume_effects"] = consumeEffectsNBT(consumable.OnConsumeEffects)
+	}
+	return result
 }
 
 func consumableFromNBT(value nbt.Tag) (*Consumable, error) {
@@ -981,7 +1000,7 @@ func consumableFromNBT(value nbt.Tag) (*Consumable, error) {
 	if !slices.Contains(consumeAnimations, animation) {
 		return nil, fmt.Errorf("unknown consume animation %q", animation)
 	}
-	sound := soundHolder{name: defaultConsumeSound}
+	var sound soundHolder
 	if soundTag, present := compound["sound"]; present {
 		var err error
 		if sound, err = soundHolderFromNBT(soundTag); err != nil {
@@ -1042,13 +1061,23 @@ func tooltipDisplayNBT(tooltip *TooltipDisplay) nbt.Tag {
 	if tooltip == nil {
 		return nil
 	}
-	hidden := nbt.List{ElementType: nbt.TagString}
-	for _, componentID := range tooltip.HiddenComponents {
-		if name := registries.DataComponentType.ByID(componentID); name != "" {
-			hidden.Elements = append(hidden.Elements, nbt.String(name))
-		}
+	result := nbt.Compound{}
+	if !tooltip.SplitLines {
+		result["split_lines"] = nbt.Byte(0)
 	}
-	return nbt.Compound{"hide_tooltip": nbtBool(tooltip.HideTooltip), "hidden_components": hidden}
+	if tooltip.HideTooltip {
+		result["hide_tooltip"] = nbt.Byte(1)
+	}
+	if len(tooltip.HiddenComponents) != 0 {
+		hidden := nbt.List{ElementType: nbt.TagString}
+		for _, componentID := range tooltip.HiddenComponents {
+			if name := registries.DataComponentType.ByID(componentID); name != "" {
+				hidden.Elements = append(hidden.Elements, nbt.String(name))
+			}
+		}
+		result["hidden_components"] = hidden
+	}
+	return result
 }
 
 func tooltipDisplayFromNBT(value nbt.Tag) (*TooltipDisplay, error) {
@@ -1060,7 +1089,7 @@ func tooltipDisplayFromNBT(value nbt.Tag) (*TooltipDisplay, error) {
 	hidden := make([]int32, 0, len(hiddenList.Elements))
 	for _, element := range hiddenList.Elements {
 		name, ok := element.(nbt.String)
-		componentID := registries.DataComponentType.Get(string(name))
+		componentID := registries.DataComponentType.Get(qualifiedID(string(name)))
 		if !ok || componentID < 0 {
 			return nil, fmt.Errorf("unknown hidden component %q", name)
 		}
@@ -1068,7 +1097,11 @@ func tooltipDisplayFromNBT(value nbt.Tag) (*TooltipDisplay, error) {
 			hidden = append(hidden, componentID)
 		}
 	}
-	return &TooltipDisplay{HideTooltip: nbtBoolOr(compound, "hide_tooltip", false), HiddenComponents: hidden}, nil
+	return &TooltipDisplay{
+		SplitLines:       nbtBoolOr(compound, "split_lines", true),
+		HideTooltip:      nbtBoolOr(compound, "hide_tooltip", false),
+		HiddenComponents: hidden,
+	}, nil
 }
 
 func writeSlotListNBT(w *ns.PacketBuffer, value nbt.Tag) error {
@@ -1400,8 +1433,7 @@ func equippableNBT(component *Equippable) nbt.Tag {
 		return nil
 	}
 	result := nbt.Compound{"slot": nbt.String(component.Slot)}
-	if component.EquipSound != "" && component.EquipSound != "minecraft:item.armor.equip_generic" ||
-		component.EquipSoundDirect || component.EquipSoundRange != nil {
+	if component.EquipSound != "" {
 		result["equip_sound"] = componentSoundNBT(component.EquipSound, component.EquipSoundDirect, component.EquipSoundRange)
 	}
 	if component.AssetID != "" {
@@ -1428,8 +1460,7 @@ func equippableNBT(component *Equippable) nbt.Tag {
 	if component.CanBeSheared {
 		result["can_be_sheared"] = nbt.Byte(1)
 	}
-	if component.ShearingSound != "" && component.ShearingSound != "minecraft:item.shears.snip" ||
-		component.ShearingSoundDirect || component.ShearingSoundRange != nil {
+	if component.ShearingSound != "" {
 		result["shearing_sound"] = componentSoundNBT(component.ShearingSound, component.ShearingSoundDirect, component.ShearingSoundRange)
 	}
 	return result
@@ -1444,11 +1475,7 @@ func equippableFromNBT(value nbt.Tag) (*Equippable, error) {
 	if !slices.Contains(equipmentSlots, slot) {
 		return nil, fmt.Errorf("unknown equipment slot %q", slot)
 	}
-	component := &Equippable{
-		Slot: slot, EquipSound: "minecraft:item.armor.equip_generic",
-		Dispensable: true, Swappable: true, DamageOnHurt: true,
-		ShearingSound: "minecraft:item.shears.snip",
-	}
+	component := &Equippable{Slot: slot}
 	if soundTag, present := compound["equip_sound"]; present {
 		sound, err := soundHolderFromNBT(soundTag)
 		if err != nil {

@@ -34,8 +34,8 @@ func TestLoginPacketIDs(t *testing.T) {
 	if packetids.C2SHelloID < 0 {
 		t.Error("C2SHelloID should be non-negative")
 	}
-	if packetids.S2CHelloID < 0 {
-		t.Error("S2CHelloID should be non-negative")
+	if packetids.S2CKeyID < 0 {
+		t.Error("S2CKeyID should be non-negative")
 	}
 	if packetids.S2CLoginFinishedID < 0 {
 		t.Error("S2CLoginFinishedID should be non-negative")

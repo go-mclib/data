@@ -1,20 +1,20 @@
-// Code generated for Minecraft 26.3 (Protocol 777); DO NOT EDIT.
+// Code generated for Minecraft 26.4 (Protocol 778); DO NOT EDIT.
 
 package blocks
 
 var blockStates = map[int32]*blockStateData{
-	499: { // minecraft:acacia_button
-		BaseID:    12514,
-		DefaultID: 12523,
+	503: { // minecraft:acacia_button
+		BaseID:    12927,
+		DefaultID: 12936,
 		Properties: []Property{
 			{"face", PropertyEnum, []string{"floor", "wall", "ceiling"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	705: { // minecraft:acacia_door
-		BaseID:    16163,
-		DefaultID: 16174,
+	714: { // minecraft:acacia_door
+		BaseID:    16988,
+		DefaultID: 16999,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"upper", "lower"}},
@@ -23,9 +23,9 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	695: { // minecraft:acacia_fence
-		BaseID:    15747,
-		DefaultID: 15778,
+	704: { // minecraft:acacia_fence
+		BaseID:    16572,
+		DefaultID: 16603,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -34,9 +34,9 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	685: { // minecraft:acacia_fence_gate
-		BaseID:    15427,
-		DefaultID: 15434,
+	694: { // minecraft:acacia_fence_gate
+		BaseID:    16252,
+		DefaultID: 16259,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"in_wall", PropertyBool, []string{"true", "false"}},
@@ -105,17 +105,17 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	657: { // minecraft:acacia_slab
-		BaseID:    15201,
-		DefaultID: 15204,
+	666: { // minecraft:acacia_slab
+		BaseID:    16026,
+		DefaultID: 16029,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	569: { // minecraft:acacia_stairs
-		BaseID:    13739,
-		DefaultID: 13750,
+	573: { // minecraft:acacia_stairs
+		BaseID:    14152,
+		DefaultID: 14163,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -123,9 +123,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	369: { // minecraft:acacia_trapdoor
-		BaseID:    9040,
-		DefaultID: 9055,
+	373: { // minecraft:acacia_trapdoor
+		BaseID:    9453,
+		DefaultID: 9468,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -157,9 +157,9 @@ var blockStates = map[int32]*blockStateData{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	535: { // minecraft:activator_rail
-		BaseID:    13175,
-		DefaultID: 13188,
+	539: { // minecraft:activator_rail
+		BaseID:    13588,
+		DefaultID: 13601,
 		Properties: []Property{
 			{"powered", PropertyBool, []string{"true", "false"}},
 			{"shape", PropertyEnum, []string{"north_south", "east_west", "ascending_east", "ascending_west", "ascending_north", "ascending_south"}},
@@ -174,37 +174,37 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    3818,
 		DefaultID: 3818,
 	},
-	1068: { // minecraft:amethyst_block
-		BaseID:    26759,
-		DefaultID: 26759,
+	1078: { // minecraft:amethyst_block
+		BaseID:    27588,
+		DefaultID: 27588,
 	},
-	1070: { // minecraft:amethyst_cluster
-		BaseID:    26761,
-		DefaultID: 26770,
+	1081: { // minecraft:amethyst_cluster
+		BaseID:    27602,
+		DefaultID: 27611,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1006: { // minecraft:ancient_debris
-		BaseID:    25176,
-		DefaultID: 25176,
+	1016: { // minecraft:ancient_debris
+		BaseID:    26005,
+		DefaultID: 26005,
 	},
 	6: { // minecraft:andesite
 		BaseID:    6,
 		DefaultID: 6,
 	},
-	910: { // minecraft:andesite_slab
-		BaseID:    19827,
-		DefaultID: 19830,
+	920: { // minecraft:andesite_slab
+		BaseID:    20656,
+		DefaultID: 20659,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	897: { // minecraft:andesite_stairs
-		BaseID:    19453,
-		DefaultID: 19464,
+	907: { // minecraft:andesite_stairs
+		BaseID:    20282,
+		DefaultID: 20293,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -212,9 +212,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	922: { // minecraft:andesite_wall
-		BaseID:    22443,
-		DefaultID: 22446,
+	932: { // minecraft:andesite_wall
+		BaseID:    23272,
+		DefaultID: 23275,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -224,30 +224,30 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	520: { // minecraft:anvil
-		BaseID:    12962,
-		DefaultID: 12962,
+	524: { // minecraft:anvil
+		BaseID:    13375,
+		DefaultID: 13375,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
 	},
-	413: { // minecraft:attached_melon_stem
-		BaseID:    10072,
-		DefaultID: 10072,
+	417: { // minecraft:attached_melon_stem
+		BaseID:    10485,
+		DefaultID: 10485,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
 	},
-	412: { // minecraft:attached_pumpkin_stem
-		BaseID:    10068,
-		DefaultID: 10068,
+	416: { // minecraft:attached_pumpkin_stem
+		BaseID:    10481,
+		DefaultID: 10481,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
 	},
-	1228: { // minecraft:azalea
-		BaseID:    33661,
-		DefaultID: 33661,
+	1253: { // minecraft:azalea
+		BaseID:    35778,
+		DefaultID: 35778,
 	},
 	106: { // minecraft:azalea_leaves
 		BaseID:    603,
@@ -262,9 +262,9 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    3819,
 		DefaultID: 3819,
 	},
-	882: { // minecraft:bamboo
-		BaseID:    18636,
-		DefaultID: 18636,
+	892: { // minecraft:bamboo
+		BaseID:    19465,
+		DefaultID: 19465,
 		Properties: []Property{
 			{"age", PropertyInt, []string{"0", "1"}},
 			{"leaves", PropertyEnum, []string{"none", "small", "large"}},
@@ -278,18 +278,18 @@ var blockStates = map[int32]*blockStateData{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	505: { // minecraft:bamboo_button
-		BaseID:    12658,
-		DefaultID: 12667,
+	509: { // minecraft:bamboo_button
+		BaseID:    13071,
+		DefaultID: 13080,
 		Properties: []Property{
 			{"face", PropertyEnum, []string{"floor", "wall", "ceiling"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	711: { // minecraft:bamboo_door
-		BaseID:    16547,
-		DefaultID: 16558,
+	720: { // minecraft:bamboo_door
+		BaseID:    17372,
+		DefaultID: 17383,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"upper", "lower"}},
@@ -298,9 +298,9 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	701: { // minecraft:bamboo_fence
-		BaseID:    15939,
-		DefaultID: 15970,
+	710: { // minecraft:bamboo_fence
+		BaseID:    16764,
+		DefaultID: 16795,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -309,9 +309,9 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	691: { // minecraft:bamboo_fence_gate
-		BaseID:    15619,
-		DefaultID: 15626,
+	700: { // minecraft:bamboo_fence_gate
+		BaseID:    16444,
+		DefaultID: 16451,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"in_wall", PropertyBool, []string{"true", "false"}},
@@ -332,17 +332,17 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    29,
 		DefaultID: 29,
 	},
-	664: { // minecraft:bamboo_mosaic_slab
-		BaseID:    15243,
-		DefaultID: 15246,
+	673: { // minecraft:bamboo_mosaic_slab
+		BaseID:    16068,
+		DefaultID: 16071,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	576: { // minecraft:bamboo_mosaic_stairs
-		BaseID:    14299,
-		DefaultID: 14310,
+	580: { // minecraft:bamboo_mosaic_stairs
+		BaseID:    14712,
+		DefaultID: 14723,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -361,9 +361,9 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	881: { // minecraft:bamboo_sapling
-		BaseID:    18635,
-		DefaultID: 18635,
+	891: { // minecraft:bamboo_sapling
+		BaseID:    19464,
+		DefaultID: 19464,
 	},
 	224: { // minecraft:bamboo_shelf
 		BaseID:    4156,
@@ -383,17 +383,17 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	663: { // minecraft:bamboo_slab
-		BaseID:    15237,
-		DefaultID: 15240,
+	672: { // minecraft:bamboo_slab
+		BaseID:    16062,
+		DefaultID: 16065,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	575: { // minecraft:bamboo_stairs
-		BaseID:    14219,
-		DefaultID: 14230,
+	579: { // minecraft:bamboo_stairs
+		BaseID:    14632,
+		DefaultID: 14643,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -401,9 +401,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	375: { // minecraft:bamboo_trapdoor
-		BaseID:    9424,
-		DefaultID: 9439,
+	379: { // minecraft:bamboo_trapdoor
+		BaseID:    9837,
+		DefaultID: 9852,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -428,97 +428,97 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	929: { // minecraft:barrel
-		BaseID:    24099,
-		DefaultID: 24100,
+	939: { // minecraft:barrel
+		BaseID:    24928,
+		DefaultID: 24929,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 			{"open", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	578: { // minecraft:barrier
-		BaseID:    14380,
-		DefaultID: 14381,
+	582: { // minecraft:barrier
+		BaseID:    14793,
+		DefaultID: 14794,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	337: { // minecraft:basalt
-		BaseID:    8670,
-		DefaultID: 8671,
+	341: { // minecraft:basalt
+		BaseID:    9083,
+		DefaultID: 9084,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	459: { // minecraft:beacon
-		BaseID:    11722,
-		DefaultID: 11722,
+	463: { // minecraft:beacon
+		BaseID:    12135,
+		DefaultID: 12135,
 	},
 	36: { // minecraft:bedrock
 		BaseID:    88,
 		DefaultID: 88,
 	},
-	1001: { // minecraft:bee_nest
-		BaseID:    25125,
-		DefaultID: 25125,
+	1011: { // minecraft:bee_nest
+		BaseID:    25954,
+		DefaultID: 25954,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"honey_level", PropertyInt, []string{"0", "1", "2", "3", "4", "5"}},
 		},
 	},
-	1002: { // minecraft:beehive
-		BaseID:    25149,
-		DefaultID: 25149,
+	1012: { // minecraft:beehive
+		BaseID:    25978,
+		DefaultID: 25978,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"honey_level", PropertyInt, []string{"0", "1", "2", "3", "4", "5"}},
 		},
 	},
-	723: { // minecraft:beetroots
-		BaseID:    16792,
-		DefaultID: 16792,
+	732: { // minecraft:beetroots
+		BaseID:    17617,
+		DefaultID: 17617,
 		Properties: []Property{
 			{"age", PropertyInt, []string{"0", "1", "2", "3"}},
 		},
 	},
-	938: { // minecraft:bell
-		BaseID:    24162,
-		DefaultID: 24163,
+	948: { // minecraft:bell
+		BaseID:    24991,
+		DefaultID: 24992,
 		Properties: []Property{
 			{"attachment", PropertyEnum, []string{"floor", "ceiling", "single_wall", "double_wall"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1235: { // minecraft:big_dripleaf
-		BaseID:    33713,
-		DefaultID: 33714,
+	1260: { // minecraft:big_dripleaf
+		BaseID:    35830,
+		DefaultID: 35831,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"tilt", PropertyEnum, []string{"none", "unstable", "partial", "full"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1236: { // minecraft:big_dripleaf_stem
-		BaseID:    33745,
-		DefaultID: 33746,
+	1261: { // minecraft:big_dripleaf_stem
+		BaseID:    35862,
+		DefaultID: 35863,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	497: { // minecraft:birch_button
-		BaseID:    12466,
-		DefaultID: 12475,
+	501: { // minecraft:birch_button
+		BaseID:    12879,
+		DefaultID: 12888,
 		Properties: []Property{
 			{"face", PropertyEnum, []string{"floor", "wall", "ceiling"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	703: { // minecraft:birch_door
-		BaseID:    16035,
-		DefaultID: 16046,
+	712: { // minecraft:birch_door
+		BaseID:    16860,
+		DefaultID: 16871,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"upper", "lower"}},
@@ -527,9 +527,9 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	693: { // minecraft:birch_fence
-		BaseID:    15683,
-		DefaultID: 15714,
+	702: { // minecraft:birch_fence
+		BaseID:    16508,
+		DefaultID: 16539,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -538,9 +538,9 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	683: { // minecraft:birch_fence_gate
-		BaseID:    15363,
-		DefaultID: 15370,
+	692: { // minecraft:birch_fence_gate
+		BaseID:    16188,
+		DefaultID: 16195,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"in_wall", PropertyBool, []string{"true", "false"}},
@@ -609,17 +609,17 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	655: { // minecraft:birch_slab
-		BaseID:    15189,
-		DefaultID: 15192,
+	664: { // minecraft:birch_slab
+		BaseID:    16014,
+		DefaultID: 16017,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	456: { // minecraft:birch_stairs
-		BaseID:    11550,
-		DefaultID: 11561,
+	460: { // minecraft:birch_stairs
+		BaseID:    11963,
+		DefaultID: 11974,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -627,9 +627,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	367: { // minecraft:birch_trapdoor
-		BaseID:    8912,
-		DefaultID: 8927,
+	371: { // minecraft:birch_trapdoor
+		BaseID:    9325,
+		DefaultID: 9340,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -661,9 +661,9 @@ var blockStates = map[int32]*blockStateData{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	632: { // minecraft:black_banner
-		BaseID:    15014,
-		DefaultID: 15022,
+	641: { // minecraft:black_banner
+		BaseID:    15839,
+		DefaultID: 15847,
 		Properties: []Property{
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
@@ -677,45 +677,45 @@ var blockStates = map[int32]*blockStateData{
 			{"part", PropertyEnum, []string{"head", "foot"}},
 		},
 	},
-	1050: { // minecraft:black_candle
-		BaseID:    26709,
-		DefaultID: 26712,
+	1060: { // minecraft:black_candle
+		BaseID:    27538,
+		DefaultID: 27541,
 		Properties: []Property{
 			{"candles", PropertyInt, []string{"1", "2", "3", "4"}},
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1067: { // minecraft:black_candle_cake
-		BaseID:    26757,
-		DefaultID: 26758,
+	1077: { // minecraft:black_candle_cake
+		BaseID:    27586,
+		DefaultID: 27587,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	607: { // minecraft:black_carpet
-		BaseID:    14758,
-		DefaultID: 14758,
+	611: { // minecraft:black_carpet
+		BaseID:    15171,
+		DefaultID: 15171,
 	},
-	783: { // minecraft:black_concrete
-		BaseID:    17026,
-		DefaultID: 17026,
+	793: { // minecraft:black_concrete
+		BaseID:    17855,
+		DefaultID: 17855,
 	},
-	831: { // minecraft:black_concrete_powder
-		BaseID:    18418,
-		DefaultID: 18418,
+	841: { // minecraft:black_concrete_powder
+		BaseID:    19247,
+		DefaultID: 19247,
 	},
-	815: { // minecraft:black_concrete_slab
-		BaseID:    18397,
-		DefaultID: 18400,
+	825: { // minecraft:black_concrete_slab
+		BaseID:    19226,
+		DefaultID: 19229,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	799: { // minecraft:black_concrete_stairs
-		BaseID:    18227,
-		DefaultID: 18238,
+	809: { // minecraft:black_concrete_stairs
+		BaseID:    19056,
+		DefaultID: 19067,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -723,27 +723,27 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	767: { // minecraft:black_glazed_terracotta
-		BaseID:    17007,
-		DefaultID: 17007,
+	777: { // minecraft:black_glazed_terracotta
+		BaseID:    17836,
+		DefaultID: 17836,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
 	},
-	751: { // minecraft:black_shulker_box
-		BaseID:    16941,
-		DefaultID: 16945,
+	761: { // minecraft:black_shulker_box
+		BaseID:    17770,
+		DefaultID: 17774,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 		},
 	},
-	364: { // minecraft:black_stained_glass
-		BaseID:    8783,
-		DefaultID: 8783,
+	368: { // minecraft:black_stained_glass
+		BaseID:    9196,
+		DefaultID: 9196,
 	},
-	568: { // minecraft:black_stained_glass_pane
-		BaseID:    13707,
-		DefaultID: 13738,
+	572: { // minecraft:black_stained_glass_pane
+		BaseID:    14120,
+		DefaultID: 14151,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -752,13 +752,13 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	552: { // minecraft:black_terracotta
-		BaseID:    13226,
-		DefaultID: 13226,
+	556: { // minecraft:black_terracotta
+		BaseID:    13639,
+		DefaultID: 13639,
 	},
-	648: { // minecraft:black_wall_banner
-		BaseID:    15090,
-		DefaultID: 15090,
+	657: { // minecraft:black_wall_banner
+		BaseID:    15915,
+		DefaultID: 15915,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -785,21 +785,21 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1014: { // minecraft:blackstone
-		BaseID:    25188,
-		DefaultID: 25188,
+	1024: { // minecraft:blackstone
+		BaseID:    26017,
+		DefaultID: 26017,
 	},
-	1017: { // minecraft:blackstone_slab
-		BaseID:    25593,
-		DefaultID: 25596,
+	1027: { // minecraft:blackstone_slab
+		BaseID:    26422,
+		DefaultID: 26425,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1015: { // minecraft:blackstone_stairs
-		BaseID:    25189,
-		DefaultID: 25200,
+	1025: { // minecraft:blackstone_stairs
+		BaseID:    26018,
+		DefaultID: 26029,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -807,9 +807,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1016: { // minecraft:blackstone_wall
-		BaseID:    25269,
-		DefaultID: 25272,
+	1026: { // minecraft:blackstone_wall
+		BaseID:    26098,
+		DefaultID: 26101,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -819,17 +819,17 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	931: { // minecraft:blast_furnace
-		BaseID:    24119,
-		DefaultID: 24120,
+	941: { // minecraft:blast_furnace
+		BaseID:    24948,
+		DefaultID: 24949,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"lit", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	628: { // minecraft:blue_banner
-		BaseID:    14950,
-		DefaultID: 14958,
+	637: { // minecraft:blue_banner
+		BaseID:    15775,
+		DefaultID: 15783,
 		Properties: []Property{
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
@@ -843,45 +843,45 @@ var blockStates = map[int32]*blockStateData{
 			{"part", PropertyEnum, []string{"head", "foot"}},
 		},
 	},
-	1046: { // minecraft:blue_candle
-		BaseID:    26645,
-		DefaultID: 26648,
+	1056: { // minecraft:blue_candle
+		BaseID:    27474,
+		DefaultID: 27477,
 		Properties: []Property{
 			{"candles", PropertyInt, []string{"1", "2", "3", "4"}},
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1063: { // minecraft:blue_candle_cake
-		BaseID:    26749,
-		DefaultID: 26750,
+	1073: { // minecraft:blue_candle_cake
+		BaseID:    27578,
+		DefaultID: 27579,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	603: { // minecraft:blue_carpet
-		BaseID:    14754,
-		DefaultID: 14754,
+	607: { // minecraft:blue_carpet
+		BaseID:    15167,
+		DefaultID: 15167,
 	},
-	779: { // minecraft:blue_concrete
-		BaseID:    17022,
-		DefaultID: 17022,
+	789: { // minecraft:blue_concrete
+		BaseID:    17851,
+		DefaultID: 17851,
 	},
-	827: { // minecraft:blue_concrete_powder
-		BaseID:    18414,
-		DefaultID: 18414,
+	837: { // minecraft:blue_concrete_powder
+		BaseID:    19243,
+		DefaultID: 19243,
 	},
-	811: { // minecraft:blue_concrete_slab
-		BaseID:    18373,
-		DefaultID: 18376,
+	821: { // minecraft:blue_concrete_slab
+		BaseID:    19202,
+		DefaultID: 19205,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	795: { // minecraft:blue_concrete_stairs
-		BaseID:    17907,
-		DefaultID: 17918,
+	805: { // minecraft:blue_concrete_stairs
+		BaseID:    18736,
+		DefaultID: 18747,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -889,35 +889,35 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	763: { // minecraft:blue_glazed_terracotta
-		BaseID:    16991,
-		DefaultID: 16991,
+	773: { // minecraft:blue_glazed_terracotta
+		BaseID:    17820,
+		DefaultID: 17820,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
 	},
-	879: { // minecraft:blue_ice
-		BaseID:    18632,
-		DefaultID: 18632,
+	889: { // minecraft:blue_ice
+		BaseID:    19461,
+		DefaultID: 19461,
 	},
 	204: { // minecraft:blue_orchid
 		BaseID:    3817,
 		DefaultID: 3817,
 	},
-	747: { // minecraft:blue_shulker_box
-		BaseID:    16917,
-		DefaultID: 16921,
+	757: { // minecraft:blue_shulker_box
+		BaseID:    17746,
+		DefaultID: 17750,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 		},
 	},
-	360: { // minecraft:blue_stained_glass
-		BaseID:    8779,
-		DefaultID: 8779,
+	364: { // minecraft:blue_stained_glass
+		BaseID:    9192,
+		DefaultID: 9192,
 	},
-	564: { // minecraft:blue_stained_glass_pane
-		BaseID:    13579,
-		DefaultID: 13610,
+	568: { // minecraft:blue_stained_glass_pane
+		BaseID:    13992,
+		DefaultID: 14023,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -926,13 +926,13 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	548: { // minecraft:blue_terracotta
-		BaseID:    13222,
-		DefaultID: 13222,
+	552: { // minecraft:blue_terracotta
+		BaseID:    13635,
+		DefaultID: 13635,
 	},
-	644: { // minecraft:blue_wall_banner
-		BaseID:    15074,
-		DefaultID: 15074,
+	653: { // minecraft:blue_wall_banner
+		BaseID:    15899,
+		DefaultID: 15899,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -959,9 +959,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	732: { // minecraft:bone_block
-		BaseID:    16829,
-		DefaultID: 16830,
+	742: { // minecraft:bone_block
+		BaseID:    17658,
+		DefaultID: 17659,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
@@ -970,52 +970,52 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    3835,
 		DefaultID: 3835,
 	},
-	854: { // minecraft:brain_coral
-		BaseID:    18516,
-		DefaultID: 18516,
+	864: { // minecraft:brain_coral
+		BaseID:    19345,
+		DefaultID: 19345,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	844: { // minecraft:brain_coral_block
-		BaseID:    18500,
-		DefaultID: 18500,
+	854: { // minecraft:brain_coral_block
+		BaseID:    19329,
+		DefaultID: 19329,
 	},
-	864: { // minecraft:brain_coral_fan
-		BaseID:    18536,
-		DefaultID: 18536,
+	874: { // minecraft:brain_coral_fan
+		BaseID:    19365,
+		DefaultID: 19365,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	874: { // minecraft:brain_coral_wall_fan
-		BaseID:    18592,
-		DefaultID: 18592,
+	884: { // minecraft:brain_coral_wall_fan
+		BaseID:    19421,
+		DefaultID: 19421,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	436: { // minecraft:brewing_stand
-		BaseID:    11186,
-		DefaultID: 11193,
+	440: { // minecraft:brewing_stand
+		BaseID:    11599,
+		DefaultID: 11606,
 		Properties: []Property{
 			{"has_bottle_0", PropertyBool, []string{"true", "false"}},
 			{"has_bottle_1", PropertyBool, []string{"true", "false"}},
 			{"has_bottle_2", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	670: { // minecraft:brick_slab
-		BaseID:    15279,
-		DefaultID: 15282,
+	679: { // minecraft:brick_slab
+		BaseID:    16104,
+		DefaultID: 16107,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	420: { // minecraft:brick_stairs
-		BaseID:    10412,
-		DefaultID: 10423,
+	424: { // minecraft:brick_stairs
+		BaseID:    10825,
+		DefaultID: 10836,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -1023,9 +1023,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	914: { // minecraft:brick_wall
-		BaseID:    19851,
-		DefaultID: 19854,
+	924: { // minecraft:brick_wall
+		BaseID:    20680,
+		DefaultID: 20683,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -1039,9 +1039,16 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    3832,
 		DefaultID: 3832,
 	},
-	629: { // minecraft:brown_banner
-		BaseID:    14966,
-		DefaultID: 14974,
+	738: { // minecraft:brittle_ice
+		BaseID:    17651,
+		DefaultID: 17651,
+		Properties: []Property{
+			{"age", PropertyInt, []string{"0", "1", "2", "3"}},
+		},
+	},
+	638: { // minecraft:brown_banner
+		BaseID:    15791,
+		DefaultID: 15799,
 		Properties: []Property{
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
@@ -1055,45 +1062,45 @@ var blockStates = map[int32]*blockStateData{
 			{"part", PropertyEnum, []string{"head", "foot"}},
 		},
 	},
-	1047: { // minecraft:brown_candle
-		BaseID:    26661,
-		DefaultID: 26664,
+	1057: { // minecraft:brown_candle
+		BaseID:    27490,
+		DefaultID: 27493,
 		Properties: []Property{
 			{"candles", PropertyInt, []string{"1", "2", "3", "4"}},
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1064: { // minecraft:brown_candle_cake
-		BaseID:    26751,
-		DefaultID: 26752,
+	1074: { // minecraft:brown_candle_cake
+		BaseID:    27580,
+		DefaultID: 27581,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	604: { // minecraft:brown_carpet
-		BaseID:    14755,
-		DefaultID: 14755,
+	608: { // minecraft:brown_carpet
+		BaseID:    15168,
+		DefaultID: 15168,
 	},
-	780: { // minecraft:brown_concrete
-		BaseID:    17023,
-		DefaultID: 17023,
+	790: { // minecraft:brown_concrete
+		BaseID:    17852,
+		DefaultID: 17852,
 	},
-	828: { // minecraft:brown_concrete_powder
-		BaseID:    18415,
-		DefaultID: 18415,
+	838: { // minecraft:brown_concrete_powder
+		BaseID:    19244,
+		DefaultID: 19244,
 	},
-	812: { // minecraft:brown_concrete_slab
-		BaseID:    18379,
-		DefaultID: 18382,
+	822: { // minecraft:brown_concrete_slab
+		BaseID:    19208,
+		DefaultID: 19211,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	796: { // minecraft:brown_concrete_stairs
-		BaseID:    17987,
-		DefaultID: 17998,
+	806: { // minecraft:brown_concrete_stairs
+		BaseID:    18816,
+		DefaultID: 18827,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -1101,9 +1108,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	764: { // minecraft:brown_glazed_terracotta
-		BaseID:    16995,
-		DefaultID: 16995,
+	774: { // minecraft:brown_glazed_terracotta
+		BaseID:    17824,
+		DefaultID: 17824,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -1112,9 +1119,9 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    3828,
 		DefaultID: 3828,
 	},
-	388: { // minecraft:brown_mushroom_block
-		BaseID:    9500,
-		DefaultID: 9500,
+	392: { // minecraft:brown_mushroom_block
+		BaseID:    9913,
+		DefaultID: 9913,
 		Properties: []Property{
 			{"down", PropertyBool, []string{"true", "false"}},
 			{"east", PropertyBool, []string{"true", "false"}},
@@ -1124,20 +1131,20 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	748: { // minecraft:brown_shulker_box
-		BaseID:    16923,
-		DefaultID: 16927,
+	758: { // minecraft:brown_shulker_box
+		BaseID:    17752,
+		DefaultID: 17756,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 		},
 	},
-	361: { // minecraft:brown_stained_glass
-		BaseID:    8780,
-		DefaultID: 8780,
+	365: { // minecraft:brown_stained_glass
+		BaseID:    9193,
+		DefaultID: 9193,
 	},
-	565: { // minecraft:brown_stained_glass_pane
-		BaseID:    13611,
-		DefaultID: 13642,
+	569: { // minecraft:brown_stained_glass_pane
+		BaseID:    14024,
+		DefaultID: 14055,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -1146,13 +1153,13 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	549: { // minecraft:brown_terracotta
-		BaseID:    13223,
-		DefaultID: 13223,
+	553: { // minecraft:brown_terracotta
+		BaseID:    13636,
+		DefaultID: 13636,
 	},
-	645: { // minecraft:brown_wall_banner
-		BaseID:    15078,
-		DefaultID: 15078,
+	654: { // minecraft:brown_wall_banner
+		BaseID:    15903,
+		DefaultID: 15903,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -1179,72 +1186,109 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	886: { // minecraft:bubble_column
-		BaseID:    18651,
-		DefaultID: 18651,
+	896: { // minecraft:bubble_column
+		BaseID:    19480,
+		DefaultID: 19480,
 		Properties: []Property{
 			{"drag", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	855: { // minecraft:bubble_coral
-		BaseID:    18518,
-		DefaultID: 18518,
+	865: { // minecraft:bubble_coral
+		BaseID:    19347,
+		DefaultID: 19347,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	845: { // minecraft:bubble_coral_block
-		BaseID:    18501,
-		DefaultID: 18501,
+	855: { // minecraft:bubble_coral_block
+		BaseID:    19330,
+		DefaultID: 19330,
 	},
-	865: { // minecraft:bubble_coral_fan
-		BaseID:    18538,
-		DefaultID: 18538,
+	875: { // minecraft:bubble_coral_fan
+		BaseID:    19367,
+		DefaultID: 19367,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	875: { // minecraft:bubble_coral_wall_fan
-		BaseID:    18600,
-		DefaultID: 18600,
+	885: { // minecraft:bubble_coral_wall_fan
+		BaseID:    19429,
+		DefaultID: 19429,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1069: { // minecraft:budding_amethyst
-		BaseID:    26760,
-		DefaultID: 26760,
+	1080: { // minecraft:budding_amethyst
+		BaseID:    27601,
+		DefaultID: 27601,
 	},
 	143: { // minecraft:bush
 		BaseID:    2366,
 		DefaultID: 2366,
 	},
-	328: { // minecraft:cactus
-		BaseID:    8599,
-		DefaultID: 8599,
+	332: { // minecraft:cactus
+		BaseID:    9010,
+		DefaultID: 9010,
 		Properties: []Property{
 			{"age", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
 	},
-	329: { // minecraft:cactus_flower
-		BaseID:    8615,
-		DefaultID: 8615,
+	333: { // minecraft:cactus_flower
+		BaseID:    9026,
+		DefaultID: 9026,
 	},
-	347: { // minecraft:cake
-		BaseID:    8697,
-		DefaultID: 8697,
+	351: { // minecraft:cake
+		BaseID:    9110,
+		DefaultID: 9110,
 		Properties: []Property{
 			{"bites", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6"}},
 		},
 	},
-	1115: { // minecraft:calcite
-		BaseID:    30517,
-		DefaultID: 30517,
+	1126: { // minecraft:calcite
+		BaseID:    31358,
+		DefaultID: 31358,
 	},
-	1119: { // minecraft:calibrated_sculk_sensor
-		BaseID:    30616,
-		DefaultID: 30617,
+	1127: { // minecraft:calcite_pillar
+		BaseID:    31359,
+		DefaultID: 31360,
+		Properties: []Property{
+			{"axis", PropertyEnum, []string{"x", "y", "z"}},
+		},
+	},
+	1128: { // minecraft:calcite_slab
+		BaseID:    31362,
+		DefaultID: 31365,
+		Properties: []Property{
+			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+		},
+	},
+	1129: { // minecraft:calcite_stairs
+		BaseID:    31368,
+		DefaultID: 31379,
+		Properties: []Property{
+			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
+			{"half", PropertyEnum, []string{"top", "bottom"}},
+			{"shape", PropertyEnum, []string{"straight", "inner_left", "inner_right", "outer_left", "outer_right"}},
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+		},
+	},
+	1130: { // minecraft:calcite_wall
+		BaseID:    31448,
+		DefaultID: 31451,
+		Properties: []Property{
+			{"east", PropertyEnum, []string{"none", "low", "tall"}},
+			{"north", PropertyEnum, []string{"none", "low", "tall"}},
+			{"south", PropertyEnum, []string{"none", "low", "tall"}},
+			{"up", PropertyBool, []string{"true", "false"}},
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+			{"west", PropertyEnum, []string{"none", "low", "tall"}},
+		},
+	},
+	1142: { // minecraft:calibrated_sculk_sensor
+		BaseID:    32692,
+		DefaultID: 32693,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"power", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
@@ -1252,9 +1296,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	949: { // minecraft:campfire
-		BaseID:    24234,
-		DefaultID: 24237,
+	959: { // minecraft:campfire
+		BaseID:    25063,
+		DefaultID: 25066,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"lit", PropertyBool, []string{"true", "false"}},
@@ -1262,83 +1306,83 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1034: { // minecraft:candle
-		BaseID:    26453,
-		DefaultID: 26456,
+	1044: { // minecraft:candle
+		BaseID:    27282,
+		DefaultID: 27285,
 		Properties: []Property{
 			{"candles", PropertyInt, []string{"1", "2", "3", "4"}},
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1051: { // minecraft:candle_cake
-		BaseID:    26725,
-		DefaultID: 26726,
+	1061: { // minecraft:candle_cake
+		BaseID:    27554,
+		DefaultID: 27555,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	493: { // minecraft:carrots
-		BaseID:    12402,
-		DefaultID: 12402,
+	497: { // minecraft:carrots
+		BaseID:    12815,
+		DefaultID: 12815,
 		Properties: []Property{
 			{"age", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7"}},
 		},
 	},
-	932: { // minecraft:cartography_table
-		BaseID:    24127,
-		DefaultID: 24127,
+	942: { // minecraft:cartography_table
+		BaseID:    24956,
+		DefaultID: 24956,
 	},
-	345: { // minecraft:carved_pumpkin
-		BaseID:    8689,
-		DefaultID: 8689,
+	349: { // minecraft:carved_pumpkin
+		BaseID:    9102,
+		DefaultID: 9102,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
 	},
-	437: { // minecraft:cauldron
-		BaseID:    11194,
-		DefaultID: 11194,
+	441: { // minecraft:cauldron
+		BaseID:    11607,
+		DefaultID: 11607,
 	},
-	885: { // minecraft:cave_air
-		BaseID:    18650,
-		DefaultID: 18650,
+	895: { // minecraft:cave_air
+		BaseID:    19479,
+		DefaultID: 19479,
 	},
-	1225: { // minecraft:cave_vines
-		BaseID:    33606,
-		DefaultID: 33607,
+	1250: { // minecraft:cave_vines
+		BaseID:    35723,
+		DefaultID: 35724,
 		Properties: []Property{
 			{"age", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25"}},
 			{"berries", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1226: { // minecraft:cave_vines_plant
-		BaseID:    33658,
-		DefaultID: 33659,
+	1251: { // minecraft:cave_vines_plant
+		BaseID:    35775,
+		DefaultID: 35776,
 		Properties: []Property{
 			{"berries", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	727: { // minecraft:chain_command_block
-		BaseID:    16810,
-		DefaultID: 16816,
+	736: { // minecraft:chain_command_block
+		BaseID:    17635,
+		DefaultID: 17641,
 		Properties: []Property{
 			{"conditional", PropertyBool, []string{"true", "false"}},
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 		},
 	},
-	500: { // minecraft:cherry_button
-		BaseID:    12538,
-		DefaultID: 12547,
+	504: { // minecraft:cherry_button
+		BaseID:    12951,
+		DefaultID: 12960,
 		Properties: []Property{
 			{"face", PropertyEnum, []string{"floor", "wall", "ceiling"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	706: { // minecraft:cherry_door
-		BaseID:    16227,
-		DefaultID: 16238,
+	715: { // minecraft:cherry_door
+		BaseID:    17052,
+		DefaultID: 17063,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"upper", "lower"}},
@@ -1347,9 +1391,9 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	696: { // minecraft:cherry_fence
-		BaseID:    15779,
-		DefaultID: 15810,
+	705: { // minecraft:cherry_fence
+		BaseID:    16604,
+		DefaultID: 16635,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -1358,9 +1402,9 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	686: { // minecraft:cherry_fence_gate
-		BaseID:    15459,
-		DefaultID: 15466,
+	695: { // minecraft:cherry_fence_gate
+		BaseID:    16284,
+		DefaultID: 16291,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"in_wall", PropertyBool, []string{"true", "false"}},
@@ -1429,17 +1473,17 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	658: { // minecraft:cherry_slab
-		BaseID:    15207,
-		DefaultID: 15210,
+	667: { // minecraft:cherry_slab
+		BaseID:    16032,
+		DefaultID: 16035,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	570: { // minecraft:cherry_stairs
-		BaseID:    13819,
-		DefaultID: 13830,
+	574: { // minecraft:cherry_stairs
+		BaseID:    14232,
+		DefaultID: 14243,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -1447,9 +1491,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	370: { // minecraft:cherry_trapdoor
-		BaseID:    9104,
-		DefaultID: 9119,
+	374: { // minecraft:cherry_trapdoor
+		BaseID:    9517,
+		DefaultID: 9532,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -1490,9 +1534,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	521: { // minecraft:chipped_anvil
-		BaseID:    12966,
-		DefaultID: 12966,
+	525: { // minecraft:chipped_anvil
+		BaseID:    13379,
+		DefaultID: 13379,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -1510,68 +1554,76 @@ var blockStates = map[int32]*blockStateData{
 			{"slot_5_occupied", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1114: { // minecraft:chiseled_cinnabar
-		BaseID:    30516,
-		DefaultID: 30516,
+	1125: { // minecraft:chiseled_cinnabar
+		BaseID:    31357,
+		DefaultID: 31357,
 	},
-	1142: { // minecraft:chiseled_copper
-		BaseID:    31157,
-		DefaultID: 31157,
+	1166: { // minecraft:chiseled_copper
+		BaseID:    33234,
+		DefaultID: 33234,
 	},
-	1258: { // minecraft:chiseled_deepslate
-		BaseID:    35420,
-		DefaultID: 35420,
+	1283: { // minecraft:chiseled_deepslate
+		BaseID:    37537,
+		DefaultID: 37537,
 	},
-	1031: { // minecraft:chiseled_nether_bricks
-		BaseID:    26450,
-		DefaultID: 26450,
+	1041: { // minecraft:chiseled_nether_bricks
+		BaseID:    27279,
+		DefaultID: 27279,
 	},
-	1021: { // minecraft:chiseled_polished_blackstone
-		BaseID:    25602,
-		DefaultID: 25602,
+	619: { // minecraft:chiseled_packed_ice
+		BaseID:    15586,
+		DefaultID: 15586,
 	},
-	532: { // minecraft:chiseled_quartz_block
-		BaseID:    13091,
-		DefaultID: 13091,
+	1031: { // minecraft:chiseled_polished_blackstone
+		BaseID:    26431,
+		DefaultID: 26431,
 	},
-	650: { // minecraft:chiseled_red_sandstone
-		BaseID:    15095,
-		DefaultID: 15095,
+	536: { // minecraft:chiseled_quartz_block
+		BaseID:    13504,
+		DefaultID: 13504,
 	},
-	430: { // minecraft:chiseled_resin_bricks
-		BaseID:    11067,
-		DefaultID: 11067,
+	659: { // minecraft:chiseled_red_sandstone
+		BaseID:    15920,
+		DefaultID: 15920,
+	},
+	434: { // minecraft:chiseled_resin_bricks
+		BaseID:    11480,
+		DefaultID: 11480,
 	},
 	116: { // minecraft:chiseled_sandstone
 		BaseID:    678,
 		DefaultID: 678,
 	},
-	379: { // minecraft:chiseled_stone_bricks
-		BaseID:    9491,
-		DefaultID: 9491,
+	1147: { // minecraft:chiseled_soulshale
+		BaseID:    33215,
+		DefaultID: 33215,
 	},
-	1101: { // minecraft:chiseled_sulfur
-		BaseID:    29282,
-		DefaultID: 29282,
+	383: { // minecraft:chiseled_stone_bricks
+		BaseID:    9904,
+		DefaultID: 9904,
 	},
-	1082: { // minecraft:chiseled_tuff
-		BaseID:    27631,
-		DefaultID: 27631,
+	1112: { // minecraft:chiseled_sulfur
+		BaseID:    30123,
+		DefaultID: 30123,
 	},
-	1087: { // minecraft:chiseled_tuff_bricks
-		BaseID:    28043,
-		DefaultID: 28043,
+	1093: { // minecraft:chiseled_tuff
+		BaseID:    28472,
+		DefaultID: 28472,
 	},
-	714: { // minecraft:chorus_flower
-		BaseID:    16681,
-		DefaultID: 16681,
+	1098: { // minecraft:chiseled_tuff_bricks
+		BaseID:    28884,
+		DefaultID: 28884,
+	},
+	723: { // minecraft:chorus_flower
+		BaseID:    17506,
+		DefaultID: 17506,
 		Properties: []Property{
 			{"age", PropertyInt, []string{"0", "1", "2", "3", "4", "5"}},
 		},
 	},
-	713: { // minecraft:chorus_plant
-		BaseID:    16617,
-		DefaultID: 16680,
+	722: { // minecraft:chorus_plant
+		BaseID:    17442,
+		DefaultID: 17505,
 		Properties: []Property{
 			{"down", PropertyBool, []string{"true", "false"}},
 			{"east", PropertyBool, []string{"true", "false"}},
@@ -1581,21 +1633,21 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1102: { // minecraft:cinnabar
-		BaseID:    29283,
-		DefaultID: 29283,
+	1113: { // minecraft:cinnabar
+		BaseID:    30124,
+		DefaultID: 30124,
 	},
-	1111: { // minecraft:cinnabar_brick_slab
-		BaseID:    30106,
-		DefaultID: 30109,
+	1122: { // minecraft:cinnabar_brick_slab
+		BaseID:    30947,
+		DefaultID: 30950,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1112: { // minecraft:cinnabar_brick_stairs
-		BaseID:    30112,
-		DefaultID: 30123,
+	1123: { // minecraft:cinnabar_brick_stairs
+		BaseID:    30953,
+		DefaultID: 30964,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -1603,9 +1655,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1113: { // minecraft:cinnabar_brick_wall
-		BaseID:    30192,
-		DefaultID: 30195,
+	1124: { // minecraft:cinnabar_brick_wall
+		BaseID:    31033,
+		DefaultID: 31036,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -1615,21 +1667,21 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	1110: { // minecraft:cinnabar_bricks
-		BaseID:    30105,
-		DefaultID: 30105,
+	1121: { // minecraft:cinnabar_bricks
+		BaseID:    30946,
+		DefaultID: 30946,
 	},
-	1103: { // minecraft:cinnabar_slab
-		BaseID:    29284,
-		DefaultID: 29287,
+	1114: { // minecraft:cinnabar_slab
+		BaseID:    30125,
+		DefaultID: 30128,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1104: { // minecraft:cinnabar_stairs
-		BaseID:    29290,
-		DefaultID: 29301,
+	1115: { // minecraft:cinnabar_stairs
+		BaseID:    30131,
+		DefaultID: 30142,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -1637,9 +1689,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1105: { // minecraft:cinnabar_wall
-		BaseID:    29370,
-		DefaultID: 29373,
+	1116: { // minecraft:cinnabar_wall
+		BaseID:    30211,
+		DefaultID: 30214,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -1649,17 +1701,17 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	330: { // minecraft:clay
-		BaseID:    8616,
-		DefaultID: 8616,
+	334: { // minecraft:clay
+		BaseID:    9027,
+		DefaultID: 9027,
 	},
-	1282: { // minecraft:closed_eyeblossom
-		BaseID:    35719,
-		DefaultID: 35719,
+	1307: { // minecraft:closed_eyeblossom
+		BaseID:    37836,
+		DefaultID: 37836,
 	},
-	609: { // minecraft:coal_block
-		BaseID:    14760,
-		DefaultID: 14760,
+	613: { // minecraft:coal_block
+		BaseID:    15173,
+		DefaultID: 15173,
 	},
 	48: { // minecraft:coal_ore
 		BaseID:    136,
@@ -1669,21 +1721,21 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    11,
 		DefaultID: 11,
 	},
-	1242: { // minecraft:cobbled_deepslate
-		BaseID:    33776,
-		DefaultID: 33776,
+	1267: { // minecraft:cobbled_deepslate
+		BaseID:    35893,
+		DefaultID: 35893,
 	},
-	1244: { // minecraft:cobbled_deepslate_slab
-		BaseID:    33857,
-		DefaultID: 33860,
+	1269: { // minecraft:cobbled_deepslate_slab
+		BaseID:    35974,
+		DefaultID: 35977,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1243: { // minecraft:cobbled_deepslate_stairs
-		BaseID:    33777,
-		DefaultID: 33788,
+	1268: { // minecraft:cobbled_deepslate_stairs
+		BaseID:    35894,
+		DefaultID: 35905,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -1691,9 +1743,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1245: { // minecraft:cobbled_deepslate_wall
-		BaseID:    33863,
-		DefaultID: 33866,
+	1270: { // minecraft:cobbled_deepslate_wall
+		BaseID:    35980,
+		DefaultID: 35983,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -1707,9 +1759,9 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    14,
 		DefaultID: 14,
 	},
-	669: { // minecraft:cobblestone_slab
-		BaseID:    15273,
-		DefaultID: 15276,
+	678: { // minecraft:cobblestone_slab
+		BaseID:    16098,
+		DefaultID: 16101,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
@@ -1725,9 +1777,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	460: { // minecraft:cobblestone_wall
-		BaseID:    11723,
-		DefaultID: 11726,
+	464: { // minecraft:cobblestone_wall
+		BaseID:    12136,
+		DefaultID: 12139,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -1741,48 +1793,48 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    2362,
 		DefaultID: 2362,
 	},
-	446: { // minecraft:cocoa
-		BaseID:    11215,
-		DefaultID: 11215,
+	450: { // minecraft:cocoa
+		BaseID:    11628,
+		DefaultID: 11628,
 		Properties: []Property{
 			{"age", PropertyInt, []string{"0", "1", "2"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
 	},
-	458: { // minecraft:command_block
-		BaseID:    11710,
-		DefaultID: 11716,
+	462: { // minecraft:command_block
+		BaseID:    12123,
+		DefaultID: 12129,
 		Properties: []Property{
 			{"conditional", PropertyBool, []string{"true", "false"}},
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 		},
 	},
-	526: { // minecraft:comparator
-		BaseID:    13030,
-		DefaultID: 13031,
+	530: { // minecraft:comparator
+		BaseID:    13443,
+		DefaultID: 13444,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"mode", PropertyEnum, []string{"compare", "subtract"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	999: { // minecraft:composter
-		BaseID:    25100,
-		DefaultID: 25100,
+	1009: { // minecraft:composter
+		BaseID:    25929,
+		DefaultID: 25929,
 		Properties: []Property{
 			{"level", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8"}},
 		},
 	},
-	880: { // minecraft:conduit
-		BaseID:    18633,
-		DefaultID: 18633,
+	890: { // minecraft:conduit
+		BaseID:    19462,
+		DefaultID: 19462,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	392: { // minecraft:copper_bars
-		BaseID:    9724,
-		DefaultID: 9755,
+	396: { // minecraft:copper_bars
+		BaseID:    10137,
+		DefaultID: 10168,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -1791,38 +1843,38 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1124: { // minecraft:copper_block
-		BaseID:    31139,
-		DefaultID: 31139,
+	1148: { // minecraft:copper_block
+		BaseID:    33216,
+		DefaultID: 33216,
 	},
-	1190: { // minecraft:copper_bulb
-		BaseID:    32893,
-		DefaultID: 32896,
+	1214: { // minecraft:copper_bulb
+		BaseID:    34970,
+		DefaultID: 34973,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	401: { // minecraft:copper_chain
-		BaseID:    9986,
-		DefaultID: 9989,
+	405: { // minecraft:copper_chain
+		BaseID:    10399,
+		DefaultID: 10402,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1198: { // minecraft:copper_chest
-		BaseID:    32925,
-		DefaultID: 32926,
+	1222: { // minecraft:copper_chest
+		BaseID:    35002,
+		DefaultID: 35003,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"type", PropertyEnum, []string{"single", "left", "right"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1166: { // minecraft:copper_door
-		BaseID:    31853,
-		DefaultID: 31864,
+	1190: { // minecraft:copper_door
+		BaseID:    33930,
+		DefaultID: 33941,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"upper", "lower"}},
@@ -1831,41 +1883,41 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1206: { // minecraft:copper_golem_statue
-		BaseID:    33117,
-		DefaultID: 33118,
+	1230: { // minecraft:copper_golem_statue
+		BaseID:    35194,
+		DefaultID: 35195,
 		Properties: []Property{
 			{"copper_golem_pose", PropertyEnum, []string{"standing", "sitting", "running", "star"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1182: { // minecraft:copper_grate
-		BaseID:    32877,
-		DefaultID: 32878,
+	1206: { // minecraft:copper_grate
+		BaseID:    34954,
+		DefaultID: 34955,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	941: { // minecraft:copper_lantern
-		BaseID:    24202,
-		DefaultID: 24205,
+	951: { // minecraft:copper_lantern
+		BaseID:    25031,
+		DefaultID: 25034,
 		Properties: []Property{
 			{"hanging", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1132: { // minecraft:copper_ore
-		BaseID:    31147,
-		DefaultID: 31147,
+	1156: { // minecraft:copper_ore
+		BaseID:    33224,
+		DefaultID: 33224,
 	},
-	341: { // minecraft:copper_torch
-		BaseID:    8681,
-		DefaultID: 8681,
+	345: { // minecraft:copper_torch
+		BaseID:    9094,
+		DefaultID: 9094,
 	},
-	1174: { // minecraft:copper_trapdoor
-		BaseID:    32365,
-		DefaultID: 32380,
+	1198: { // minecraft:copper_trapdoor
+		BaseID:    34442,
+		DefaultID: 34457,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -1874,9 +1926,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	342: { // minecraft:copper_wall_torch
-		BaseID:    8682,
-		DefaultID: 8682,
+	346: { // minecraft:copper_wall_torch
+		BaseID:    9095,
+		DefaultID: 9095,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -1885,29 +1937,29 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    3825,
 		DefaultID: 3825,
 	},
-	1259: { // minecraft:cracked_deepslate_bricks
-		BaseID:    35421,
-		DefaultID: 35421,
+	1284: { // minecraft:cracked_deepslate_bricks
+		BaseID:    37538,
+		DefaultID: 37538,
 	},
-	1260: { // minecraft:cracked_deepslate_tiles
-		BaseID:    35422,
-		DefaultID: 35422,
+	1285: { // minecraft:cracked_deepslate_tiles
+		BaseID:    37539,
+		DefaultID: 37539,
 	},
-	1032: { // minecraft:cracked_nether_bricks
-		BaseID:    26451,
-		DefaultID: 26451,
+	1042: { // minecraft:cracked_nether_bricks
+		BaseID:    27280,
+		DefaultID: 27280,
 	},
-	1020: { // minecraft:cracked_polished_blackstone_bricks
-		BaseID:    25601,
-		DefaultID: 25601,
+	1030: { // minecraft:cracked_polished_blackstone_bricks
+		BaseID:    26430,
+		DefaultID: 26430,
 	},
-	378: { // minecraft:cracked_stone_bricks
-		BaseID:    9490,
-		DefaultID: 9490,
+	382: { // minecraft:cracked_stone_bricks
+		BaseID:    9903,
+		DefaultID: 9903,
 	},
-	1274: { // minecraft:crafter
-		BaseID:    35459,
-		DefaultID: 35504,
+	1299: { // minecraft:crafter
+		BaseID:    37576,
+		DefaultID: 37621,
 		Properties: []Property{
 			{"crafting", PropertyBool, []string{"true", "false"}},
 			{"orientation", PropertyEnum, []string{"down_east", "down_north", "down_south", "down_west", "up_east", "up_north", "up_south", "up_west", "west_up", "east_up", "north_up", "south_up"}},
@@ -1927,34 +1979,34 @@ var blockStates = map[int32]*blockStateData{
 			{"natural", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	514: { // minecraft:creeper_head
-		BaseID:    12842,
-		DefaultID: 12858,
+	518: { // minecraft:creeper_head
+		BaseID:    13255,
+		DefaultID: 13271,
 		Properties: []Property{
 			{"powered", PropertyBool, []string{"true", "false"}},
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
 	},
-	515: { // minecraft:creeper_wall_head
-		BaseID:    12874,
-		DefaultID: 12875,
+	519: { // minecraft:creeper_wall_head
+		BaseID:    13287,
+		DefaultID: 13288,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	987: { // minecraft:crimson_button
-		BaseID:    24823,
-		DefaultID: 24832,
+	997: { // minecraft:crimson_button
+		BaseID:    25652,
+		DefaultID: 25661,
 		Properties: []Property{
 			{"face", PropertyEnum, []string{"floor", "wall", "ceiling"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	989: { // minecraft:crimson_door
-		BaseID:    24871,
-		DefaultID: 24882,
+	999: { // minecraft:crimson_door
+		BaseID:    25700,
+		DefaultID: 25711,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"upper", "lower"}},
@@ -1963,9 +2015,9 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	979: { // minecraft:crimson_fence
-		BaseID:    24407,
-		DefaultID: 24438,
+	989: { // minecraft:crimson_fence
+		BaseID:    25236,
+		DefaultID: 25267,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -1974,9 +2026,9 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	983: { // minecraft:crimson_fence_gate
-		BaseID:    24599,
-		DefaultID: 24606,
+	993: { // minecraft:crimson_fence_gate
+		BaseID:    25428,
+		DefaultID: 25435,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"in_wall", PropertyBool, []string{"true", "false"}},
@@ -1984,9 +2036,9 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	966: { // minecraft:crimson_fungus
-		BaseID:    24332,
-		DefaultID: 24332,
+	976: { // minecraft:crimson_fungus
+		BaseID:    25161,
+		DefaultID: 25161,
 	},
 	288: { // minecraft:crimson_hanging_sign
 		BaseID:    8015,
@@ -1997,31 +2049,31 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	963: { // minecraft:crimson_hyphae
-		BaseID:    24325,
-		DefaultID: 24326,
+	973: { // minecraft:crimson_hyphae
+		BaseID:    25154,
+		DefaultID: 25155,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	965: { // minecraft:crimson_nylium
-		BaseID:    24331,
-		DefaultID: 24331,
+	975: { // minecraft:crimson_nylium
+		BaseID:    25160,
+		DefaultID: 25160,
 	},
-	973: { // minecraft:crimson_planks
-		BaseID:    24389,
-		DefaultID: 24389,
+	983: { // minecraft:crimson_planks
+		BaseID:    25218,
+		DefaultID: 25218,
 	},
-	977: { // minecraft:crimson_pressure_plate
-		BaseID:    24403,
-		DefaultID: 24404,
+	987: { // minecraft:crimson_pressure_plate
+		BaseID:    25232,
+		DefaultID: 25233,
 		Properties: []Property{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	972: { // minecraft:crimson_roots
-		BaseID:    24388,
-		DefaultID: 24388,
+	982: { // minecraft:crimson_roots
+		BaseID:    25217,
+		DefaultID: 25217,
 	},
 	227: { // minecraft:crimson_shelf
 		BaseID:    4348,
@@ -2033,25 +2085,25 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	991: { // minecraft:crimson_sign
-		BaseID:    24999,
-		DefaultID: 25016,
+	1001: { // minecraft:crimson_sign
+		BaseID:    25828,
+		DefaultID: 25845,
 		Properties: []Property{
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	975: { // minecraft:crimson_slab
-		BaseID:    24391,
-		DefaultID: 24394,
+	985: { // minecraft:crimson_slab
+		BaseID:    25220,
+		DefaultID: 25223,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	985: { // minecraft:crimson_stairs
-		BaseID:    24663,
-		DefaultID: 24674,
+	995: { // minecraft:crimson_stairs
+		BaseID:    25492,
+		DefaultID: 25503,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -2059,16 +2111,16 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	961: { // minecraft:crimson_stem
-		BaseID:    24319,
-		DefaultID: 24320,
+	971: { // minecraft:crimson_stem
+		BaseID:    25148,
+		DefaultID: 25149,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	981: { // minecraft:crimson_trapdoor
-		BaseID:    24471,
-		DefaultID: 24486,
+	991: { // minecraft:crimson_trapdoor
+		BaseID:    25300,
+		DefaultID: 25315,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -2085,33 +2137,33 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	993: { // minecraft:crimson_wall_sign
-		BaseID:    25063,
-		DefaultID: 25064,
+	1003: { // minecraft:crimson_wall_sign
+		BaseID:    25892,
+		DefaultID: 25893,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1007: { // minecraft:crying_obsidian
-		BaseID:    25177,
-		DefaultID: 25177,
+	1017: { // minecraft:crying_obsidian
+		BaseID:    26006,
+		DefaultID: 26006,
 	},
-	1134: { // minecraft:cut_copper
-		BaseID:    31149,
-		DefaultID: 31149,
+	1158: { // minecraft:cut_copper
+		BaseID:    33226,
+		DefaultID: 33226,
 	},
-	1158: { // minecraft:cut_copper_slab
-		BaseID:    31805,
-		DefaultID: 31808,
+	1182: { // minecraft:cut_copper_slab
+		BaseID:    33882,
+		DefaultID: 33885,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1150: { // minecraft:cut_copper_stairs
-		BaseID:    31165,
-		DefaultID: 31176,
+	1174: { // minecraft:cut_copper_stairs
+		BaseID:    33242,
+		DefaultID: 33253,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -2119,13 +2171,13 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	651: { // minecraft:cut_red_sandstone
-		BaseID:    15096,
-		DefaultID: 15096,
+	660: { // minecraft:cut_red_sandstone
+		BaseID:    15921,
+		DefaultID: 15921,
 	},
-	676: { // minecraft:cut_red_sandstone_slab
-		BaseID:    15315,
-		DefaultID: 15318,
+	685: { // minecraft:cut_red_sandstone_slab
+		BaseID:    16140,
+		DefaultID: 16143,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
@@ -2135,17 +2187,17 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    679,
 		DefaultID: 679,
 	},
-	667: { // minecraft:cut_sandstone_slab
-		BaseID:    15261,
-		DefaultID: 15264,
+	676: { // minecraft:cut_sandstone_slab
+		BaseID:    16086,
+		DefaultID: 16089,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	626: { // minecraft:cyan_banner
-		BaseID:    14918,
-		DefaultID: 14926,
+	635: { // minecraft:cyan_banner
+		BaseID:    15743,
+		DefaultID: 15751,
 		Properties: []Property{
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
@@ -2159,45 +2211,45 @@ var blockStates = map[int32]*blockStateData{
 			{"part", PropertyEnum, []string{"head", "foot"}},
 		},
 	},
-	1044: { // minecraft:cyan_candle
-		BaseID:    26613,
-		DefaultID: 26616,
+	1054: { // minecraft:cyan_candle
+		BaseID:    27442,
+		DefaultID: 27445,
 		Properties: []Property{
 			{"candles", PropertyInt, []string{"1", "2", "3", "4"}},
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1061: { // minecraft:cyan_candle_cake
-		BaseID:    26745,
-		DefaultID: 26746,
+	1071: { // minecraft:cyan_candle_cake
+		BaseID:    27574,
+		DefaultID: 27575,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	601: { // minecraft:cyan_carpet
-		BaseID:    14752,
-		DefaultID: 14752,
+	605: { // minecraft:cyan_carpet
+		BaseID:    15165,
+		DefaultID: 15165,
 	},
-	777: { // minecraft:cyan_concrete
-		BaseID:    17020,
-		DefaultID: 17020,
+	787: { // minecraft:cyan_concrete
+		BaseID:    17849,
+		DefaultID: 17849,
 	},
-	825: { // minecraft:cyan_concrete_powder
-		BaseID:    18412,
-		DefaultID: 18412,
+	835: { // minecraft:cyan_concrete_powder
+		BaseID:    19241,
+		DefaultID: 19241,
 	},
-	809: { // minecraft:cyan_concrete_slab
-		BaseID:    18361,
-		DefaultID: 18364,
+	819: { // minecraft:cyan_concrete_slab
+		BaseID:    19190,
+		DefaultID: 19193,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	793: { // minecraft:cyan_concrete_stairs
-		BaseID:    17747,
-		DefaultID: 17758,
+	803: { // minecraft:cyan_concrete_stairs
+		BaseID:    18576,
+		DefaultID: 18587,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -2205,27 +2257,27 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	761: { // minecraft:cyan_glazed_terracotta
-		BaseID:    16983,
-		DefaultID: 16983,
+	771: { // minecraft:cyan_glazed_terracotta
+		BaseID:    17812,
+		DefaultID: 17812,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
 	},
-	745: { // minecraft:cyan_shulker_box
-		BaseID:    16905,
-		DefaultID: 16909,
+	755: { // minecraft:cyan_shulker_box
+		BaseID:    17734,
+		DefaultID: 17738,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 		},
 	},
-	358: { // minecraft:cyan_stained_glass
-		BaseID:    8777,
-		DefaultID: 8777,
+	362: { // minecraft:cyan_stained_glass
+		BaseID:    9190,
+		DefaultID: 9190,
 	},
-	562: { // minecraft:cyan_stained_glass_pane
-		BaseID:    13515,
-		DefaultID: 13546,
+	566: { // minecraft:cyan_stained_glass_pane
+		BaseID:    13928,
+		DefaultID: 13959,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -2234,13 +2286,13 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	546: { // minecraft:cyan_terracotta
-		BaseID:    13220,
-		DefaultID: 13220,
+	550: { // minecraft:cyan_terracotta
+		BaseID:    13633,
+		DefaultID: 13633,
 	},
-	642: { // minecraft:cyan_wall_banner
-		BaseID:    15066,
-		DefaultID: 15066,
+	651: { // minecraft:cyan_wall_banner
+		BaseID:    15891,
+		DefaultID: 15891,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -2267,9 +2319,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	522: { // minecraft:damaged_anvil
-		BaseID:    12970,
-		DefaultID: 12970,
+	526: { // minecraft:damaged_anvil
+		BaseID:    13383,
+		DefaultID: 13383,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -2278,18 +2330,18 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    3813,
 		DefaultID: 3813,
 	},
-	501: { // minecraft:dark_oak_button
-		BaseID:    12562,
-		DefaultID: 12571,
+	505: { // minecraft:dark_oak_button
+		BaseID:    12975,
+		DefaultID: 12984,
 		Properties: []Property{
 			{"face", PropertyEnum, []string{"floor", "wall", "ceiling"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	707: { // minecraft:dark_oak_door
-		BaseID:    16291,
-		DefaultID: 16302,
+	716: { // minecraft:dark_oak_door
+		BaseID:    17116,
+		DefaultID: 17127,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"upper", "lower"}},
@@ -2298,9 +2350,9 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	697: { // minecraft:dark_oak_fence
-		BaseID:    15811,
-		DefaultID: 15842,
+	706: { // minecraft:dark_oak_fence
+		BaseID:    16636,
+		DefaultID: 16667,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -2309,9 +2361,9 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	687: { // minecraft:dark_oak_fence_gate
-		BaseID:    15491,
-		DefaultID: 15498,
+	696: { // minecraft:dark_oak_fence_gate
+		BaseID:    16316,
+		DefaultID: 16323,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"in_wall", PropertyBool, []string{"true", "false"}},
@@ -2380,17 +2432,17 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	659: { // minecraft:dark_oak_slab
-		BaseID:    15213,
-		DefaultID: 15216,
+	668: { // minecraft:dark_oak_slab
+		BaseID:    16038,
+		DefaultID: 16041,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	571: { // minecraft:dark_oak_stairs
-		BaseID:    13899,
-		DefaultID: 13910,
+	575: { // minecraft:dark_oak_stairs
+		BaseID:    14312,
+		DefaultID: 14323,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -2398,9 +2450,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	371: { // minecraft:dark_oak_trapdoor
-		BaseID:    9168,
-		DefaultID: 9183,
+	375: { // minecraft:dark_oak_trapdoor
+		BaseID:    9581,
+		DefaultID: 9596,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -2432,21 +2484,21 @@ var blockStates = map[int32]*blockStateData{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	583: { // minecraft:dark_prismarine
-		BaseID:    14480,
-		DefaultID: 14480,
+	587: { // minecraft:dark_prismarine
+		BaseID:    14893,
+		DefaultID: 14893,
 	},
-	589: { // minecraft:dark_prismarine_slab
-		BaseID:    14733,
-		DefaultID: 14736,
+	593: { // minecraft:dark_prismarine_slab
+		BaseID:    15146,
+		DefaultID: 15149,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	586: { // minecraft:dark_prismarine_stairs
-		BaseID:    14641,
-		DefaultID: 14652,
+	590: { // minecraft:dark_prismarine_stairs
+		BaseID:    15054,
+		DefaultID: 15065,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -2454,61 +2506,61 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	527: { // minecraft:daylight_detector
-		BaseID:    13046,
-		DefaultID: 13062,
+	531: { // minecraft:daylight_detector
+		BaseID:    13459,
+		DefaultID: 13475,
 		Properties: []Property{
 			{"inverted", PropertyBool, []string{"true", "false"}},
 			{"power", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
 	},
-	849: { // minecraft:dead_brain_coral
-		BaseID:    18506,
-		DefaultID: 18506,
+	859: { // minecraft:dead_brain_coral
+		BaseID:    19335,
+		DefaultID: 19335,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	839: { // minecraft:dead_brain_coral_block
-		BaseID:    18495,
-		DefaultID: 18495,
+	849: { // minecraft:dead_brain_coral_block
+		BaseID:    19324,
+		DefaultID: 19324,
 	},
-	859: { // minecraft:dead_brain_coral_fan
-		BaseID:    18526,
-		DefaultID: 18526,
+	869: { // minecraft:dead_brain_coral_fan
+		BaseID:    19355,
+		DefaultID: 19355,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	869: { // minecraft:dead_brain_coral_wall_fan
-		BaseID:    18552,
-		DefaultID: 18552,
+	879: { // minecraft:dead_brain_coral_wall_fan
+		BaseID:    19381,
+		DefaultID: 19381,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	850: { // minecraft:dead_bubble_coral
-		BaseID:    18508,
-		DefaultID: 18508,
+	860: { // minecraft:dead_bubble_coral
+		BaseID:    19337,
+		DefaultID: 19337,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	840: { // minecraft:dead_bubble_coral_block
-		BaseID:    18496,
-		DefaultID: 18496,
+	850: { // minecraft:dead_bubble_coral_block
+		BaseID:    19325,
+		DefaultID: 19325,
 	},
-	860: { // minecraft:dead_bubble_coral_fan
-		BaseID:    18528,
-		DefaultID: 18528,
+	870: { // minecraft:dead_bubble_coral_fan
+		BaseID:    19357,
+		DefaultID: 19357,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	870: { // minecraft:dead_bubble_coral_wall_fan
-		BaseID:    18560,
-		DefaultID: 18560,
+	880: { // minecraft:dead_bubble_coral_wall_fan
+		BaseID:    19389,
+		DefaultID: 19389,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
@@ -2518,111 +2570,111 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    2365,
 		DefaultID: 2365,
 	},
-	851: { // minecraft:dead_fire_coral
-		BaseID:    18510,
-		DefaultID: 18510,
+	861: { // minecraft:dead_fire_coral
+		BaseID:    19339,
+		DefaultID: 19339,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	841: { // minecraft:dead_fire_coral_block
-		BaseID:    18497,
-		DefaultID: 18497,
+	851: { // minecraft:dead_fire_coral_block
+		BaseID:    19326,
+		DefaultID: 19326,
 	},
-	861: { // minecraft:dead_fire_coral_fan
-		BaseID:    18530,
-		DefaultID: 18530,
+	871: { // minecraft:dead_fire_coral_fan
+		BaseID:    19359,
+		DefaultID: 19359,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	871: { // minecraft:dead_fire_coral_wall_fan
-		BaseID:    18568,
-		DefaultID: 18568,
-		Properties: []Property{
-			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
-			{"waterlogged", PropertyBool, []string{"true", "false"}},
-		},
-	},
-	852: { // minecraft:dead_horn_coral
-		BaseID:    18512,
-		DefaultID: 18512,
-		Properties: []Property{
-			{"waterlogged", PropertyBool, []string{"true", "false"}},
-		},
-	},
-	842: { // minecraft:dead_horn_coral_block
-		BaseID:    18498,
-		DefaultID: 18498,
-	},
-	862: { // minecraft:dead_horn_coral_fan
-		BaseID:    18532,
-		DefaultID: 18532,
-		Properties: []Property{
-			{"waterlogged", PropertyBool, []string{"true", "false"}},
-		},
-	},
-	872: { // minecraft:dead_horn_coral_wall_fan
-		BaseID:    18576,
-		DefaultID: 18576,
+	881: { // minecraft:dead_fire_coral_wall_fan
+		BaseID:    19397,
+		DefaultID: 19397,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	848: { // minecraft:dead_tube_coral
-		BaseID:    18504,
-		DefaultID: 18504,
+	862: { // minecraft:dead_horn_coral
+		BaseID:    19341,
+		DefaultID: 19341,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	838: { // minecraft:dead_tube_coral_block
-		BaseID:    18494,
-		DefaultID: 18494,
+	852: { // minecraft:dead_horn_coral_block
+		BaseID:    19327,
+		DefaultID: 19327,
 	},
-	858: { // minecraft:dead_tube_coral_fan
-		BaseID:    18524,
-		DefaultID: 18524,
+	872: { // minecraft:dead_horn_coral_fan
+		BaseID:    19361,
+		DefaultID: 19361,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	868: { // minecraft:dead_tube_coral_wall_fan
-		BaseID:    18544,
-		DefaultID: 18544,
+	882: { // minecraft:dead_horn_coral_wall_fan
+		BaseID:    19405,
+		DefaultID: 19405,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1273: { // minecraft:decorated_pot
-		BaseID:    35443,
-		DefaultID: 35452,
+	858: { // minecraft:dead_tube_coral
+		BaseID:    19333,
+		DefaultID: 19333,
+		Properties: []Property{
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+		},
+	},
+	848: { // minecraft:dead_tube_coral_block
+		BaseID:    19323,
+		DefaultID: 19323,
+	},
+	868: { // minecraft:dead_tube_coral_fan
+		BaseID:    19353,
+		DefaultID: 19353,
+		Properties: []Property{
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+		},
+	},
+	878: { // minecraft:dead_tube_coral_wall_fan
+		BaseID:    19373,
+		DefaultID: 19373,
+		Properties: []Property{
+			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+		},
+	},
+	1298: { // minecraft:decorated_pot
+		BaseID:    37560,
+		DefaultID: 37569,
 		Properties: []Property{
 			{"cracked", PropertyBool, []string{"true", "false"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1241: { // minecraft:deepslate
-		BaseID:    33773,
-		DefaultID: 33774,
+	1266: { // minecraft:deepslate
+		BaseID:    35890,
+		DefaultID: 35891,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	1256: { // minecraft:deepslate_brick_slab
-		BaseID:    35090,
-		DefaultID: 35093,
+	1281: { // minecraft:deepslate_brick_slab
+		BaseID:    37207,
+		DefaultID: 37210,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1255: { // minecraft:deepslate_brick_stairs
-		BaseID:    35010,
-		DefaultID: 35021,
+	1280: { // minecraft:deepslate_brick_stairs
+		BaseID:    37127,
+		DefaultID: 37138,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -2630,9 +2682,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1257: { // minecraft:deepslate_brick_wall
-		BaseID:    35096,
-		DefaultID: 35099,
+	1282: { // minecraft:deepslate_brick_wall
+		BaseID:    37213,
+		DefaultID: 37216,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -2642,25 +2694,25 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	1254: { // minecraft:deepslate_bricks
-		BaseID:    35009,
-		DefaultID: 35009,
+	1279: { // minecraft:deepslate_bricks
+		BaseID:    37126,
+		DefaultID: 37126,
 	},
 	49: { // minecraft:deepslate_coal_ore
 		BaseID:    137,
 		DefaultID: 137,
 	},
-	1133: { // minecraft:deepslate_copper_ore
-		BaseID:    31148,
-		DefaultID: 31148,
+	1157: { // minecraft:deepslate_copper_ore
+		BaseID:    33225,
+		DefaultID: 33225,
 	},
 	248: { // minecraft:deepslate_diamond_ore
 		BaseID:    6864,
 		DefaultID: 6864,
 	},
-	450: { // minecraft:deepslate_emerald_ore
-		BaseID:    11316,
-		DefaultID: 11316,
+	454: { // minecraft:deepslate_emerald_ore
+		BaseID:    11729,
+		DefaultID: 11729,
 	},
 	45: { // minecraft:deepslate_gold_ore
 		BaseID:    133,
@@ -2681,17 +2733,17 @@ var blockStates = map[int32]*blockStateData{
 			{"lit", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1252: { // minecraft:deepslate_tile_slab
-		BaseID:    34679,
-		DefaultID: 34682,
+	1277: { // minecraft:deepslate_tile_slab
+		BaseID:    36796,
+		DefaultID: 36799,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1251: { // minecraft:deepslate_tile_stairs
-		BaseID:    34599,
-		DefaultID: 34610,
+	1276: { // minecraft:deepslate_tile_stairs
+		BaseID:    36716,
+		DefaultID: 36727,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -2699,9 +2751,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1253: { // minecraft:deepslate_tile_wall
-		BaseID:    34685,
-		DefaultID: 34688,
+	1278: { // minecraft:deepslate_tile_wall
+		BaseID:    36802,
+		DefaultID: 36805,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -2711,9 +2763,9 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	1250: { // minecraft:deepslate_tiles
-		BaseID:    34598,
-		DefaultID: 34598,
+	1275: { // minecraft:deepslate_tiles
+		BaseID:    36715,
+		DefaultID: 36715,
 	},
 	137: { // minecraft:detector_rail
 		BaseID:    2326,
@@ -2736,17 +2788,17 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    4,
 		DefaultID: 4,
 	},
-	913: { // minecraft:diorite_slab
-		BaseID:    19845,
-		DefaultID: 19848,
+	923: { // minecraft:diorite_slab
+		BaseID:    20674,
+		DefaultID: 20677,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	900: { // minecraft:diorite_stairs
-		BaseID:    19693,
-		DefaultID: 19704,
+	910: { // minecraft:diorite_stairs
+		BaseID:    20522,
+		DefaultID: 20533,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -2754,9 +2806,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	926: { // minecraft:diorite_wall
-		BaseID:    23739,
-		DefaultID: 23742,
+	936: { // minecraft:diorite_wall
+		BaseID:    24568,
+		DefaultID: 24571,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -2770,9 +2822,9 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    10,
 		DefaultID: 10,
 	},
-	724: { // minecraft:dirt_path
-		BaseID:    16796,
-		DefaultID: 16796,
+	733: { // minecraft:dirt_path
+		BaseID:    17621,
+		DefaultID: 17621,
 	},
 	114: { // minecraft:dispenser
 		BaseID:    665,
@@ -2782,101 +2834,101 @@ var blockStates = map[int32]*blockStateData{
 			{"triggered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	444: { // minecraft:dragon_egg
-		BaseID:    11212,
-		DefaultID: 11212,
+	448: { // minecraft:dragon_egg
+		BaseID:    11625,
+		DefaultID: 11625,
 	},
-	516: { // minecraft:dragon_head
-		BaseID:    12882,
-		DefaultID: 12898,
+	520: { // minecraft:dragon_head
+		BaseID:    13295,
+		DefaultID: 13311,
 		Properties: []Property{
 			{"powered", PropertyBool, []string{"true", "false"}},
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
 	},
-	517: { // minecraft:dragon_wall_head
-		BaseID:    12914,
-		DefaultID: 12915,
+	521: { // minecraft:dragon_wall_head
+		BaseID:    13327,
+		DefaultID: 13328,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	837: { // minecraft:dried_ghast
-		BaseID:    18462,
-		DefaultID: 18463,
+	847: { // minecraft:dried_ghast
+		BaseID:    19291,
+		DefaultID: 19292,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"hydration", PropertyInt, []string{"0", "1", "2", "3"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	834: { // minecraft:dried_kelp_block
-		BaseID:    18446,
-		DefaultID: 18446,
+	844: { // minecraft:dried_kelp_block
+		BaseID:    19275,
+		DefaultID: 19275,
 	},
-	1222: { // minecraft:dripstone_block
-		BaseID:    33565,
-		DefaultID: 33565,
+	1246: { // minecraft:dripstone_block
+		BaseID:    35642,
+		DefaultID: 35642,
 	},
-	536: { // minecraft:dropper
-		BaseID:    13199,
-		DefaultID: 13200,
+	540: { // minecraft:dropper
+		BaseID:    13612,
+		DefaultID: 13613,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 			{"triggered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	454: { // minecraft:emerald_block
-		BaseID:    11469,
-		DefaultID: 11469,
+	458: { // minecraft:emerald_block
+		BaseID:    11882,
+		DefaultID: 11882,
 	},
-	449: { // minecraft:emerald_ore
-		BaseID:    11315,
-		DefaultID: 11315,
+	453: { // minecraft:emerald_ore
+		BaseID:    11728,
+		DefaultID: 11728,
 	},
-	435: { // minecraft:enchanting_table
-		BaseID:    11185,
-		DefaultID: 11185,
+	439: { // minecraft:enchanting_table
+		BaseID:    11598,
+		DefaultID: 11598,
 	},
-	725: { // minecraft:end_gateway
-		BaseID:    16797,
-		DefaultID: 16797,
+	734: { // minecraft:end_gateway
+		BaseID:    17622,
+		DefaultID: 17622,
 	},
-	441: { // minecraft:end_portal
-		BaseID:    11202,
-		DefaultID: 11202,
+	445: { // minecraft:end_portal
+		BaseID:    11615,
+		DefaultID: 11615,
 	},
-	442: { // minecraft:end_portal_frame
-		BaseID:    11203,
-		DefaultID: 11207,
+	446: { // minecraft:end_portal_frame
+		BaseID:    11616,
+		DefaultID: 11620,
 		Properties: []Property{
 			{"eye", PropertyBool, []string{"true", "false"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
 	},
-	712: { // minecraft:end_rod
-		BaseID:    16611,
-		DefaultID: 16615,
+	721: { // minecraft:end_rod
+		BaseID:    17436,
+		DefaultID: 17440,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 		},
 	},
-	443: { // minecraft:end_stone
-		BaseID:    11211,
-		DefaultID: 11211,
+	447: { // minecraft:end_stone
+		BaseID:    11624,
+		DefaultID: 11624,
 	},
-	906: { // minecraft:end_stone_brick_slab
-		BaseID:    19803,
-		DefaultID: 19806,
+	916: { // minecraft:end_stone_brick_slab
+		BaseID:    20632,
+		DefaultID: 20635,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	892: { // minecraft:end_stone_brick_stairs
-		BaseID:    19053,
-		DefaultID: 19064,
+	902: { // minecraft:end_stone_brick_stairs
+		BaseID:    19882,
+		DefaultID: 19893,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -2884,9 +2936,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	925: { // minecraft:end_stone_brick_wall
-		BaseID:    23415,
-		DefaultID: 23418,
+	935: { // minecraft:end_stone_brick_wall
+		BaseID:    24244,
+		DefaultID: 24247,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -2896,29 +2948,29 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	719: { // minecraft:end_stone_bricks
-		BaseID:    16777,
-		DefaultID: 16777,
+	728: { // minecraft:end_stone_bricks
+		BaseID:    17602,
+		DefaultID: 17602,
 	},
-	451: { // minecraft:ender_chest
-		BaseID:    11317,
-		DefaultID: 11318,
+	455: { // minecraft:ender_chest
+		BaseID:    11730,
+		DefaultID: 11731,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1143: { // minecraft:exposed_chiseled_copper
-		BaseID:    31158,
-		DefaultID: 31158,
+	1167: { // minecraft:exposed_chiseled_copper
+		BaseID:    33235,
+		DefaultID: 33235,
 	},
-	1125: { // minecraft:exposed_copper
-		BaseID:    31140,
-		DefaultID: 31140,
+	1149: { // minecraft:exposed_copper
+		BaseID:    33217,
+		DefaultID: 33217,
 	},
-	393: { // minecraft:exposed_copper_bars
-		BaseID:    9756,
-		DefaultID: 9787,
+	397: { // minecraft:exposed_copper_bars
+		BaseID:    10169,
+		DefaultID: 10200,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -2927,34 +2979,34 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1191: { // minecraft:exposed_copper_bulb
-		BaseID:    32897,
-		DefaultID: 32900,
+	1215: { // minecraft:exposed_copper_bulb
+		BaseID:    34974,
+		DefaultID: 34977,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	402: { // minecraft:exposed_copper_chain
-		BaseID:    9992,
-		DefaultID: 9995,
+	406: { // minecraft:exposed_copper_chain
+		BaseID:    10405,
+		DefaultID: 10408,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1199: { // minecraft:exposed_copper_chest
-		BaseID:    32949,
-		DefaultID: 32950,
+	1223: { // minecraft:exposed_copper_chest
+		BaseID:    35026,
+		DefaultID: 35027,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"type", PropertyEnum, []string{"single", "left", "right"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1167: { // minecraft:exposed_copper_door
-		BaseID:    31917,
-		DefaultID: 31928,
+	1191: { // minecraft:exposed_copper_door
+		BaseID:    33994,
+		DefaultID: 34005,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"upper", "lower"}},
@@ -2963,33 +3015,33 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1207: { // minecraft:exposed_copper_golem_statue
-		BaseID:    33149,
-		DefaultID: 33150,
+	1231: { // minecraft:exposed_copper_golem_statue
+		BaseID:    35226,
+		DefaultID: 35227,
 		Properties: []Property{
 			{"copper_golem_pose", PropertyEnum, []string{"standing", "sitting", "running", "star"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1183: { // minecraft:exposed_copper_grate
-		BaseID:    32879,
-		DefaultID: 32880,
+	1207: { // minecraft:exposed_copper_grate
+		BaseID:    34956,
+		DefaultID: 34957,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	942: { // minecraft:exposed_copper_lantern
-		BaseID:    24206,
-		DefaultID: 24209,
+	952: { // minecraft:exposed_copper_lantern
+		BaseID:    25035,
+		DefaultID: 25038,
 		Properties: []Property{
 			{"hanging", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1175: { // minecraft:exposed_copper_trapdoor
-		BaseID:    32429,
-		DefaultID: 32444,
+	1199: { // minecraft:exposed_copper_trapdoor
+		BaseID:    34506,
+		DefaultID: 34521,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -2998,21 +3050,21 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1135: { // minecraft:exposed_cut_copper
-		BaseID:    31150,
-		DefaultID: 31150,
+	1159: { // minecraft:exposed_cut_copper
+		BaseID:    33227,
+		DefaultID: 33227,
 	},
-	1159: { // minecraft:exposed_cut_copper_slab
-		BaseID:    31811,
-		DefaultID: 31814,
+	1183: { // minecraft:exposed_cut_copper_slab
+		BaseID:    33888,
+		DefaultID: 33891,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1151: { // minecraft:exposed_cut_copper_stairs
-		BaseID:    31245,
-		DefaultID: 31256,
+	1175: { // minecraft:exposed_cut_copper_stairs
+		BaseID:    33322,
+		DefaultID: 33333,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -3020,9 +3072,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1215: { // minecraft:exposed_lightning_rod
-		BaseID:    33397,
-		DefaultID: 33416,
+	1239: { // minecraft:exposed_lightning_rod
+		BaseID:    35474,
+		DefaultID: 35493,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
@@ -3052,47 +3104,47 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	856: { // minecraft:fire_coral
-		BaseID:    18520,
-		DefaultID: 18520,
+	866: { // minecraft:fire_coral
+		BaseID:    19349,
+		DefaultID: 19349,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	846: { // minecraft:fire_coral_block
-		BaseID:    18502,
-		DefaultID: 18502,
+	856: { // minecraft:fire_coral_block
+		BaseID:    19331,
+		DefaultID: 19331,
 	},
-	866: { // minecraft:fire_coral_fan
-		BaseID:    18540,
-		DefaultID: 18540,
+	876: { // minecraft:fire_coral_fan
+		BaseID:    19369,
+		DefaultID: 19369,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	876: { // minecraft:fire_coral_wall_fan
-		BaseID:    18608,
-		DefaultID: 18608,
+	886: { // minecraft:fire_coral_wall_fan
+		BaseID:    19437,
+		DefaultID: 19437,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1285: { // minecraft:firefly_bush
-		BaseID:    35722,
-		DefaultID: 35722,
+	1310: { // minecraft:firefly_bush
+		BaseID:    37839,
+		DefaultID: 37839,
 	},
-	933: { // minecraft:fletching_table
-		BaseID:    24128,
-		DefaultID: 24128,
+	943: { // minecraft:fletching_table
+		BaseID:    24957,
+		DefaultID: 24957,
 	},
-	462: { // minecraft:flower_pot
-		BaseID:    12371,
-		DefaultID: 12371,
+	466: { // minecraft:flower_pot
+		BaseID:    12784,
+		DefaultID: 12784,
 	},
-	1229: { // minecraft:flowering_azalea
-		BaseID:    33662,
-		DefaultID: 33662,
+	1254: { // minecraft:flowering_azalea
+		BaseID:    35779,
+		DefaultID: 35779,
 	},
 	107: { // minecraft:flowering_azalea_leaves
 		BaseID:    631,
@@ -3103,13 +3155,13 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1271: { // minecraft:frogspawn
-		BaseID:    35441,
-		DefaultID: 35441,
+	1296: { // minecraft:frogspawn
+		BaseID:    37558,
+		DefaultID: 37558,
 	},
-	728: { // minecraft:frosted_ice
-		BaseID:    16822,
-		DefaultID: 16822,
+	737: { // minecraft:frosted_ice
+		BaseID:    17647,
+		DefaultID: 17647,
 		Properties: []Property{
 			{"age", PropertyInt, []string{"0", "1", "2", "3"}},
 		},
@@ -3122,17 +3174,17 @@ var blockStates = map[int32]*blockStateData{
 			{"lit", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1025: { // minecraft:gilded_blackstone
-		BaseID:    26013,
-		DefaultID: 26013,
+	1035: { // minecraft:gilded_blackstone
+		BaseID:    26842,
+		DefaultID: 26842,
 	},
 	110: { // minecraft:glass
 		BaseID:    661,
 		DefaultID: 661,
 	},
-	409: { // minecraft:glass_pane
-		BaseID:    10034,
-		DefaultID: 10065,
+	413: { // minecraft:glass_pane
+		BaseID:    10447,
+		DefaultID: 10478,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -3141,9 +3193,9 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	417: { // minecraft:glow_lichen
-		BaseID:    10124,
-		DefaultID: 10251,
+	421: { // minecraft:glow_lichen
+		BaseID:    10537,
+		DefaultID: 10664,
 		Properties: []Property{
 			{"down", PropertyBool, []string{"true", "false"}},
 			{"east", PropertyBool, []string{"true", "false"}},
@@ -3154,9 +3206,9 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	343: { // minecraft:glowstone
-		BaseID:    8686,
-		DefaultID: 8686,
+	347: { // minecraft:glowstone
+		BaseID:    9099,
+		DefaultID: 9099,
 	},
 	217: { // minecraft:gold_block
 		BaseID:    3830,
@@ -3174,17 +3226,17 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    2,
 		DefaultID: 2,
 	},
-	909: { // minecraft:granite_slab
-		BaseID:    19821,
-		DefaultID: 19824,
+	919: { // minecraft:granite_slab
+		BaseID:    20650,
+		DefaultID: 20653,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	896: { // minecraft:granite_stairs
-		BaseID:    19373,
-		DefaultID: 19384,
+	906: { // minecraft:granite_stairs
+		BaseID:    20202,
+		DefaultID: 20213,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -3192,9 +3244,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	918: { // minecraft:granite_wall
-		BaseID:    21147,
-		DefaultID: 21150,
+	928: { // minecraft:granite_wall
+		BaseID:    21976,
+		DefaultID: 21979,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -3215,9 +3267,9 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    127,
 		DefaultID: 127,
 	},
-	624: { // minecraft:gray_banner
-		BaseID:    14886,
-		DefaultID: 14894,
+	633: { // minecraft:gray_banner
+		BaseID:    15711,
+		DefaultID: 15719,
 		Properties: []Property{
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
@@ -3231,45 +3283,45 @@ var blockStates = map[int32]*blockStateData{
 			{"part", PropertyEnum, []string{"head", "foot"}},
 		},
 	},
-	1042: { // minecraft:gray_candle
-		BaseID:    26581,
-		DefaultID: 26584,
+	1052: { // minecraft:gray_candle
+		BaseID:    27410,
+		DefaultID: 27413,
 		Properties: []Property{
 			{"candles", PropertyInt, []string{"1", "2", "3", "4"}},
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1059: { // minecraft:gray_candle_cake
-		BaseID:    26741,
-		DefaultID: 26742,
+	1069: { // minecraft:gray_candle_cake
+		BaseID:    27570,
+		DefaultID: 27571,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	599: { // minecraft:gray_carpet
-		BaseID:    14750,
-		DefaultID: 14750,
+	603: { // minecraft:gray_carpet
+		BaseID:    15163,
+		DefaultID: 15163,
 	},
-	775: { // minecraft:gray_concrete
-		BaseID:    17018,
-		DefaultID: 17018,
+	785: { // minecraft:gray_concrete
+		BaseID:    17847,
+		DefaultID: 17847,
 	},
-	823: { // minecraft:gray_concrete_powder
-		BaseID:    18410,
-		DefaultID: 18410,
+	833: { // minecraft:gray_concrete_powder
+		BaseID:    19239,
+		DefaultID: 19239,
 	},
-	807: { // minecraft:gray_concrete_slab
-		BaseID:    18349,
-		DefaultID: 18352,
+	817: { // minecraft:gray_concrete_slab
+		BaseID:    19178,
+		DefaultID: 19181,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	791: { // minecraft:gray_concrete_stairs
-		BaseID:    17587,
-		DefaultID: 17598,
+	801: { // minecraft:gray_concrete_stairs
+		BaseID:    18416,
+		DefaultID: 18427,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -3277,27 +3329,27 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	759: { // minecraft:gray_glazed_terracotta
-		BaseID:    16975,
-		DefaultID: 16975,
+	769: { // minecraft:gray_glazed_terracotta
+		BaseID:    17804,
+		DefaultID: 17804,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
 	},
-	743: { // minecraft:gray_shulker_box
-		BaseID:    16893,
-		DefaultID: 16897,
+	753: { // minecraft:gray_shulker_box
+		BaseID:    17722,
+		DefaultID: 17726,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 		},
 	},
-	356: { // minecraft:gray_stained_glass
-		BaseID:    8775,
-		DefaultID: 8775,
+	360: { // minecraft:gray_stained_glass
+		BaseID:    9188,
+		DefaultID: 9188,
 	},
-	560: { // minecraft:gray_stained_glass_pane
-		BaseID:    13451,
-		DefaultID: 13482,
+	564: { // minecraft:gray_stained_glass_pane
+		BaseID:    13864,
+		DefaultID: 13895,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -3306,13 +3358,13 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	544: { // minecraft:gray_terracotta
-		BaseID:    13218,
-		DefaultID: 13218,
+	548: { // minecraft:gray_terracotta
+		BaseID:    13631,
+		DefaultID: 13631,
 	},
-	640: { // minecraft:gray_wall_banner
-		BaseID:    15058,
-		DefaultID: 15058,
+	649: { // minecraft:gray_wall_banner
+		BaseID:    15883,
+		DefaultID: 15883,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -3339,9 +3391,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	630: { // minecraft:green_banner
-		BaseID:    14982,
-		DefaultID: 14990,
+	639: { // minecraft:green_banner
+		BaseID:    15807,
+		DefaultID: 15815,
 		Properties: []Property{
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
@@ -3355,45 +3407,45 @@ var blockStates = map[int32]*blockStateData{
 			{"part", PropertyEnum, []string{"head", "foot"}},
 		},
 	},
-	1048: { // minecraft:green_candle
-		BaseID:    26677,
-		DefaultID: 26680,
+	1058: { // minecraft:green_candle
+		BaseID:    27506,
+		DefaultID: 27509,
 		Properties: []Property{
 			{"candles", PropertyInt, []string{"1", "2", "3", "4"}},
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1065: { // minecraft:green_candle_cake
-		BaseID:    26753,
-		DefaultID: 26754,
+	1075: { // minecraft:green_candle_cake
+		BaseID:    27582,
+		DefaultID: 27583,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	605: { // minecraft:green_carpet
-		BaseID:    14756,
-		DefaultID: 14756,
+	609: { // minecraft:green_carpet
+		BaseID:    15169,
+		DefaultID: 15169,
 	},
-	781: { // minecraft:green_concrete
-		BaseID:    17024,
-		DefaultID: 17024,
+	791: { // minecraft:green_concrete
+		BaseID:    17853,
+		DefaultID: 17853,
 	},
-	829: { // minecraft:green_concrete_powder
-		BaseID:    18416,
-		DefaultID: 18416,
+	839: { // minecraft:green_concrete_powder
+		BaseID:    19245,
+		DefaultID: 19245,
 	},
-	813: { // minecraft:green_concrete_slab
-		BaseID:    18385,
-		DefaultID: 18388,
+	823: { // minecraft:green_concrete_slab
+		BaseID:    19214,
+		DefaultID: 19217,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	797: { // minecraft:green_concrete_stairs
-		BaseID:    18067,
-		DefaultID: 18078,
+	807: { // minecraft:green_concrete_stairs
+		BaseID:    18896,
+		DefaultID: 18907,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -3401,27 +3453,27 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	765: { // minecraft:green_glazed_terracotta
-		BaseID:    16999,
-		DefaultID: 16999,
+	775: { // minecraft:green_glazed_terracotta
+		BaseID:    17828,
+		DefaultID: 17828,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
 	},
-	749: { // minecraft:green_shulker_box
-		BaseID:    16929,
-		DefaultID: 16933,
+	759: { // minecraft:green_shulker_box
+		BaseID:    17758,
+		DefaultID: 17762,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 		},
 	},
-	362: { // minecraft:green_stained_glass
-		BaseID:    8781,
-		DefaultID: 8781,
+	366: { // minecraft:green_stained_glass
+		BaseID:    9194,
+		DefaultID: 9194,
 	},
-	566: { // minecraft:green_stained_glass_pane
-		BaseID:    13643,
-		DefaultID: 13674,
+	570: { // minecraft:green_stained_glass_pane
+		BaseID:    14056,
+		DefaultID: 14087,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -3430,13 +3482,13 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	550: { // minecraft:green_terracotta
-		BaseID:    13224,
-		DefaultID: 13224,
+	554: { // minecraft:green_terracotta
+		BaseID:    13637,
+		DefaultID: 13637,
 	},
-	646: { // minecraft:green_wall_banner
-		BaseID:    15082,
-		DefaultID: 15082,
+	655: { // minecraft:green_wall_banner
+		BaseID:    15907,
+		DefaultID: 15907,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -3463,79 +3515,79 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	934: { // minecraft:grindstone
-		BaseID:    24129,
-		DefaultID: 24133,
+	944: { // minecraft:grindstone
+		BaseID:    24958,
+		DefaultID: 24962,
 		Properties: []Property{
 			{"face", PropertyEnum, []string{"floor", "wall", "ceiling"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
 	},
-	1238: { // minecraft:hanging_roots
-		BaseID:    33769,
-		DefaultID: 33770,
+	1263: { // minecraft:hanging_roots
+		BaseID:    35886,
+		DefaultID: 35887,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	591: { // minecraft:hay_block
-		BaseID:    14740,
-		DefaultID: 14741,
+	595: { // minecraft:hay_block
+		BaseID:    15153,
+		DefaultID: 15154,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	1277: { // minecraft:heavy_core
-		BaseID:    35551,
-		DefaultID: 35552,
+	1302: { // minecraft:heavy_core
+		BaseID:    37668,
+		DefaultID: 37669,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	525: { // minecraft:heavy_weighted_pressure_plate
-		BaseID:    13014,
-		DefaultID: 13014,
+	529: { // minecraft:heavy_weighted_pressure_plate
+		BaseID:    13427,
+		DefaultID: 13427,
 		Properties: []Property{
 			{"power", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
 	},
-	1003: { // minecraft:honey_block
-		BaseID:    25173,
-		DefaultID: 25173,
+	1013: { // minecraft:honey_block
+		BaseID:    26002,
+		DefaultID: 26002,
 	},
-	1004: { // minecraft:honeycomb_block
-		BaseID:    25174,
-		DefaultID: 25174,
+	1014: { // minecraft:honeycomb_block
+		BaseID:    26003,
+		DefaultID: 26003,
 	},
-	530: { // minecraft:hopper
-		BaseID:    13080,
-		DefaultID: 13080,
+	534: { // minecraft:hopper
+		BaseID:    13493,
+		DefaultID: 13493,
 		Properties: []Property{
 			{"enabled", PropertyBool, []string{"true", "false"}},
 			{"facing", PropertyEnum, []string{"down", "north", "south", "west", "east"}},
 		},
 	},
-	857: { // minecraft:horn_coral
-		BaseID:    18522,
-		DefaultID: 18522,
+	867: { // minecraft:horn_coral
+		BaseID:    19351,
+		DefaultID: 19351,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	847: { // minecraft:horn_coral_block
-		BaseID:    18503,
-		DefaultID: 18503,
+	857: { // minecraft:horn_coral_block
+		BaseID:    19332,
+		DefaultID: 19332,
 	},
-	867: { // minecraft:horn_coral_fan
-		BaseID:    18542,
-		DefaultID: 18542,
+	877: { // minecraft:horn_coral_fan
+		BaseID:    19371,
+		DefaultID: 19371,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	877: { // minecraft:horn_coral_wall_fan
-		BaseID:    18616,
-		DefaultID: 18616,
+	887: { // minecraft:horn_coral_wall_fan
+		BaseID:    19445,
+		DefaultID: 19445,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
@@ -3545,40 +3597,58 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    8597,
 		DefaultID: 8597,
 	},
-	387: { // minecraft:infested_chiseled_stone_bricks
-		BaseID:    9499,
-		DefaultID: 9499,
+	1079: { // minecraft:ice_crystal
+		BaseID:    27589,
+		DefaultID: 27598,
+		Properties: []Property{
+			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+		},
 	},
-	383: { // minecraft:infested_cobblestone
-		BaseID:    9495,
-		DefaultID: 9495,
+	1247: { // minecraft:icicle
+		BaseID:    35643,
+		DefaultID: 35668,
+		Properties: []Property{
+			{"attached", PropertyBool, []string{"true", "false"}},
+			{"thickness", PropertyEnum, []string{"tip_merge", "tip", "frustum", "middle", "base"}},
+			{"vertical_direction", PropertyEnum, []string{"up", "down"}},
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+		},
 	},
-	386: { // minecraft:infested_cracked_stone_bricks
-		BaseID:    9498,
-		DefaultID: 9498,
+	391: { // minecraft:infested_chiseled_stone_bricks
+		BaseID:    9912,
+		DefaultID: 9912,
 	},
-	1261: { // minecraft:infested_deepslate
-		BaseID:    35423,
-		DefaultID: 35424,
+	387: { // minecraft:infested_cobblestone
+		BaseID:    9908,
+		DefaultID: 9908,
+	},
+	390: { // minecraft:infested_cracked_stone_bricks
+		BaseID:    9911,
+		DefaultID: 9911,
+	},
+	1286: { // minecraft:infested_deepslate
+		BaseID:    37540,
+		DefaultID: 37541,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	385: { // minecraft:infested_mossy_stone_bricks
-		BaseID:    9497,
-		DefaultID: 9497,
+	389: { // minecraft:infested_mossy_stone_bricks
+		BaseID:    9910,
+		DefaultID: 9910,
 	},
-	382: { // minecraft:infested_stone
-		BaseID:    9494,
-		DefaultID: 9494,
+	386: { // minecraft:infested_stone
+		BaseID:    9907,
+		DefaultID: 9907,
 	},
-	384: { // minecraft:infested_stone_bricks
-		BaseID:    9496,
-		DefaultID: 9496,
+	388: { // minecraft:infested_stone_bricks
+		BaseID:    9909,
+		DefaultID: 9909,
 	},
-	391: { // minecraft:iron_bars
-		BaseID:    9692,
-		DefaultID: 9723,
+	395: { // minecraft:iron_bars
+		BaseID:    10105,
+		DefaultID: 10136,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -3591,9 +3661,9 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    3831,
 		DefaultID: 3831,
 	},
-	400: { // minecraft:iron_chain
-		BaseID:    9980,
-		DefaultID: 9983,
+	404: { // minecraft:iron_chain
+		BaseID:    10393,
+		DefaultID: 10396,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
@@ -3614,9 +3684,9 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    134,
 		DefaultID: 134,
 	},
-	580: { // minecraft:iron_trapdoor
-		BaseID:    14414,
-		DefaultID: 14429,
+	584: { // minecraft:iron_trapdoor
+		BaseID:    14827,
+		DefaultID: 14842,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -3625,39 +3695,40 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	346: { // minecraft:jack_o_lantern
-		BaseID:    8693,
-		DefaultID: 8693,
+	350: { // minecraft:jack_o_lantern
+		BaseID:    9106,
+		DefaultID: 9106,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
 	},
-	996: { // minecraft:jigsaw
-		BaseID:    25083,
-		DefaultID: 25093,
+	1006: { // minecraft:jigsaw
+		BaseID:    25912,
+		DefaultID: 25922,
 		Properties: []Property{
 			{"orientation", PropertyEnum, []string{"down_east", "down_north", "down_south", "down_west", "up_east", "up_north", "up_south", "up_west", "west_up", "east_up", "north_up", "south_up"}},
 		},
 	},
-	332: { // minecraft:jukebox
-		BaseID:    8633,
-		DefaultID: 8634,
+	336: { // minecraft:jukebox
+		BaseID:    9044,
+		DefaultID: 9047,
 		Properties: []Property{
 			{"has_record", PropertyBool, []string{"true", "false"}},
+			{"playlist_mode", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	498: { // minecraft:jungle_button
-		BaseID:    12490,
-		DefaultID: 12499,
+	502: { // minecraft:jungle_button
+		BaseID:    12903,
+		DefaultID: 12912,
 		Properties: []Property{
 			{"face", PropertyEnum, []string{"floor", "wall", "ceiling"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	704: { // minecraft:jungle_door
-		BaseID:    16099,
-		DefaultID: 16110,
+	713: { // minecraft:jungle_door
+		BaseID:    16924,
+		DefaultID: 16935,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"upper", "lower"}},
@@ -3666,9 +3737,9 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	694: { // minecraft:jungle_fence
-		BaseID:    15715,
-		DefaultID: 15746,
+	703: { // minecraft:jungle_fence
+		BaseID:    16540,
+		DefaultID: 16571,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -3677,9 +3748,9 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	684: { // minecraft:jungle_fence_gate
-		BaseID:    15395,
-		DefaultID: 15402,
+	693: { // minecraft:jungle_fence_gate
+		BaseID:    16220,
+		DefaultID: 16227,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"in_wall", PropertyBool, []string{"true", "false"}},
@@ -3748,17 +3819,17 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	656: { // minecraft:jungle_slab
-		BaseID:    15195,
-		DefaultID: 15198,
+	665: { // minecraft:jungle_slab
+		BaseID:    16020,
+		DefaultID: 16023,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	457: { // minecraft:jungle_stairs
-		BaseID:    11630,
-		DefaultID: 11641,
+	461: { // minecraft:jungle_stairs
+		BaseID:    12043,
+		DefaultID: 12054,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -3766,9 +3837,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	368: { // minecraft:jungle_trapdoor
-		BaseID:    8976,
-		DefaultID: 8991,
+	372: { // minecraft:jungle_trapdoor
+		BaseID:    9389,
+		DefaultID: 9404,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -3800,16 +3871,16 @@ var blockStates = map[int32]*blockStateData{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	832: { // minecraft:kelp
-		BaseID:    18419,
-		DefaultID: 18419,
+	842: { // minecraft:kelp
+		BaseID:    19248,
+		DefaultID: 19248,
 		Properties: []Property{
 			{"age", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25"}},
 		},
 	},
-	833: { // minecraft:kelp_plant
-		BaseID:    18445,
-		DefaultID: 18445,
+	843: { // minecraft:kelp_plant
+		BaseID:    19274,
+		DefaultID: 19274,
 	},
 	266: { // minecraft:ladder
 		BaseID:    7307,
@@ -3819,9 +3890,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	939: { // minecraft:lantern
-		BaseID:    24194,
-		DefaultID: 24197,
+	949: { // minecraft:lantern
+		BaseID:    25023,
+		DefaultID: 25026,
 		Properties: []Property{
 			{"hanging", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
@@ -3835,17 +3906,17 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    662,
 		DefaultID: 662,
 	},
-	1071: { // minecraft:large_amethyst_bud
-		BaseID:    26773,
-		DefaultID: 26782,
+	1082: { // minecraft:large_amethyst_bud
+		BaseID:    27614,
+		DefaultID: 27623,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	616: { // minecraft:large_fern
-		BaseID:    14772,
-		DefaultID: 14773,
+	625: { // minecraft:large_fern
+		BaseID:    15597,
+		DefaultID: 15598,
 		Properties: []Property{
 			{"half", PropertyEnum, []string{"upper", "lower"}},
 		},
@@ -3857,21 +3928,21 @@ var blockStates = map[int32]*blockStateData{
 			{"level", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
 	},
-	439: { // minecraft:lava_cauldron
-		BaseID:    11198,
-		DefaultID: 11198,
+	443: { // minecraft:lava_cauldron
+		BaseID:    11611,
+		DefaultID: 11611,
 	},
-	1233: { // minecraft:leaf_litter
-		BaseID:    33696,
-		DefaultID: 33696,
+	1258: { // minecraft:leaf_litter
+		BaseID:    35813,
+		DefaultID: 35813,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"segment_amount", PropertyInt, []string{"1", "2", "3", "4"}},
 		},
 	},
-	935: { // minecraft:lectern
-		BaseID:    24141,
-		DefaultID: 24144,
+	945: { // minecraft:lectern
+		BaseID:    24970,
+		DefaultID: 24973,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"has_book", PropertyBool, []string{"true", "false"}},
@@ -3887,17 +3958,17 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	579: { // minecraft:light
-		BaseID:    14382,
-		DefaultID: 14413,
+	583: { // minecraft:light
+		BaseID:    14795,
+		DefaultID: 14826,
 		Properties: []Property{
 			{"level", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	620: { // minecraft:light_blue_banner
-		BaseID:    14822,
-		DefaultID: 14830,
+	629: { // minecraft:light_blue_banner
+		BaseID:    15647,
+		DefaultID: 15655,
 		Properties: []Property{
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
@@ -3911,45 +3982,45 @@ var blockStates = map[int32]*blockStateData{
 			{"part", PropertyEnum, []string{"head", "foot"}},
 		},
 	},
-	1038: { // minecraft:light_blue_candle
-		BaseID:    26517,
-		DefaultID: 26520,
+	1048: { // minecraft:light_blue_candle
+		BaseID:    27346,
+		DefaultID: 27349,
 		Properties: []Property{
 			{"candles", PropertyInt, []string{"1", "2", "3", "4"}},
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1055: { // minecraft:light_blue_candle_cake
-		BaseID:    26733,
-		DefaultID: 26734,
+	1065: { // minecraft:light_blue_candle_cake
+		BaseID:    27562,
+		DefaultID: 27563,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	595: { // minecraft:light_blue_carpet
-		BaseID:    14746,
-		DefaultID: 14746,
+	599: { // minecraft:light_blue_carpet
+		BaseID:    15159,
+		DefaultID: 15159,
 	},
-	771: { // minecraft:light_blue_concrete
-		BaseID:    17014,
-		DefaultID: 17014,
+	781: { // minecraft:light_blue_concrete
+		BaseID:    17843,
+		DefaultID: 17843,
 	},
-	819: { // minecraft:light_blue_concrete_powder
-		BaseID:    18406,
-		DefaultID: 18406,
+	829: { // minecraft:light_blue_concrete_powder
+		BaseID:    19235,
+		DefaultID: 19235,
 	},
-	803: { // minecraft:light_blue_concrete_slab
-		BaseID:    18325,
-		DefaultID: 18328,
+	813: { // minecraft:light_blue_concrete_slab
+		BaseID:    19154,
+		DefaultID: 19157,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	787: { // minecraft:light_blue_concrete_stairs
-		BaseID:    17267,
-		DefaultID: 17278,
+	797: { // minecraft:light_blue_concrete_stairs
+		BaseID:    18096,
+		DefaultID: 18107,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -3957,27 +4028,27 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	755: { // minecraft:light_blue_glazed_terracotta
-		BaseID:    16959,
-		DefaultID: 16959,
+	765: { // minecraft:light_blue_glazed_terracotta
+		BaseID:    17788,
+		DefaultID: 17788,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
 	},
-	739: { // minecraft:light_blue_shulker_box
-		BaseID:    16869,
-		DefaultID: 16873,
+	749: { // minecraft:light_blue_shulker_box
+		BaseID:    17698,
+		DefaultID: 17702,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 		},
 	},
-	352: { // minecraft:light_blue_stained_glass
-		BaseID:    8771,
-		DefaultID: 8771,
+	356: { // minecraft:light_blue_stained_glass
+		BaseID:    9184,
+		DefaultID: 9184,
 	},
-	556: { // minecraft:light_blue_stained_glass_pane
-		BaseID:    13323,
-		DefaultID: 13354,
+	560: { // minecraft:light_blue_stained_glass_pane
+		BaseID:    13736,
+		DefaultID: 13767,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -3986,13 +4057,13 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	540: { // minecraft:light_blue_terracotta
-		BaseID:    13214,
-		DefaultID: 13214,
+	544: { // minecraft:light_blue_terracotta
+		BaseID:    13627,
+		DefaultID: 13627,
 	},
-	636: { // minecraft:light_blue_wall_banner
-		BaseID:    15042,
-		DefaultID: 15042,
+	645: { // minecraft:light_blue_wall_banner
+		BaseID:    15867,
+		DefaultID: 15867,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -4019,9 +4090,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	625: { // minecraft:light_gray_banner
-		BaseID:    14902,
-		DefaultID: 14910,
+	634: { // minecraft:light_gray_banner
+		BaseID:    15727,
+		DefaultID: 15735,
 		Properties: []Property{
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
@@ -4035,45 +4106,45 @@ var blockStates = map[int32]*blockStateData{
 			{"part", PropertyEnum, []string{"head", "foot"}},
 		},
 	},
-	1043: { // minecraft:light_gray_candle
-		BaseID:    26597,
-		DefaultID: 26600,
+	1053: { // minecraft:light_gray_candle
+		BaseID:    27426,
+		DefaultID: 27429,
 		Properties: []Property{
 			{"candles", PropertyInt, []string{"1", "2", "3", "4"}},
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1060: { // minecraft:light_gray_candle_cake
-		BaseID:    26743,
-		DefaultID: 26744,
+	1070: { // minecraft:light_gray_candle_cake
+		BaseID:    27572,
+		DefaultID: 27573,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	600: { // minecraft:light_gray_carpet
-		BaseID:    14751,
-		DefaultID: 14751,
+	604: { // minecraft:light_gray_carpet
+		BaseID:    15164,
+		DefaultID: 15164,
 	},
-	776: { // minecraft:light_gray_concrete
-		BaseID:    17019,
-		DefaultID: 17019,
+	786: { // minecraft:light_gray_concrete
+		BaseID:    17848,
+		DefaultID: 17848,
 	},
-	824: { // minecraft:light_gray_concrete_powder
-		BaseID:    18411,
-		DefaultID: 18411,
+	834: { // minecraft:light_gray_concrete_powder
+		BaseID:    19240,
+		DefaultID: 19240,
 	},
-	808: { // minecraft:light_gray_concrete_slab
-		BaseID:    18355,
-		DefaultID: 18358,
+	818: { // minecraft:light_gray_concrete_slab
+		BaseID:    19184,
+		DefaultID: 19187,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	792: { // minecraft:light_gray_concrete_stairs
-		BaseID:    17667,
-		DefaultID: 17678,
+	802: { // minecraft:light_gray_concrete_stairs
+		BaseID:    18496,
+		DefaultID: 18507,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -4081,27 +4152,27 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	760: { // minecraft:light_gray_glazed_terracotta
-		BaseID:    16979,
-		DefaultID: 16979,
+	770: { // minecraft:light_gray_glazed_terracotta
+		BaseID:    17808,
+		DefaultID: 17808,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
 	},
-	744: { // minecraft:light_gray_shulker_box
-		BaseID:    16899,
-		DefaultID: 16903,
+	754: { // minecraft:light_gray_shulker_box
+		BaseID:    17728,
+		DefaultID: 17732,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 		},
 	},
-	357: { // minecraft:light_gray_stained_glass
-		BaseID:    8776,
-		DefaultID: 8776,
+	361: { // minecraft:light_gray_stained_glass
+		BaseID:    9189,
+		DefaultID: 9189,
 	},
-	561: { // minecraft:light_gray_stained_glass_pane
-		BaseID:    13483,
-		DefaultID: 13514,
+	565: { // minecraft:light_gray_stained_glass_pane
+		BaseID:    13896,
+		DefaultID: 13927,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -4110,13 +4181,13 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	545: { // minecraft:light_gray_terracotta
-		BaseID:    13219,
-		DefaultID: 13219,
+	549: { // minecraft:light_gray_terracotta
+		BaseID:    13632,
+		DefaultID: 13632,
 	},
-	641: { // minecraft:light_gray_wall_banner
-		BaseID:    15062,
-		DefaultID: 15062,
+	650: { // minecraft:light_gray_wall_banner
+		BaseID:    15887,
+		DefaultID: 15887,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -4143,25 +4214,25 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	524: { // minecraft:light_weighted_pressure_plate
-		BaseID:    12998,
-		DefaultID: 12998,
+	528: { // minecraft:light_weighted_pressure_plate
+		BaseID:    13411,
+		DefaultID: 13411,
 		Properties: []Property{
 			{"power", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
 	},
-	1214: { // minecraft:lightning_rod
-		BaseID:    33373,
-		DefaultID: 33392,
+	1238: { // minecraft:lightning_rod
+		BaseID:    35450,
+		DefaultID: 35469,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	612: { // minecraft:lilac
-		BaseID:    14764,
-		DefaultID: 14765,
+	621: { // minecraft:lilac
+		BaseID:    15589,
+		DefaultID: 15590,
 		Properties: []Property{
 			{"half", PropertyEnum, []string{"upper", "lower"}},
 		},
@@ -4170,13 +4241,13 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    3827,
 		DefaultID: 3827,
 	},
-	424: { // minecraft:lily_pad
-		BaseID:    10654,
-		DefaultID: 10654,
+	428: { // minecraft:lily_pad
+		BaseID:    11067,
+		DefaultID: 11067,
 	},
-	622: { // minecraft:lime_banner
-		BaseID:    14854,
-		DefaultID: 14862,
+	631: { // minecraft:lime_banner
+		BaseID:    15679,
+		DefaultID: 15687,
 		Properties: []Property{
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
@@ -4190,45 +4261,45 @@ var blockStates = map[int32]*blockStateData{
 			{"part", PropertyEnum, []string{"head", "foot"}},
 		},
 	},
-	1040: { // minecraft:lime_candle
-		BaseID:    26549,
-		DefaultID: 26552,
+	1050: { // minecraft:lime_candle
+		BaseID:    27378,
+		DefaultID: 27381,
 		Properties: []Property{
 			{"candles", PropertyInt, []string{"1", "2", "3", "4"}},
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1057: { // minecraft:lime_candle_cake
-		BaseID:    26737,
-		DefaultID: 26738,
+	1067: { // minecraft:lime_candle_cake
+		BaseID:    27566,
+		DefaultID: 27567,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	597: { // minecraft:lime_carpet
-		BaseID:    14748,
-		DefaultID: 14748,
+	601: { // minecraft:lime_carpet
+		BaseID:    15161,
+		DefaultID: 15161,
 	},
-	773: { // minecraft:lime_concrete
-		BaseID:    17016,
-		DefaultID: 17016,
+	783: { // minecraft:lime_concrete
+		BaseID:    17845,
+		DefaultID: 17845,
 	},
-	821: { // minecraft:lime_concrete_powder
-		BaseID:    18408,
-		DefaultID: 18408,
+	831: { // minecraft:lime_concrete_powder
+		BaseID:    19237,
+		DefaultID: 19237,
 	},
-	805: { // minecraft:lime_concrete_slab
-		BaseID:    18337,
-		DefaultID: 18340,
+	815: { // minecraft:lime_concrete_slab
+		BaseID:    19166,
+		DefaultID: 19169,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	789: { // minecraft:lime_concrete_stairs
-		BaseID:    17427,
-		DefaultID: 17438,
+	799: { // minecraft:lime_concrete_stairs
+		BaseID:    18256,
+		DefaultID: 18267,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -4236,27 +4307,27 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	757: { // minecraft:lime_glazed_terracotta
-		BaseID:    16967,
-		DefaultID: 16967,
+	767: { // minecraft:lime_glazed_terracotta
+		BaseID:    17796,
+		DefaultID: 17796,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
 	},
-	741: { // minecraft:lime_shulker_box
-		BaseID:    16881,
-		DefaultID: 16885,
+	751: { // minecraft:lime_shulker_box
+		BaseID:    17710,
+		DefaultID: 17714,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 		},
 	},
-	354: { // minecraft:lime_stained_glass
-		BaseID:    8773,
-		DefaultID: 8773,
+	358: { // minecraft:lime_stained_glass
+		BaseID:    9186,
+		DefaultID: 9186,
 	},
-	558: { // minecraft:lime_stained_glass_pane
-		BaseID:    13387,
-		DefaultID: 13418,
+	562: { // minecraft:lime_stained_glass_pane
+		BaseID:    13800,
+		DefaultID: 13831,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -4265,13 +4336,13 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	542: { // minecraft:lime_terracotta
-		BaseID:    13216,
-		DefaultID: 13216,
+	546: { // minecraft:lime_terracotta
+		BaseID:    13629,
+		DefaultID: 13629,
 	},
-	638: { // minecraft:lime_wall_banner
-		BaseID:    15050,
-		DefaultID: 15050,
+	647: { // minecraft:lime_wall_banner
+		BaseID:    15875,
+		DefaultID: 15875,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -4298,20 +4369,20 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1013: { // minecraft:lodestone
-		BaseID:    25187,
-		DefaultID: 25187,
+	1023: { // minecraft:lodestone
+		BaseID:    26016,
+		DefaultID: 26016,
 	},
-	928: { // minecraft:loom
-		BaseID:    24095,
-		DefaultID: 24095,
+	938: { // minecraft:loom
+		BaseID:    24924,
+		DefaultID: 24924,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
 	},
-	619: { // minecraft:magenta_banner
-		BaseID:    14806,
-		DefaultID: 14814,
+	628: { // minecraft:magenta_banner
+		BaseID:    15631,
+		DefaultID: 15639,
 		Properties: []Property{
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
@@ -4325,45 +4396,45 @@ var blockStates = map[int32]*blockStateData{
 			{"part", PropertyEnum, []string{"head", "foot"}},
 		},
 	},
-	1037: { // minecraft:magenta_candle
-		BaseID:    26501,
-		DefaultID: 26504,
+	1047: { // minecraft:magenta_candle
+		BaseID:    27330,
+		DefaultID: 27333,
 		Properties: []Property{
 			{"candles", PropertyInt, []string{"1", "2", "3", "4"}},
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1054: { // minecraft:magenta_candle_cake
-		BaseID:    26731,
-		DefaultID: 26732,
+	1064: { // minecraft:magenta_candle_cake
+		BaseID:    27560,
+		DefaultID: 27561,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	594: { // minecraft:magenta_carpet
-		BaseID:    14745,
-		DefaultID: 14745,
+	598: { // minecraft:magenta_carpet
+		BaseID:    15158,
+		DefaultID: 15158,
 	},
-	770: { // minecraft:magenta_concrete
-		BaseID:    17013,
-		DefaultID: 17013,
+	780: { // minecraft:magenta_concrete
+		BaseID:    17842,
+		DefaultID: 17842,
 	},
-	818: { // minecraft:magenta_concrete_powder
-		BaseID:    18405,
-		DefaultID: 18405,
+	828: { // minecraft:magenta_concrete_powder
+		BaseID:    19234,
+		DefaultID: 19234,
 	},
-	802: { // minecraft:magenta_concrete_slab
-		BaseID:    18319,
-		DefaultID: 18322,
+	812: { // minecraft:magenta_concrete_slab
+		BaseID:    19148,
+		DefaultID: 19151,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	786: { // minecraft:magenta_concrete_stairs
-		BaseID:    17187,
-		DefaultID: 17198,
+	796: { // minecraft:magenta_concrete_stairs
+		BaseID:    18016,
+		DefaultID: 18027,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -4371,27 +4442,27 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	754: { // minecraft:magenta_glazed_terracotta
-		BaseID:    16955,
-		DefaultID: 16955,
+	764: { // minecraft:magenta_glazed_terracotta
+		BaseID:    17784,
+		DefaultID: 17784,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
 	},
-	738: { // minecraft:magenta_shulker_box
-		BaseID:    16863,
-		DefaultID: 16867,
+	748: { // minecraft:magenta_shulker_box
+		BaseID:    17692,
+		DefaultID: 17696,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 		},
 	},
-	351: { // minecraft:magenta_stained_glass
-		BaseID:    8770,
-		DefaultID: 8770,
+	355: { // minecraft:magenta_stained_glass
+		BaseID:    9183,
+		DefaultID: 9183,
 	},
-	555: { // minecraft:magenta_stained_glass_pane
-		BaseID:    13291,
-		DefaultID: 13322,
+	559: { // minecraft:magenta_stained_glass_pane
+		BaseID:    13704,
+		DefaultID: 13735,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -4400,13 +4471,13 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	539: { // minecraft:magenta_terracotta
-		BaseID:    13213,
-		DefaultID: 13213,
+	543: { // minecraft:magenta_terracotta
+		BaseID:    13626,
+		DefaultID: 13626,
 	},
-	635: { // minecraft:magenta_wall_banner
-		BaseID:    15038,
-		DefaultID: 15038,
+	644: { // minecraft:magenta_wall_banner
+		BaseID:    15863,
+		DefaultID: 15863,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -4433,22 +4504,22 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	729: { // minecraft:magma_block
-		BaseID:    16826,
-		DefaultID: 16826,
+	739: { // minecraft:magma_block
+		BaseID:    17655,
+		DefaultID: 17655,
 	},
-	503: { // minecraft:mangrove_button
-		BaseID:    12610,
-		DefaultID: 12619,
+	507: { // minecraft:mangrove_button
+		BaseID:    13023,
+		DefaultID: 13032,
 		Properties: []Property{
 			{"face", PropertyEnum, []string{"floor", "wall", "ceiling"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	709: { // minecraft:mangrove_door
-		BaseID:    16419,
-		DefaultID: 16430,
+	718: { // minecraft:mangrove_door
+		BaseID:    17244,
+		DefaultID: 17255,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"upper", "lower"}},
@@ -4457,9 +4528,9 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	699: { // minecraft:mangrove_fence
-		BaseID:    15875,
-		DefaultID: 15906,
+	708: { // minecraft:mangrove_fence
+		BaseID:    16700,
+		DefaultID: 16731,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -4468,9 +4539,9 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	689: { // minecraft:mangrove_fence_gate
-		BaseID:    15555,
-		DefaultID: 15562,
+	698: { // minecraft:mangrove_fence_gate
+		BaseID:    16380,
+		DefaultID: 16387,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"in_wall", PropertyBool, []string{"true", "false"}},
@@ -4549,17 +4620,17 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	661: { // minecraft:mangrove_slab
-		BaseID:    15225,
-		DefaultID: 15228,
+	670: { // minecraft:mangrove_slab
+		BaseID:    16050,
+		DefaultID: 16053,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	573: { // minecraft:mangrove_stairs
-		BaseID:    14059,
-		DefaultID: 14070,
+	577: { // minecraft:mangrove_stairs
+		BaseID:    14472,
+		DefaultID: 14483,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -4567,9 +4638,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	373: { // minecraft:mangrove_trapdoor
-		BaseID:    9296,
-		DefaultID: 9311,
+	377: { // minecraft:mangrove_trapdoor
+		BaseID:    9709,
+		DefaultID: 9724,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -4601,48 +4672,48 @@ var blockStates = map[int32]*blockStateData{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	1072: { // minecraft:medium_amethyst_bud
-		BaseID:    26785,
-		DefaultID: 26794,
+	1083: { // minecraft:medium_amethyst_bud
+		BaseID:    27626,
+		DefaultID: 27635,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	411: { // minecraft:melon
-		BaseID:    10067,
-		DefaultID: 10067,
+	415: { // minecraft:melon
+		BaseID:    10480,
+		DefaultID: 10480,
 	},
-	415: { // minecraft:melon_stem
-		BaseID:    10084,
-		DefaultID: 10084,
+	419: { // minecraft:melon_stem
+		BaseID:    10497,
+		DefaultID: 10497,
 		Properties: []Property{
 			{"age", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7"}},
 		},
 	},
-	1234: { // minecraft:moss_block
-		BaseID:    33712,
-		DefaultID: 33712,
+	1259: { // minecraft:moss_block
+		BaseID:    35829,
+		DefaultID: 35829,
 	},
-	1230: { // minecraft:moss_carpet
-		BaseID:    33663,
-		DefaultID: 33663,
+	1255: { // minecraft:moss_carpet
+		BaseID:    35780,
+		DefaultID: 35780,
 	},
 	236: { // minecraft:mossy_cobblestone
 		BaseID:    4924,
 		DefaultID: 4924,
 	},
-	905: { // minecraft:mossy_cobblestone_slab
-		BaseID:    19797,
-		DefaultID: 19800,
+	915: { // minecraft:mossy_cobblestone_slab
+		BaseID:    20626,
+		DefaultID: 20629,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	891: { // minecraft:mossy_cobblestone_stairs
-		BaseID:    18973,
-		DefaultID: 18984,
+	901: { // minecraft:mossy_cobblestone_stairs
+		BaseID:    19802,
+		DefaultID: 19813,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -4650,9 +4721,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	461: { // minecraft:mossy_cobblestone_wall
-		BaseID:    12047,
-		DefaultID: 12050,
+	465: { // minecraft:mossy_cobblestone_wall
+		BaseID:    12460,
+		DefaultID: 12463,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -4662,17 +4733,17 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	903: { // minecraft:mossy_stone_brick_slab
-		BaseID:    19785,
-		DefaultID: 19788,
+	913: { // minecraft:mossy_stone_brick_slab
+		BaseID:    20614,
+		DefaultID: 20617,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	889: { // minecraft:mossy_stone_brick_stairs
-		BaseID:    18813,
-		DefaultID: 18824,
+	899: { // minecraft:mossy_stone_brick_stairs
+		BaseID:    19642,
+		DefaultID: 19653,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -4680,9 +4751,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	917: { // minecraft:mossy_stone_brick_wall
-		BaseID:    20823,
-		DefaultID: 20826,
+	927: { // minecraft:mossy_stone_brick_wall
+		BaseID:    21652,
+		DefaultID: 21655,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -4692,9 +4763,9 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	377: { // minecraft:mossy_stone_bricks
-		BaseID:    9489,
-		DefaultID: 9489,
+	381: { // minecraft:mossy_stone_bricks
+		BaseID:    9902,
+		DefaultID: 9902,
 	},
 	199: { // minecraft:moving_piston
 		BaseID:    3801,
@@ -4704,21 +4775,21 @@ var blockStates = map[int32]*blockStateData{
 			{"type", PropertyEnum, []string{"normal", "sticky"}},
 		},
 	},
-	1240: { // minecraft:mud
-		BaseID:    33772,
-		DefaultID: 33772,
+	1265: { // minecraft:mud
+		BaseID:    35889,
+		DefaultID: 35889,
 	},
-	672: { // minecraft:mud_brick_slab
-		BaseID:    15291,
-		DefaultID: 15294,
+	681: { // minecraft:mud_brick_slab
+		BaseID:    16116,
+		DefaultID: 16119,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	422: { // minecraft:mud_brick_stairs
-		BaseID:    10572,
-		DefaultID: 10583,
+	426: { // minecraft:mud_brick_stairs
+		BaseID:    10985,
+		DefaultID: 10996,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -4726,9 +4797,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	920: { // minecraft:mud_brick_wall
-		BaseID:    21795,
-		DefaultID: 21798,
+	930: { // minecraft:mud_brick_wall
+		BaseID:    22624,
+		DefaultID: 22627,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -4738,9 +4809,9 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	381: { // minecraft:mud_bricks
-		BaseID:    9493,
-		DefaultID: 9493,
+	385: { // minecraft:mud_bricks
+		BaseID:    9906,
+		DefaultID: 9906,
 	},
 	62: { // minecraft:muddy_mangrove_roots
 		BaseID:    171,
@@ -4749,9 +4820,9 @@ var blockStates = map[int32]*blockStateData{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	390: { // minecraft:mushroom_stem
-		BaseID:    9628,
-		DefaultID: 9628,
+	394: { // minecraft:mushroom_stem
+		BaseID:    10041,
+		DefaultID: 10041,
 		Properties: []Property{
 			{"down", PropertyBool, []string{"true", "false"}},
 			{"east", PropertyBool, []string{"true", "false"}},
@@ -4761,16 +4832,16 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	423: { // minecraft:mycelium
-		BaseID:    10652,
-		DefaultID: 10653,
+	427: { // minecraft:mycelium
+		BaseID:    11065,
+		DefaultID: 11066,
 		Properties: []Property{
 			{"snowy", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	432: { // minecraft:nether_brick_fence
-		BaseID:    11069,
-		DefaultID: 11100,
+	436: { // minecraft:nether_brick_fence
+		BaseID:    11482,
+		DefaultID: 11513,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -4779,17 +4850,17 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	673: { // minecraft:nether_brick_slab
-		BaseID:    15297,
-		DefaultID: 15300,
+	682: { // minecraft:nether_brick_slab
+		BaseID:    16122,
+		DefaultID: 16125,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	433: { // minecraft:nether_brick_stairs
-		BaseID:    11101,
-		DefaultID: 11112,
+	437: { // minecraft:nether_brick_stairs
+		BaseID:    11514,
+		DefaultID: 11525,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -4797,9 +4868,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	921: { // minecraft:nether_brick_wall
-		BaseID:    22119,
-		DefaultID: 22122,
+	931: { // minecraft:nether_brick_wall
+		BaseID:    22948,
+		DefaultID: 22951,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -4809,47 +4880,47 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	431: { // minecraft:nether_bricks
-		BaseID:    11068,
-		DefaultID: 11068,
+	435: { // minecraft:nether_bricks
+		BaseID:    11481,
+		DefaultID: 11481,
 	},
 	50: { // minecraft:nether_gold_ore
 		BaseID:    138,
 		DefaultID: 138,
 	},
-	344: { // minecraft:nether_portal
-		BaseID:    8687,
-		DefaultID: 8687,
+	348: { // minecraft:nether_portal
+		BaseID:    9100,
+		DefaultID: 9100,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "z"}},
 		},
 	},
-	529: { // minecraft:nether_quartz_ore
-		BaseID:    13079,
-		DefaultID: 13079,
+	533: { // minecraft:nether_quartz_ore
+		BaseID:    13492,
+		DefaultID: 13492,
 	},
-	960: { // minecraft:nether_sprouts
-		BaseID:    24318,
-		DefaultID: 24318,
+	970: { // minecraft:nether_sprouts
+		BaseID:    25147,
+		DefaultID: 25147,
 	},
-	434: { // minecraft:nether_wart
-		BaseID:    11181,
-		DefaultID: 11181,
+	438: { // minecraft:nether_wart
+		BaseID:    11594,
+		DefaultID: 11594,
 		Properties: []Property{
 			{"age", PropertyInt, []string{"0", "1", "2", "3"}},
 		},
 	},
-	730: { // minecraft:nether_wart_block
-		BaseID:    16827,
-		DefaultID: 16827,
+	740: { // minecraft:nether_wart_block
+		BaseID:    17656,
+		DefaultID: 17656,
 	},
-	1005: { // minecraft:netherite_block
-		BaseID:    25175,
-		DefaultID: 25175,
+	1015: { // minecraft:netherite_block
+		BaseID:    26004,
+		DefaultID: 26004,
 	},
-	334: { // minecraft:netherrack
-		BaseID:    8667,
-		DefaultID: 8667,
+	338: { // minecraft:netherrack
+		BaseID:    9080,
+		DefaultID: 9080,
 	},
 	118: { // minecraft:note_block
 		BaseID:    680,
@@ -4860,9 +4931,9 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	495: { // minecraft:oak_button
-		BaseID:    12418,
-		DefaultID: 12427,
+	499: { // minecraft:oak_button
+		BaseID:    12831,
+		DefaultID: 12840,
 		Properties: []Property{
 			{"face", PropertyEnum, []string{"floor", "wall", "ceiling"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
@@ -4880,9 +4951,9 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	333: { // minecraft:oak_fence
-		BaseID:    8635,
-		DefaultID: 8666,
+	337: { // minecraft:oak_fence
+		BaseID:    9048,
+		DefaultID: 9079,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -4891,9 +4962,9 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	419: { // minecraft:oak_fence_gate
-		BaseID:    10380,
-		DefaultID: 10387,
+	423: { // minecraft:oak_fence_gate
+		BaseID:    10793,
+		DefaultID: 10800,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"in_wall", PropertyBool, []string{"true", "false"}},
@@ -4962,9 +5033,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	653: { // minecraft:oak_slab
-		BaseID:    15177,
-		DefaultID: 15180,
+	662: { // minecraft:oak_slab
+		BaseID:    16002,
+		DefaultID: 16005,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
@@ -4980,9 +5051,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	365: { // minecraft:oak_trapdoor
-		BaseID:    8784,
-		DefaultID: 8799,
+	369: { // minecraft:oak_trapdoor
+		BaseID:    9197,
+		DefaultID: 9212,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -5014,9 +5085,9 @@ var blockStates = map[int32]*blockStateData{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	734: { // minecraft:observer
-		BaseID:    16833,
-		DefaultID: 16838,
+	744: { // minecraft:observer
+		BaseID:    17662,
+		DefaultID: 17667,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
@@ -5026,20 +5097,20 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    4925,
 		DefaultID: 4925,
 	},
-	1268: { // minecraft:ochre_froglight
-		BaseID:    35432,
-		DefaultID: 35433,
+	1293: { // minecraft:ochre_froglight
+		BaseID:    37549,
+		DefaultID: 37550,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	1281: { // minecraft:open_eyeblossom
-		BaseID:    35718,
-		DefaultID: 35718,
+	1306: { // minecraft:open_eyeblossom
+		BaseID:    37835,
+		DefaultID: 37835,
 	},
-	618: { // minecraft:orange_banner
-		BaseID:    14790,
-		DefaultID: 14798,
+	627: { // minecraft:orange_banner
+		BaseID:    15615,
+		DefaultID: 15623,
 		Properties: []Property{
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
@@ -5053,45 +5124,45 @@ var blockStates = map[int32]*blockStateData{
 			{"part", PropertyEnum, []string{"head", "foot"}},
 		},
 	},
-	1036: { // minecraft:orange_candle
-		BaseID:    26485,
-		DefaultID: 26488,
+	1046: { // minecraft:orange_candle
+		BaseID:    27314,
+		DefaultID: 27317,
 		Properties: []Property{
 			{"candles", PropertyInt, []string{"1", "2", "3", "4"}},
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1053: { // minecraft:orange_candle_cake
-		BaseID:    26729,
-		DefaultID: 26730,
+	1063: { // minecraft:orange_candle_cake
+		BaseID:    27558,
+		DefaultID: 27559,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	593: { // minecraft:orange_carpet
-		BaseID:    14744,
-		DefaultID: 14744,
+	597: { // minecraft:orange_carpet
+		BaseID:    15157,
+		DefaultID: 15157,
 	},
-	769: { // minecraft:orange_concrete
-		BaseID:    17012,
-		DefaultID: 17012,
+	779: { // minecraft:orange_concrete
+		BaseID:    17841,
+		DefaultID: 17841,
 	},
-	817: { // minecraft:orange_concrete_powder
-		BaseID:    18404,
-		DefaultID: 18404,
+	827: { // minecraft:orange_concrete_powder
+		BaseID:    19233,
+		DefaultID: 19233,
 	},
-	801: { // minecraft:orange_concrete_slab
-		BaseID:    18313,
-		DefaultID: 18316,
+	811: { // minecraft:orange_concrete_slab
+		BaseID:    19142,
+		DefaultID: 19145,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	785: { // minecraft:orange_concrete_stairs
-		BaseID:    17107,
-		DefaultID: 17118,
+	795: { // minecraft:orange_concrete_stairs
+		BaseID:    17936,
+		DefaultID: 17947,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -5099,9 +5170,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	753: { // minecraft:orange_glazed_terracotta
-		BaseID:    16951,
-		DefaultID: 16951,
+	763: { // minecraft:orange_glazed_terracotta
+		BaseID:    17780,
+		DefaultID: 17780,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -5115,20 +5186,20 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	737: { // minecraft:orange_shulker_box
-		BaseID:    16857,
-		DefaultID: 16861,
+	747: { // minecraft:orange_shulker_box
+		BaseID:    17686,
+		DefaultID: 17690,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 		},
 	},
-	350: { // minecraft:orange_stained_glass
-		BaseID:    8769,
-		DefaultID: 8769,
+	354: { // minecraft:orange_stained_glass
+		BaseID:    9182,
+		DefaultID: 9182,
 	},
-	554: { // minecraft:orange_stained_glass_pane
-		BaseID:    13259,
-		DefaultID: 13290,
+	558: { // minecraft:orange_stained_glass_pane
+		BaseID:    13672,
+		DefaultID: 13703,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -5137,17 +5208,17 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	538: { // minecraft:orange_terracotta
-		BaseID:    13212,
-		DefaultID: 13212,
+	542: { // minecraft:orange_terracotta
+		BaseID:    13625,
+		DefaultID: 13625,
 	},
 	208: { // minecraft:orange_tulip
 		BaseID:    3821,
 		DefaultID: 3821,
 	},
-	634: { // minecraft:orange_wall_banner
-		BaseID:    15034,
-		DefaultID: 15034,
+	643: { // minecraft:orange_wall_banner
+		BaseID:    15859,
+		DefaultID: 15859,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -5178,17 +5249,17 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    3824,
 		DefaultID: 3824,
 	},
-	1145: { // minecraft:oxidized_chiseled_copper
-		BaseID:    31160,
-		DefaultID: 31160,
+	1169: { // minecraft:oxidized_chiseled_copper
+		BaseID:    33237,
+		DefaultID: 33237,
 	},
-	1127: { // minecraft:oxidized_copper
-		BaseID:    31142,
-		DefaultID: 31142,
+	1151: { // minecraft:oxidized_copper
+		BaseID:    33219,
+		DefaultID: 33219,
 	},
-	395: { // minecraft:oxidized_copper_bars
-		BaseID:    9820,
-		DefaultID: 9851,
+	399: { // minecraft:oxidized_copper_bars
+		BaseID:    10233,
+		DefaultID: 10264,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -5197,34 +5268,34 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1193: { // minecraft:oxidized_copper_bulb
-		BaseID:    32905,
-		DefaultID: 32908,
+	1217: { // minecraft:oxidized_copper_bulb
+		BaseID:    34982,
+		DefaultID: 34985,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	404: { // minecraft:oxidized_copper_chain
-		BaseID:    10004,
-		DefaultID: 10007,
+	408: { // minecraft:oxidized_copper_chain
+		BaseID:    10417,
+		DefaultID: 10420,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1201: { // minecraft:oxidized_copper_chest
-		BaseID:    32997,
-		DefaultID: 32998,
+	1225: { // minecraft:oxidized_copper_chest
+		BaseID:    35074,
+		DefaultID: 35075,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"type", PropertyEnum, []string{"single", "left", "right"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1169: { // minecraft:oxidized_copper_door
-		BaseID:    32045,
-		DefaultID: 32056,
+	1193: { // minecraft:oxidized_copper_door
+		BaseID:    34122,
+		DefaultID: 34133,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"upper", "lower"}},
@@ -5233,33 +5304,33 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1209: { // minecraft:oxidized_copper_golem_statue
-		BaseID:    33213,
-		DefaultID: 33214,
+	1233: { // minecraft:oxidized_copper_golem_statue
+		BaseID:    35290,
+		DefaultID: 35291,
 		Properties: []Property{
 			{"copper_golem_pose", PropertyEnum, []string{"standing", "sitting", "running", "star"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1185: { // minecraft:oxidized_copper_grate
-		BaseID:    32883,
-		DefaultID: 32884,
+	1209: { // minecraft:oxidized_copper_grate
+		BaseID:    34960,
+		DefaultID: 34961,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	944: { // minecraft:oxidized_copper_lantern
-		BaseID:    24214,
-		DefaultID: 24217,
+	954: { // minecraft:oxidized_copper_lantern
+		BaseID:    25043,
+		DefaultID: 25046,
 		Properties: []Property{
 			{"hanging", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1177: { // minecraft:oxidized_copper_trapdoor
-		BaseID:    32557,
-		DefaultID: 32572,
+	1201: { // minecraft:oxidized_copper_trapdoor
+		BaseID:    34634,
+		DefaultID: 34649,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -5268,21 +5339,21 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1137: { // minecraft:oxidized_cut_copper
-		BaseID:    31152,
-		DefaultID: 31152,
+	1161: { // minecraft:oxidized_cut_copper
+		BaseID:    33229,
+		DefaultID: 33229,
 	},
-	1161: { // minecraft:oxidized_cut_copper_slab
-		BaseID:    31823,
-		DefaultID: 31826,
+	1185: { // minecraft:oxidized_cut_copper_slab
+		BaseID:    33900,
+		DefaultID: 33903,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1153: { // minecraft:oxidized_cut_copper_stairs
-		BaseID:    31405,
-		DefaultID: 31416,
+	1177: { // minecraft:oxidized_cut_copper_stairs
+		BaseID:    33482,
+		DefaultID: 33493,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -5290,37 +5361,71 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1217: { // minecraft:oxidized_lightning_rod
-		BaseID:    33445,
-		DefaultID: 33464,
+	1241: { // minecraft:oxidized_lightning_rod
+		BaseID:    35522,
+		DefaultID: 35541,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	610: { // minecraft:packed_ice
-		BaseID:    14761,
-		DefaultID: 14761,
+	614: { // minecraft:packed_ice
+		BaseID:    15174,
+		DefaultID: 15174,
 	},
-	380: { // minecraft:packed_mud
-		BaseID:    9492,
-		DefaultID: 9492,
+	616: { // minecraft:packed_ice_brick_slab
+		BaseID:    15176,
+		DefaultID: 15179,
+		Properties: []Property{
+			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+		},
 	},
-	1280: { // minecraft:pale_hanging_moss
-		BaseID:    35716,
-		DefaultID: 35716,
+	617: { // minecraft:packed_ice_brick_stairs
+		BaseID:    15182,
+		DefaultID: 15193,
+		Properties: []Property{
+			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
+			{"half", PropertyEnum, []string{"top", "bottom"}},
+			{"shape", PropertyEnum, []string{"straight", "inner_left", "inner_right", "outer_left", "outer_right"}},
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+		},
+	},
+	618: { // minecraft:packed_ice_brick_wall
+		BaseID:    15262,
+		DefaultID: 15265,
+		Properties: []Property{
+			{"east", PropertyEnum, []string{"none", "low", "tall"}},
+			{"north", PropertyEnum, []string{"none", "low", "tall"}},
+			{"south", PropertyEnum, []string{"none", "low", "tall"}},
+			{"up", PropertyBool, []string{"true", "false"}},
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+			{"west", PropertyEnum, []string{"none", "low", "tall"}},
+		},
+	},
+	615: { // minecraft:packed_ice_bricks
+		BaseID:    15175,
+		DefaultID: 15175,
+	},
+	384: { // minecraft:packed_mud
+		BaseID:    9905,
+		DefaultID: 9905,
+	},
+	1305: { // minecraft:pale_hanging_moss
+		BaseID:    37833,
+		DefaultID: 37833,
 		Properties: []Property{
 			{"tip", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1278: { // minecraft:pale_moss_block
-		BaseID:    35553,
-		DefaultID: 35553,
+	1303: { // minecraft:pale_moss_block
+		BaseID:    37670,
+		DefaultID: 37670,
 	},
-	1279: { // minecraft:pale_moss_carpet
-		BaseID:    35554,
-		DefaultID: 35554,
+	1304: { // minecraft:pale_moss_carpet
+		BaseID:    37671,
+		DefaultID: 37671,
 		Properties: []Property{
 			{"bottom", PropertyBool, []string{"true", "false"}},
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
@@ -5329,18 +5434,18 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	502: { // minecraft:pale_oak_button
-		BaseID:    12586,
-		DefaultID: 12595,
+	506: { // minecraft:pale_oak_button
+		BaseID:    12999,
+		DefaultID: 13008,
 		Properties: []Property{
 			{"face", PropertyEnum, []string{"floor", "wall", "ceiling"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	708: { // minecraft:pale_oak_door
-		BaseID:    16355,
-		DefaultID: 16366,
+	717: { // minecraft:pale_oak_door
+		BaseID:    17180,
+		DefaultID: 17191,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"upper", "lower"}},
@@ -5349,9 +5454,9 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	698: { // minecraft:pale_oak_fence
-		BaseID:    15843,
-		DefaultID: 15874,
+	707: { // minecraft:pale_oak_fence
+		BaseID:    16668,
+		DefaultID: 16699,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -5360,9 +5465,9 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	688: { // minecraft:pale_oak_fence_gate
-		BaseID:    15523,
-		DefaultID: 15530,
+	697: { // minecraft:pale_oak_fence_gate
+		BaseID:    16348,
+		DefaultID: 16355,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"in_wall", PropertyBool, []string{"true", "false"}},
@@ -5431,17 +5536,17 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	660: { // minecraft:pale_oak_slab
-		BaseID:    15219,
-		DefaultID: 15222,
+	669: { // minecraft:pale_oak_slab
+		BaseID:    16044,
+		DefaultID: 16047,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	572: { // minecraft:pale_oak_stairs
-		BaseID:    13979,
-		DefaultID: 13990,
+	576: { // minecraft:pale_oak_stairs
+		BaseID:    14392,
+		DefaultID: 14403,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -5449,9 +5554,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	372: { // minecraft:pale_oak_trapdoor
-		BaseID:    9232,
-		DefaultID: 9247,
+	376: { // minecraft:pale_oak_trapdoor
+		BaseID:    9645,
+		DefaultID: 9660,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -5483,47 +5588,47 @@ var blockStates = map[int32]*blockStateData{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	1270: { // minecraft:pearlescent_froglight
-		BaseID:    35438,
-		DefaultID: 35439,
+	1295: { // minecraft:pearlescent_froglight
+		BaseID:    37555,
+		DefaultID: 37556,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	614: { // minecraft:peony
-		BaseID:    14768,
-		DefaultID: 14769,
+	623: { // minecraft:peony
+		BaseID:    15593,
+		DefaultID: 15594,
 		Properties: []Property{
 			{"half", PropertyEnum, []string{"upper", "lower"}},
 		},
 	},
-	668: { // minecraft:petrified_oak_slab
-		BaseID:    15267,
-		DefaultID: 15270,
+	677: { // minecraft:petrified_oak_slab
+		BaseID:    16092,
+		DefaultID: 16095,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	518: { // minecraft:piglin_head
-		BaseID:    12922,
-		DefaultID: 12938,
+	522: { // minecraft:piglin_head
+		BaseID:    13335,
+		DefaultID: 13351,
 		Properties: []Property{
 			{"powered", PropertyBool, []string{"true", "false"}},
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
 	},
-	519: { // minecraft:piglin_wall_head
-		BaseID:    12954,
-		DefaultID: 12955,
+	523: { // minecraft:piglin_wall_head
+		BaseID:    13367,
+		DefaultID: 13368,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	623: { // minecraft:pink_banner
-		BaseID:    14870,
-		DefaultID: 14878,
+	632: { // minecraft:pink_banner
+		BaseID:    15695,
+		DefaultID: 15703,
 		Properties: []Property{
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
@@ -5537,45 +5642,45 @@ var blockStates = map[int32]*blockStateData{
 			{"part", PropertyEnum, []string{"head", "foot"}},
 		},
 	},
-	1041: { // minecraft:pink_candle
-		BaseID:    26565,
-		DefaultID: 26568,
+	1051: { // minecraft:pink_candle
+		BaseID:    27394,
+		DefaultID: 27397,
 		Properties: []Property{
 			{"candles", PropertyInt, []string{"1", "2", "3", "4"}},
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1058: { // minecraft:pink_candle_cake
-		BaseID:    26739,
-		DefaultID: 26740,
+	1068: { // minecraft:pink_candle_cake
+		BaseID:    27568,
+		DefaultID: 27569,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	598: { // minecraft:pink_carpet
-		BaseID:    14749,
-		DefaultID: 14749,
+	602: { // minecraft:pink_carpet
+		BaseID:    15162,
+		DefaultID: 15162,
 	},
-	774: { // minecraft:pink_concrete
-		BaseID:    17017,
-		DefaultID: 17017,
+	784: { // minecraft:pink_concrete
+		BaseID:    17846,
+		DefaultID: 17846,
 	},
-	822: { // minecraft:pink_concrete_powder
-		BaseID:    18409,
-		DefaultID: 18409,
+	832: { // minecraft:pink_concrete_powder
+		BaseID:    19238,
+		DefaultID: 19238,
 	},
-	806: { // minecraft:pink_concrete_slab
-		BaseID:    18343,
-		DefaultID: 18346,
+	816: { // minecraft:pink_concrete_slab
+		BaseID:    19172,
+		DefaultID: 19175,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	790: { // minecraft:pink_concrete_stairs
-		BaseID:    17507,
-		DefaultID: 17518,
+	800: { // minecraft:pink_concrete_stairs
+		BaseID:    18336,
+		DefaultID: 18347,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -5583,35 +5688,35 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	758: { // minecraft:pink_glazed_terracotta
-		BaseID:    16971,
-		DefaultID: 16971,
+	768: { // minecraft:pink_glazed_terracotta
+		BaseID:    17800,
+		DefaultID: 17800,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
 	},
-	1231: { // minecraft:pink_petals
-		BaseID:    33664,
-		DefaultID: 33664,
+	1256: { // minecraft:pink_petals
+		BaseID:    35781,
+		DefaultID: 35781,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"flower_amount", PropertyInt, []string{"1", "2", "3", "4"}},
 		},
 	},
-	742: { // minecraft:pink_shulker_box
-		BaseID:    16887,
-		DefaultID: 16891,
+	752: { // minecraft:pink_shulker_box
+		BaseID:    17716,
+		DefaultID: 17720,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 		},
 	},
-	355: { // minecraft:pink_stained_glass
-		BaseID:    8774,
-		DefaultID: 8774,
+	359: { // minecraft:pink_stained_glass
+		BaseID:    9187,
+		DefaultID: 9187,
 	},
-	559: { // minecraft:pink_stained_glass_pane
-		BaseID:    13419,
-		DefaultID: 13450,
+	563: { // minecraft:pink_stained_glass_pane
+		BaseID:    13832,
+		DefaultID: 13863,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -5620,17 +5725,17 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	543: { // minecraft:pink_terracotta
-		BaseID:    13217,
-		DefaultID: 13217,
+	547: { // minecraft:pink_terracotta
+		BaseID:    13630,
+		DefaultID: 13630,
 	},
 	210: { // minecraft:pink_tulip
 		BaseID:    3823,
 		DefaultID: 3823,
 	},
-	639: { // minecraft:pink_wall_banner
-		BaseID:    15054,
-		DefaultID: 15054,
+	648: { // minecraft:pink_wall_banner
+		BaseID:    15879,
+		DefaultID: 15879,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -5674,32 +5779,32 @@ var blockStates = map[int32]*blockStateData{
 			{"type", PropertyEnum, []string{"normal", "sticky"}},
 		},
 	},
-	721: { // minecraft:pitcher_crop
-		BaseID:    16780,
-		DefaultID: 16781,
+	730: { // minecraft:pitcher_crop
+		BaseID:    17605,
+		DefaultID: 17606,
 		Properties: []Property{
 			{"age", PropertyInt, []string{"0", "1", "2", "3", "4"}},
 			{"half", PropertyEnum, []string{"upper", "lower"}},
 		},
 	},
-	722: { // minecraft:pitcher_plant
-		BaseID:    16790,
-		DefaultID: 16791,
+	731: { // minecraft:pitcher_plant
+		BaseID:    17615,
+		DefaultID: 17616,
 		Properties: []Property{
 			{"half", PropertyEnum, []string{"upper", "lower"}},
 		},
 	},
-	512: { // minecraft:player_head
-		BaseID:    12802,
-		DefaultID: 12818,
+	516: { // minecraft:player_head
+		BaseID:    13215,
+		DefaultID: 13231,
 		Properties: []Property{
 			{"powered", PropertyBool, []string{"true", "false"}},
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
 	},
-	513: { // minecraft:player_wall_head
-		BaseID:    12834,
-		DefaultID: 12835,
+	517: { // minecraft:player_wall_head
+		BaseID:    13247,
+		DefaultID: 13248,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
@@ -5712,9 +5817,9 @@ var blockStates = map[int32]*blockStateData{
 			{"snowy", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1223: { // minecraft:pointed_dripstone
-		BaseID:    33566,
-		DefaultID: 33571,
+	1248: { // minecraft:pointed_dripstone
+		BaseID:    35683,
+		DefaultID: 35688,
 		Properties: []Property{
 			{"thickness", PropertyEnum, []string{"tip_merge", "tip", "frustum", "middle", "base"}},
 			{"vertical_direction", PropertyEnum, []string{"up", "down"}},
@@ -5725,17 +5830,17 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    7,
 		DefaultID: 7,
 	},
-	912: { // minecraft:polished_andesite_slab
-		BaseID:    19839,
-		DefaultID: 19842,
+	922: { // minecraft:polished_andesite_slab
+		BaseID:    20668,
+		DefaultID: 20671,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	899: { // minecraft:polished_andesite_stairs
-		BaseID:    19613,
-		DefaultID: 19624,
+	909: { // minecraft:polished_andesite_stairs
+		BaseID:    20442,
+		DefaultID: 20453,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -5743,28 +5848,28 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	338: { // minecraft:polished_basalt
-		BaseID:    8673,
-		DefaultID: 8674,
+	342: { // minecraft:polished_basalt
+		BaseID:    9086,
+		DefaultID: 9087,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	1018: { // minecraft:polished_blackstone
-		BaseID:    25599,
-		DefaultID: 25599,
+	1028: { // minecraft:polished_blackstone
+		BaseID:    26428,
+		DefaultID: 26428,
 	},
-	1022: { // minecraft:polished_blackstone_brick_slab
-		BaseID:    25603,
-		DefaultID: 25606,
+	1032: { // minecraft:polished_blackstone_brick_slab
+		BaseID:    26432,
+		DefaultID: 26435,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1023: { // minecraft:polished_blackstone_brick_stairs
-		BaseID:    25609,
-		DefaultID: 25620,
+	1033: { // minecraft:polished_blackstone_brick_stairs
+		BaseID:    26438,
+		DefaultID: 26449,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -5772,9 +5877,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1024: { // minecraft:polished_blackstone_brick_wall
-		BaseID:    25689,
-		DefaultID: 25692,
+	1034: { // minecraft:polished_blackstone_brick_wall
+		BaseID:    26518,
+		DefaultID: 26521,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -5784,37 +5889,37 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	1019: { // minecraft:polished_blackstone_bricks
-		BaseID:    25600,
-		DefaultID: 25600,
+	1029: { // minecraft:polished_blackstone_bricks
+		BaseID:    26429,
+		DefaultID: 26429,
 	},
-	1029: { // minecraft:polished_blackstone_button
-		BaseID:    26102,
-		DefaultID: 26111,
+	1039: { // minecraft:polished_blackstone_button
+		BaseID:    26931,
+		DefaultID: 26940,
 		Properties: []Property{
 			{"face", PropertyEnum, []string{"floor", "wall", "ceiling"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1028: { // minecraft:polished_blackstone_pressure_plate
-		BaseID:    26100,
-		DefaultID: 26101,
+	1038: { // minecraft:polished_blackstone_pressure_plate
+		BaseID:    26929,
+		DefaultID: 26930,
 		Properties: []Property{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1027: { // minecraft:polished_blackstone_slab
-		BaseID:    26094,
-		DefaultID: 26097,
+	1037: { // minecraft:polished_blackstone_slab
+		BaseID:    26923,
+		DefaultID: 26926,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1026: { // minecraft:polished_blackstone_stairs
-		BaseID:    26014,
-		DefaultID: 26025,
+	1036: { // minecraft:polished_blackstone_stairs
+		BaseID:    26843,
+		DefaultID: 26854,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -5822,9 +5927,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1030: { // minecraft:polished_blackstone_wall
-		BaseID:    26126,
-		DefaultID: 26129,
+	1040: { // minecraft:polished_blackstone_wall
+		BaseID:    26955,
+		DefaultID: 26958,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -5834,21 +5939,21 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	1106: { // minecraft:polished_cinnabar
-		BaseID:    29694,
-		DefaultID: 29694,
+	1131: { // minecraft:polished_calcite
+		BaseID:    31772,
+		DefaultID: 31772,
 	},
-	1107: { // minecraft:polished_cinnabar_slab
-		BaseID:    29695,
-		DefaultID: 29698,
+	1136: { // minecraft:polished_calcite_brick_slab
+		BaseID:    32184,
+		DefaultID: 32187,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1108: { // minecraft:polished_cinnabar_stairs
-		BaseID:    29701,
-		DefaultID: 29712,
+	1137: { // minecraft:polished_calcite_brick_stairs
+		BaseID:    32190,
+		DefaultID: 32201,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -5856,9 +5961,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1109: { // minecraft:polished_cinnabar_wall
-		BaseID:    29781,
-		DefaultID: 29784,
+	1138: { // minecraft:polished_calcite_brick_wall
+		BaseID:    32270,
+		DefaultID: 32273,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -5868,21 +5973,21 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	1246: { // minecraft:polished_deepslate
-		BaseID:    34187,
-		DefaultID: 34187,
+	1135: { // minecraft:polished_calcite_bricks
+		BaseID:    32183,
+		DefaultID: 32183,
 	},
-	1248: { // minecraft:polished_deepslate_slab
-		BaseID:    34268,
-		DefaultID: 34271,
+	1132: { // minecraft:polished_calcite_slab
+		BaseID:    31773,
+		DefaultID: 31776,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1247: { // minecraft:polished_deepslate_stairs
-		BaseID:    34188,
-		DefaultID: 34199,
+	1133: { // minecraft:polished_calcite_stairs
+		BaseID:    31779,
+		DefaultID: 31790,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -5890,9 +5995,77 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1249: { // minecraft:polished_deepslate_wall
-		BaseID:    34274,
-		DefaultID: 34277,
+	1134: { // minecraft:polished_calcite_wall
+		BaseID:    31859,
+		DefaultID: 31862,
+		Properties: []Property{
+			{"east", PropertyEnum, []string{"none", "low", "tall"}},
+			{"north", PropertyEnum, []string{"none", "low", "tall"}},
+			{"south", PropertyEnum, []string{"none", "low", "tall"}},
+			{"up", PropertyBool, []string{"true", "false"}},
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+			{"west", PropertyEnum, []string{"none", "low", "tall"}},
+		},
+	},
+	1117: { // minecraft:polished_cinnabar
+		BaseID:    30535,
+		DefaultID: 30535,
+	},
+	1118: { // minecraft:polished_cinnabar_slab
+		BaseID:    30536,
+		DefaultID: 30539,
+		Properties: []Property{
+			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+		},
+	},
+	1119: { // minecraft:polished_cinnabar_stairs
+		BaseID:    30542,
+		DefaultID: 30553,
+		Properties: []Property{
+			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
+			{"half", PropertyEnum, []string{"top", "bottom"}},
+			{"shape", PropertyEnum, []string{"straight", "inner_left", "inner_right", "outer_left", "outer_right"}},
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+		},
+	},
+	1120: { // minecraft:polished_cinnabar_wall
+		BaseID:    30622,
+		DefaultID: 30625,
+		Properties: []Property{
+			{"east", PropertyEnum, []string{"none", "low", "tall"}},
+			{"north", PropertyEnum, []string{"none", "low", "tall"}},
+			{"south", PropertyEnum, []string{"none", "low", "tall"}},
+			{"up", PropertyBool, []string{"true", "false"}},
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+			{"west", PropertyEnum, []string{"none", "low", "tall"}},
+		},
+	},
+	1271: { // minecraft:polished_deepslate
+		BaseID:    36304,
+		DefaultID: 36304,
+	},
+	1273: { // minecraft:polished_deepslate_slab
+		BaseID:    36385,
+		DefaultID: 36388,
+		Properties: []Property{
+			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+		},
+	},
+	1272: { // minecraft:polished_deepslate_stairs
+		BaseID:    36305,
+		DefaultID: 36316,
+		Properties: []Property{
+			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
+			{"half", PropertyEnum, []string{"top", "bottom"}},
+			{"shape", PropertyEnum, []string{"straight", "inner_left", "inner_right", "outer_left", "outer_right"}},
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+		},
+	},
+	1274: { // minecraft:polished_deepslate_wall
+		BaseID:    36391,
+		DefaultID: 36394,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -5906,17 +6079,17 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    5,
 		DefaultID: 5,
 	},
-	904: { // minecraft:polished_diorite_slab
-		BaseID:    19791,
-		DefaultID: 19794,
+	914: { // minecraft:polished_diorite_slab
+		BaseID:    20620,
+		DefaultID: 20623,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	890: { // minecraft:polished_diorite_stairs
-		BaseID:    18893,
-		DefaultID: 18904,
+	900: { // minecraft:polished_diorite_stairs
+		BaseID:    19722,
+		DefaultID: 19733,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -5928,17 +6101,17 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    3,
 		DefaultID: 3,
 	},
-	901: { // minecraft:polished_granite_slab
-		BaseID:    19773,
-		DefaultID: 19776,
+	911: { // minecraft:polished_granite_slab
+		BaseID:    20602,
+		DefaultID: 20605,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	887: { // minecraft:polished_granite_stairs
-		BaseID:    18653,
-		DefaultID: 18664,
+	897: { // minecraft:polished_granite_stairs
+		BaseID:    19482,
+		DefaultID: 19493,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -5946,21 +6119,21 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1093: { // minecraft:polished_sulfur
-		BaseID:    28460,
-		DefaultID: 28460,
+	1104: { // minecraft:polished_sulfur
+		BaseID:    29301,
+		DefaultID: 29301,
 	},
-	1094: { // minecraft:polished_sulfur_slab
-		BaseID:    28461,
-		DefaultID: 28464,
+	1105: { // minecraft:polished_sulfur_slab
+		BaseID:    29302,
+		DefaultID: 29305,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1095: { // minecraft:polished_sulfur_stairs
-		BaseID:    28467,
-		DefaultID: 28478,
+	1106: { // minecraft:polished_sulfur_stairs
+		BaseID:    29308,
+		DefaultID: 29319,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -5968,9 +6141,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1096: { // minecraft:polished_sulfur_wall
-		BaseID:    28547,
-		DefaultID: 28550,
+	1107: { // minecraft:polished_sulfur_wall
+		BaseID:    29388,
+		DefaultID: 29391,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -5980,21 +6153,21 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	1078: { // minecraft:polished_tuff
-		BaseID:    27220,
-		DefaultID: 27220,
+	1089: { // minecraft:polished_tuff
+		BaseID:    28061,
+		DefaultID: 28061,
 	},
-	1079: { // minecraft:polished_tuff_slab
-		BaseID:    27221,
-		DefaultID: 27224,
+	1090: { // minecraft:polished_tuff_slab
+		BaseID:    28062,
+		DefaultID: 28065,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1080: { // minecraft:polished_tuff_stairs
-		BaseID:    27227,
-		DefaultID: 27238,
+	1091: { // minecraft:polished_tuff_stairs
+		BaseID:    28068,
+		DefaultID: 28079,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -6002,9 +6175,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1081: { // minecraft:polished_tuff_wall
-		BaseID:    27307,
-		DefaultID: 27310,
+	1092: { // minecraft:polished_tuff_wall
+		BaseID:    28148,
+		DefaultID: 28151,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -6014,18 +6187,18 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	504: { // minecraft:poplar_button
-		BaseID:    12634,
-		DefaultID: 12643,
+	508: { // minecraft:poplar_button
+		BaseID:    13047,
+		DefaultID: 13056,
 		Properties: []Property{
 			{"face", PropertyEnum, []string{"floor", "wall", "ceiling"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	710: { // minecraft:poplar_door
-		BaseID:    16483,
-		DefaultID: 16494,
+	719: { // minecraft:poplar_door
+		BaseID:    17308,
+		DefaultID: 17319,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"upper", "lower"}},
@@ -6034,9 +6207,9 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	700: { // minecraft:poplar_fence
-		BaseID:    15907,
-		DefaultID: 15938,
+	709: { // minecraft:poplar_fence
+		BaseID:    16732,
+		DefaultID: 16763,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -6045,9 +6218,9 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	690: { // minecraft:poplar_fence_gate
-		BaseID:    15587,
-		DefaultID: 15594,
+	699: { // minecraft:poplar_fence_gate
+		BaseID:    16412,
+		DefaultID: 16419,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"in_wall", PropertyBool, []string{"true", "false"}},
@@ -6107,17 +6280,17 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	662: { // minecraft:poplar_slab
-		BaseID:    15231,
-		DefaultID: 15234,
+	671: { // minecraft:poplar_slab
+		BaseID:    16056,
+		DefaultID: 16059,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	574: { // minecraft:poplar_stairs
-		BaseID:    14139,
-		DefaultID: 14150,
+	578: { // minecraft:poplar_stairs
+		BaseID:    14552,
+		DefaultID: 14563,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -6125,9 +6298,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	374: { // minecraft:poplar_trapdoor
-		BaseID:    9360,
-		DefaultID: 9375,
+	378: { // minecraft:poplar_trapdoor
+		BaseID:    9773,
+		DefaultID: 9788,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -6163,183 +6336,183 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    3816,
 		DefaultID: 3816,
 	},
-	494: { // minecraft:potatoes
-		BaseID:    12410,
-		DefaultID: 12410,
+	498: { // minecraft:potatoes
+		BaseID:    12823,
+		DefaultID: 12823,
 		Properties: []Property{
 			{"age", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7"}},
 		},
 	},
-	1089: { // minecraft:potent_sulfur
-		BaseID:    28045,
-		DefaultID: 28045,
+	1100: { // minecraft:potent_sulfur
+		BaseID:    28886,
+		DefaultID: 28886,
 		Properties: []Property{
 			{"potent_sulfur_state", PropertyEnum, []string{"dry", "wet", "dormant", "erupting", "continuous"}},
 		},
 	},
-	468: { // minecraft:potted_acacia_sapling
-		BaseID:    12377,
-		DefaultID: 12377,
+	472: { // minecraft:potted_acacia_sapling
+		BaseID:    12790,
+		DefaultID: 12790,
 	},
-	479: { // minecraft:potted_allium
-		BaseID:    12388,
-		DefaultID: 12388,
+	483: { // minecraft:potted_allium
+		BaseID:    12801,
+		DefaultID: 12801,
 	},
-	1266: { // minecraft:potted_azalea_bush
-		BaseID:    35430,
-		DefaultID: 35430,
+	1291: { // minecraft:potted_azalea_bush
+		BaseID:    37547,
+		DefaultID: 37547,
 	},
-	480: { // minecraft:potted_azure_bluet
-		BaseID:    12389,
-		DefaultID: 12389,
+	484: { // minecraft:potted_azure_bluet
+		BaseID:    12802,
+		DefaultID: 12802,
 	},
-	883: { // minecraft:potted_bamboo
-		BaseID:    18648,
-		DefaultID: 18648,
+	893: { // minecraft:potted_bamboo
+		BaseID:    19477,
+		DefaultID: 19477,
 	},
-	466: { // minecraft:potted_birch_sapling
-		BaseID:    12375,
-		DefaultID: 12375,
+	470: { // minecraft:potted_birch_sapling
+		BaseID:    12788,
+		DefaultID: 12788,
 	},
-	478: { // minecraft:potted_blue_orchid
-		BaseID:    12387,
-		DefaultID: 12387,
+	482: { // minecraft:potted_blue_orchid
+		BaseID:    12800,
+		DefaultID: 12800,
 	},
-	490: { // minecraft:potted_brown_mushroom
-		BaseID:    12399,
-		DefaultID: 12399,
+	494: { // minecraft:potted_brown_mushroom
+		BaseID:    12812,
+		DefaultID: 12812,
 	},
-	492: { // minecraft:potted_cactus
-		BaseID:    12401,
-		DefaultID: 12401,
+	496: { // minecraft:potted_cactus
+		BaseID:    12814,
+		DefaultID: 12814,
 	},
-	469: { // minecraft:potted_cherry_sapling
-		BaseID:    12378,
-		DefaultID: 12378,
+	473: { // minecraft:potted_cherry_sapling
+		BaseID:    12791,
+		DefaultID: 12791,
 	},
-	1284: { // minecraft:potted_closed_eyeblossom
-		BaseID:    35721,
-		DefaultID: 35721,
+	1309: { // minecraft:potted_closed_eyeblossom
+		BaseID:    37838,
+		DefaultID: 37838,
 	},
-	486: { // minecraft:potted_cornflower
-		BaseID:    12395,
-		DefaultID: 12395,
+	490: { // minecraft:potted_cornflower
+		BaseID:    12808,
+		DefaultID: 12808,
 	},
-	1009: { // minecraft:potted_crimson_fungus
-		BaseID:    25183,
-		DefaultID: 25183,
+	1019: { // minecraft:potted_crimson_fungus
+		BaseID:    26012,
+		DefaultID: 26012,
 	},
-	1011: { // minecraft:potted_crimson_roots
-		BaseID:    25185,
-		DefaultID: 25185,
+	1021: { // minecraft:potted_crimson_roots
+		BaseID:    26014,
+		DefaultID: 26014,
 	},
-	475: { // minecraft:potted_dandelion
-		BaseID:    12384,
-		DefaultID: 12384,
+	479: { // minecraft:potted_dandelion
+		BaseID:    12797,
+		DefaultID: 12797,
 	},
-	470: { // minecraft:potted_dark_oak_sapling
-		BaseID:    12379,
-		DefaultID: 12379,
+	474: { // minecraft:potted_dark_oak_sapling
+		BaseID:    12792,
+		DefaultID: 12792,
 	},
-	491: { // minecraft:potted_dead_bush
-		BaseID:    12400,
-		DefaultID: 12400,
+	495: { // minecraft:potted_dead_bush
+		BaseID:    12813,
+		DefaultID: 12813,
 	},
-	474: { // minecraft:potted_fern
-		BaseID:    12383,
-		DefaultID: 12383,
+	478: { // minecraft:potted_fern
+		BaseID:    12796,
+		DefaultID: 12796,
 	},
-	1267: { // minecraft:potted_flowering_azalea_bush
-		BaseID:    35431,
-		DefaultID: 35431,
+	1292: { // minecraft:potted_flowering_azalea_bush
+		BaseID:    37548,
+		DefaultID: 37548,
 	},
-	476: { // minecraft:potted_golden_dandelion
-		BaseID:    12385,
-		DefaultID: 12385,
+	480: { // minecraft:potted_golden_dandelion
+		BaseID:    12798,
+		DefaultID: 12798,
 	},
-	467: { // minecraft:potted_jungle_sapling
-		BaseID:    12376,
-		DefaultID: 12376,
+	471: { // minecraft:potted_jungle_sapling
+		BaseID:    12789,
+		DefaultID: 12789,
 	},
-	487: { // minecraft:potted_lily_of_the_valley
-		BaseID:    12396,
-		DefaultID: 12396,
+	491: { // minecraft:potted_lily_of_the_valley
+		BaseID:    12809,
+		DefaultID: 12809,
 	},
-	473: { // minecraft:potted_mangrove_propagule
-		BaseID:    12382,
-		DefaultID: 12382,
+	477: { // minecraft:potted_mangrove_propagule
+		BaseID:    12795,
+		DefaultID: 12795,
 	},
-	464: { // minecraft:potted_oak_sapling
-		BaseID:    12373,
-		DefaultID: 12373,
+	468: { // minecraft:potted_oak_sapling
+		BaseID:    12786,
+		DefaultID: 12786,
 	},
-	1283: { // minecraft:potted_open_eyeblossom
-		BaseID:    35720,
-		DefaultID: 35720,
+	1308: { // minecraft:potted_open_eyeblossom
+		BaseID:    37837,
+		DefaultID: 37837,
 	},
-	482: { // minecraft:potted_orange_tulip
-		BaseID:    12391,
-		DefaultID: 12391,
+	486: { // minecraft:potted_orange_tulip
+		BaseID:    12804,
+		DefaultID: 12804,
 	},
-	485: { // minecraft:potted_oxeye_daisy
-		BaseID:    12394,
-		DefaultID: 12394,
+	489: { // minecraft:potted_oxeye_daisy
+		BaseID:    12807,
+		DefaultID: 12807,
 	},
-	471: { // minecraft:potted_pale_oak_sapling
-		BaseID:    12380,
-		DefaultID: 12380,
+	475: { // minecraft:potted_pale_oak_sapling
+		BaseID:    12793,
+		DefaultID: 12793,
 	},
-	484: { // minecraft:potted_pink_tulip
-		BaseID:    12393,
-		DefaultID: 12393,
+	488: { // minecraft:potted_pink_tulip
+		BaseID:    12806,
+		DefaultID: 12806,
 	},
-	472: { // minecraft:potted_poplar_sapling
-		BaseID:    12381,
-		DefaultID: 12381,
+	476: { // minecraft:potted_poplar_sapling
+		BaseID:    12794,
+		DefaultID: 12794,
 	},
-	477: { // minecraft:potted_poppy
-		BaseID:    12386,
-		DefaultID: 12386,
+	481: { // minecraft:potted_poppy
+		BaseID:    12799,
+		DefaultID: 12799,
 	},
-	489: { // minecraft:potted_red_mushroom
-		BaseID:    12398,
-		DefaultID: 12398,
+	493: { // minecraft:potted_red_mushroom
+		BaseID:    12811,
+		DefaultID: 12811,
 	},
-	481: { // minecraft:potted_red_tulip
-		BaseID:    12390,
-		DefaultID: 12390,
+	485: { // minecraft:potted_red_tulip
+		BaseID:    12803,
+		DefaultID: 12803,
 	},
-	465: { // minecraft:potted_spruce_sapling
-		BaseID:    12374,
-		DefaultID: 12374,
+	469: { // minecraft:potted_spruce_sapling
+		BaseID:    12787,
+		DefaultID: 12787,
 	},
-	463: { // minecraft:potted_torchflower
-		BaseID:    12372,
-		DefaultID: 12372,
+	467: { // minecraft:potted_torchflower
+		BaseID:    12785,
+		DefaultID: 12785,
 	},
-	1010: { // minecraft:potted_warped_fungus
-		BaseID:    25184,
-		DefaultID: 25184,
+	1020: { // minecraft:potted_warped_fungus
+		BaseID:    26013,
+		DefaultID: 26013,
 	},
-	1012: { // minecraft:potted_warped_roots
-		BaseID:    25186,
-		DefaultID: 25186,
+	1022: { // minecraft:potted_warped_roots
+		BaseID:    26015,
+		DefaultID: 26015,
 	},
-	483: { // minecraft:potted_white_tulip
-		BaseID:    12392,
-		DefaultID: 12392,
+	487: { // minecraft:potted_white_tulip
+		BaseID:    12805,
+		DefaultID: 12805,
 	},
-	488: { // minecraft:potted_wither_rose
-		BaseID:    12397,
-		DefaultID: 12397,
+	492: { // minecraft:potted_wither_rose
+		BaseID:    12810,
+		DefaultID: 12810,
 	},
-	1117: { // minecraft:powder_snow
-		BaseID:    30519,
-		DefaultID: 30519,
+	1140: { // minecraft:powder_snow
+		BaseID:    32595,
+		DefaultID: 32595,
 	},
-	440: { // minecraft:powder_snow_cauldron
-		BaseID:    11199,
-		DefaultID: 11199,
+	444: { // minecraft:powder_snow_cauldron
+		BaseID:    11612,
+		DefaultID: 11612,
 		Properties: []Property{
 			{"level", PropertyInt, []string{"1", "2", "3"}},
 		},
@@ -6353,21 +6526,21 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	581: { // minecraft:prismarine
-		BaseID:    14478,
-		DefaultID: 14478,
+	585: { // minecraft:prismarine
+		BaseID:    14891,
+		DefaultID: 14891,
 	},
-	588: { // minecraft:prismarine_brick_slab
-		BaseID:    14727,
-		DefaultID: 14730,
+	592: { // minecraft:prismarine_brick_slab
+		BaseID:    15140,
+		DefaultID: 15143,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	585: { // minecraft:prismarine_brick_stairs
-		BaseID:    14561,
-		DefaultID: 14572,
+	589: { // minecraft:prismarine_brick_stairs
+		BaseID:    14974,
+		DefaultID: 14985,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -6375,21 +6548,21 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	582: { // minecraft:prismarine_bricks
-		BaseID:    14479,
-		DefaultID: 14479,
+	586: { // minecraft:prismarine_bricks
+		BaseID:    14892,
+		DefaultID: 14892,
 	},
-	587: { // minecraft:prismarine_slab
-		BaseID:    14721,
-		DefaultID: 14724,
+	591: { // minecraft:prismarine_slab
+		BaseID:    15134,
+		DefaultID: 15137,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	584: { // minecraft:prismarine_stairs
-		BaseID:    14481,
-		DefaultID: 14492,
+	588: { // minecraft:prismarine_stairs
+		BaseID:    14894,
+		DefaultID: 14905,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -6397,9 +6570,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	915: { // minecraft:prismarine_wall
-		BaseID:    20175,
-		DefaultID: 20178,
+	925: { // minecraft:prismarine_wall
+		BaseID:    21004,
+		DefaultID: 21007,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -6409,20 +6582,20 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	410: { // minecraft:pumpkin
-		BaseID:    10066,
-		DefaultID: 10066,
+	414: { // minecraft:pumpkin
+		BaseID:    10479,
+		DefaultID: 10479,
 	},
-	414: { // minecraft:pumpkin_stem
-		BaseID:    10076,
-		DefaultID: 10076,
+	418: { // minecraft:pumpkin_stem
+		BaseID:    10489,
+		DefaultID: 10489,
 		Properties: []Property{
 			{"age", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7"}},
 		},
 	},
-	627: { // minecraft:purple_banner
-		BaseID:    14934,
-		DefaultID: 14942,
+	636: { // minecraft:purple_banner
+		BaseID:    15759,
+		DefaultID: 15767,
 		Properties: []Property{
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
@@ -6436,45 +6609,45 @@ var blockStates = map[int32]*blockStateData{
 			{"part", PropertyEnum, []string{"head", "foot"}},
 		},
 	},
-	1045: { // minecraft:purple_candle
-		BaseID:    26629,
-		DefaultID: 26632,
+	1055: { // minecraft:purple_candle
+		BaseID:    27458,
+		DefaultID: 27461,
 		Properties: []Property{
 			{"candles", PropertyInt, []string{"1", "2", "3", "4"}},
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1062: { // minecraft:purple_candle_cake
-		BaseID:    26747,
-		DefaultID: 26748,
+	1072: { // minecraft:purple_candle_cake
+		BaseID:    27576,
+		DefaultID: 27577,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	602: { // minecraft:purple_carpet
-		BaseID:    14753,
-		DefaultID: 14753,
+	606: { // minecraft:purple_carpet
+		BaseID:    15166,
+		DefaultID: 15166,
 	},
-	778: { // minecraft:purple_concrete
-		BaseID:    17021,
-		DefaultID: 17021,
+	788: { // minecraft:purple_concrete
+		BaseID:    17850,
+		DefaultID: 17850,
 	},
-	826: { // minecraft:purple_concrete_powder
-		BaseID:    18413,
-		DefaultID: 18413,
+	836: { // minecraft:purple_concrete_powder
+		BaseID:    19242,
+		DefaultID: 19242,
 	},
-	810: { // minecraft:purple_concrete_slab
-		BaseID:    18367,
-		DefaultID: 18370,
+	820: { // minecraft:purple_concrete_slab
+		BaseID:    19196,
+		DefaultID: 19199,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	794: { // minecraft:purple_concrete_stairs
-		BaseID:    17827,
-		DefaultID: 17838,
+	804: { // minecraft:purple_concrete_stairs
+		BaseID:    18656,
+		DefaultID: 18667,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -6482,27 +6655,27 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	762: { // minecraft:purple_glazed_terracotta
-		BaseID:    16987,
-		DefaultID: 16987,
+	772: { // minecraft:purple_glazed_terracotta
+		BaseID:    17816,
+		DefaultID: 17816,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
 	},
-	746: { // minecraft:purple_shulker_box
-		BaseID:    16911,
-		DefaultID: 16915,
+	756: { // minecraft:purple_shulker_box
+		BaseID:    17740,
+		DefaultID: 17744,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 		},
 	},
-	359: { // minecraft:purple_stained_glass
-		BaseID:    8778,
-		DefaultID: 8778,
+	363: { // minecraft:purple_stained_glass
+		BaseID:    9191,
+		DefaultID: 9191,
 	},
-	563: { // minecraft:purple_stained_glass_pane
-		BaseID:    13547,
-		DefaultID: 13578,
+	567: { // minecraft:purple_stained_glass_pane
+		BaseID:    13960,
+		DefaultID: 13991,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -6511,13 +6684,13 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	547: { // minecraft:purple_terracotta
-		BaseID:    13221,
-		DefaultID: 13221,
+	551: { // minecraft:purple_terracotta
+		BaseID:    13634,
+		DefaultID: 13634,
 	},
-	643: { // minecraft:purple_wall_banner
-		BaseID:    15070,
-		DefaultID: 15070,
+	652: { // minecraft:purple_wall_banner
+		BaseID:    15895,
+		DefaultID: 15895,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -6544,28 +6717,28 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	715: { // minecraft:purpur_block
-		BaseID:    16687,
-		DefaultID: 16687,
+	724: { // minecraft:purpur_block
+		BaseID:    17512,
+		DefaultID: 17512,
 	},
-	717: { // minecraft:purpur_pillar
-		BaseID:    16694,
-		DefaultID: 16695,
+	726: { // minecraft:purpur_pillar
+		BaseID:    17519,
+		DefaultID: 17520,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	716: { // minecraft:purpur_slab
-		BaseID:    16688,
-		DefaultID: 16691,
+	725: { // minecraft:purpur_slab
+		BaseID:    17513,
+		DefaultID: 17516,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	718: { // minecraft:purpur_stairs
-		BaseID:    16697,
-		DefaultID: 16708,
+	727: { // minecraft:purpur_stairs
+		BaseID:    17522,
+		DefaultID: 17533,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -6573,32 +6746,32 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	531: { // minecraft:quartz_block
-		BaseID:    13090,
-		DefaultID: 13090,
+	535: { // minecraft:quartz_block
+		BaseID:    13503,
+		DefaultID: 13503,
 	},
-	1033: { // minecraft:quartz_bricks
-		BaseID:    26452,
-		DefaultID: 26452,
+	1043: { // minecraft:quartz_bricks
+		BaseID:    27281,
+		DefaultID: 27281,
 	},
-	533: { // minecraft:quartz_pillar
-		BaseID:    13092,
-		DefaultID: 13093,
+	537: { // minecraft:quartz_pillar
+		BaseID:    13505,
+		DefaultID: 13506,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	674: { // minecraft:quartz_slab
-		BaseID:    15303,
-		DefaultID: 15306,
+	683: { // minecraft:quartz_slab
+		BaseID:    16128,
+		DefaultID: 16131,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	534: { // minecraft:quartz_stairs
-		BaseID:    13095,
-		DefaultID: 13106,
+	538: { // minecraft:quartz_stairs
+		BaseID:    13508,
+		DefaultID: 13519,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -6614,21 +6787,21 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1264: { // minecraft:raw_copper_block
-		BaseID:    35428,
-		DefaultID: 35428,
+	1289: { // minecraft:raw_copper_block
+		BaseID:    37545,
+		DefaultID: 37545,
 	},
-	1265: { // minecraft:raw_gold_block
-		BaseID:    35429,
-		DefaultID: 35429,
+	1290: { // minecraft:raw_gold_block
+		BaseID:    37546,
+		DefaultID: 37546,
 	},
-	1263: { // minecraft:raw_iron_block
-		BaseID:    35427,
-		DefaultID: 35427,
+	1288: { // minecraft:raw_iron_block
+		BaseID:    37544,
+		DefaultID: 37544,
 	},
-	631: { // minecraft:red_banner
-		BaseID:    14998,
-		DefaultID: 15006,
+	640: { // minecraft:red_banner
+		BaseID:    15823,
+		DefaultID: 15831,
 		Properties: []Property{
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
@@ -6642,45 +6815,45 @@ var blockStates = map[int32]*blockStateData{
 			{"part", PropertyEnum, []string{"head", "foot"}},
 		},
 	},
-	1049: { // minecraft:red_candle
-		BaseID:    26693,
-		DefaultID: 26696,
+	1059: { // minecraft:red_candle
+		BaseID:    27522,
+		DefaultID: 27525,
 		Properties: []Property{
 			{"candles", PropertyInt, []string{"1", "2", "3", "4"}},
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1066: { // minecraft:red_candle_cake
-		BaseID:    26755,
-		DefaultID: 26756,
+	1076: { // minecraft:red_candle_cake
+		BaseID:    27584,
+		DefaultID: 27585,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	606: { // minecraft:red_carpet
-		BaseID:    14757,
-		DefaultID: 14757,
+	610: { // minecraft:red_carpet
+		BaseID:    15170,
+		DefaultID: 15170,
 	},
-	782: { // minecraft:red_concrete
-		BaseID:    17025,
-		DefaultID: 17025,
+	792: { // minecraft:red_concrete
+		BaseID:    17854,
+		DefaultID: 17854,
 	},
-	830: { // minecraft:red_concrete_powder
-		BaseID:    18417,
-		DefaultID: 18417,
+	840: { // minecraft:red_concrete_powder
+		BaseID:    19246,
+		DefaultID: 19246,
 	},
-	814: { // minecraft:red_concrete_slab
-		BaseID:    18391,
-		DefaultID: 18394,
+	824: { // minecraft:red_concrete_slab
+		BaseID:    19220,
+		DefaultID: 19223,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	798: { // minecraft:red_concrete_stairs
-		BaseID:    18147,
-		DefaultID: 18158,
+	808: { // minecraft:red_concrete_stairs
+		BaseID:    18976,
+		DefaultID: 18987,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -6688,9 +6861,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	766: { // minecraft:red_glazed_terracotta
-		BaseID:    17003,
-		DefaultID: 17003,
+	776: { // minecraft:red_glazed_terracotta
+		BaseID:    17832,
+		DefaultID: 17832,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -6699,9 +6872,9 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    3829,
 		DefaultID: 3829,
 	},
-	389: { // minecraft:red_mushroom_block
-		BaseID:    9564,
-		DefaultID: 9564,
+	393: { // minecraft:red_mushroom_block
+		BaseID:    9977,
+		DefaultID: 9977,
 		Properties: []Property{
 			{"down", PropertyBool, []string{"true", "false"}},
 			{"east", PropertyBool, []string{"true", "false"}},
@@ -6711,17 +6884,17 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	911: { // minecraft:red_nether_brick_slab
-		BaseID:    19833,
-		DefaultID: 19836,
+	921: { // minecraft:red_nether_brick_slab
+		BaseID:    20662,
+		DefaultID: 20665,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	898: { // minecraft:red_nether_brick_stairs
-		BaseID:    19533,
-		DefaultID: 19544,
+	908: { // minecraft:red_nether_brick_stairs
+		BaseID:    20362,
+		DefaultID: 20373,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -6729,9 +6902,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	923: { // minecraft:red_nether_brick_wall
-		BaseID:    22767,
-		DefaultID: 22770,
+	933: { // minecraft:red_nether_brick_wall
+		BaseID:    23596,
+		DefaultID: 23599,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -6741,9 +6914,9 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	731: { // minecraft:red_nether_bricks
-		BaseID:    16828,
-		DefaultID: 16828,
+	741: { // minecraft:red_nether_bricks
+		BaseID:    17657,
+		DefaultID: 17657,
 	},
 	103: { // minecraft:red_poplar_leaves
 		BaseID:    519,
@@ -6758,21 +6931,21 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    126,
 		DefaultID: 126,
 	},
-	649: { // minecraft:red_sandstone
-		BaseID:    15094,
-		DefaultID: 15094,
+	658: { // minecraft:red_sandstone
+		BaseID:    15919,
+		DefaultID: 15919,
 	},
-	675: { // minecraft:red_sandstone_slab
-		BaseID:    15309,
-		DefaultID: 15312,
+	684: { // minecraft:red_sandstone_slab
+		BaseID:    16134,
+		DefaultID: 16137,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	652: { // minecraft:red_sandstone_stairs
-		BaseID:    15097,
-		DefaultID: 15108,
+	661: { // minecraft:red_sandstone_stairs
+		BaseID:    15922,
+		DefaultID: 15933,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -6780,9 +6953,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	916: { // minecraft:red_sandstone_wall
-		BaseID:    20499,
-		DefaultID: 20502,
+	926: { // minecraft:red_sandstone_wall
+		BaseID:    21328,
+		DefaultID: 21331,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -6796,20 +6969,20 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    2367,
 		DefaultID: 2367,
 	},
-	750: { // minecraft:red_shulker_box
-		BaseID:    16935,
-		DefaultID: 16939,
+	760: { // minecraft:red_shulker_box
+		BaseID:    17764,
+		DefaultID: 17768,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 		},
 	},
-	363: { // minecraft:red_stained_glass
-		BaseID:    8782,
-		DefaultID: 8782,
+	367: { // minecraft:red_stained_glass
+		BaseID:    9195,
+		DefaultID: 9195,
 	},
-	567: { // minecraft:red_stained_glass_pane
-		BaseID:    13675,
-		DefaultID: 13706,
+	571: { // minecraft:red_stained_glass_pane
+		BaseID:    14088,
+		DefaultID: 14119,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -6818,17 +6991,17 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	551: { // minecraft:red_terracotta
-		BaseID:    13225,
-		DefaultID: 13225,
+	555: { // minecraft:red_terracotta
+		BaseID:    13638,
+		DefaultID: 13638,
 	},
 	207: { // minecraft:red_tulip
 		BaseID:    3820,
 		DefaultID: 3820,
 	},
-	647: { // minecraft:red_wall_banner
-		BaseID:    15086,
-		DefaultID: 15086,
+	656: { // minecraft:red_wall_banner
+		BaseID:    15911,
+		DefaultID: 15911,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -6855,13 +7028,13 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	528: { // minecraft:redstone_block
-		BaseID:    13078,
-		DefaultID: 13078,
+	532: { // minecraft:redstone_block
+		BaseID:    13491,
+		DefaultID: 13491,
 	},
-	445: { // minecraft:redstone_lamp
-		BaseID:    11213,
-		DefaultID: 11214,
+	449: { // minecraft:redstone_lamp
+		BaseID:    11626,
+		DefaultID: 11627,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 		},
@@ -6899,13 +7072,13 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"up", "side", "none"}},
 		},
 	},
-	1272: { // minecraft:reinforced_deepslate
-		BaseID:    35442,
-		DefaultID: 35442,
+	1297: { // minecraft:reinforced_deepslate
+		BaseID:    37559,
+		DefaultID: 37559,
 	},
-	348: { // minecraft:repeater
-		BaseID:    8704,
-		DefaultID: 8707,
+	352: { // minecraft:repeater
+		BaseID:    9117,
+		DefaultID: 9120,
 		Properties: []Property{
 			{"delay", PropertyInt, []string{"1", "2", "3", "4"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
@@ -6913,29 +7086,29 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	726: { // minecraft:repeating_command_block
-		BaseID:    16798,
-		DefaultID: 16804,
+	735: { // minecraft:repeating_command_block
+		BaseID:    17623,
+		DefaultID: 17629,
 		Properties: []Property{
 			{"conditional", PropertyBool, []string{"true", "false"}},
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 		},
 	},
-	425: { // minecraft:resin_block
-		BaseID:    10655,
-		DefaultID: 10655,
+	429: { // minecraft:resin_block
+		BaseID:    11068,
+		DefaultID: 11068,
 	},
-	428: { // minecraft:resin_brick_slab
-		BaseID:    10737,
-		DefaultID: 10740,
+	432: { // minecraft:resin_brick_slab
+		BaseID:    11150,
+		DefaultID: 11153,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	427: { // minecraft:resin_brick_stairs
-		BaseID:    10657,
-		DefaultID: 10668,
+	431: { // minecraft:resin_brick_stairs
+		BaseID:    11070,
+		DefaultID: 11081,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -6943,9 +7116,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	429: { // minecraft:resin_brick_wall
-		BaseID:    10743,
-		DefaultID: 10746,
+	433: { // minecraft:resin_brick_wall
+		BaseID:    11156,
+		DefaultID: 11159,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -6955,13 +7128,13 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	426: { // minecraft:resin_bricks
-		BaseID:    10656,
-		DefaultID: 10656,
+	430: { // minecraft:resin_bricks
+		BaseID:    11069,
+		DefaultID: 11069,
 	},
-	418: { // minecraft:resin_clump
-		BaseID:    10252,
-		DefaultID: 10379,
+	422: { // minecraft:resin_clump
+		BaseID:    10665,
+		DefaultID: 10792,
 		Properties: []Property{
 			{"down", PropertyBool, []string{"true", "false"}},
 			{"east", PropertyBool, []string{"true", "false"}},
@@ -6972,20 +7145,20 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1008: { // minecraft:respawn_anchor
-		BaseID:    25178,
-		DefaultID: 25178,
+	1018: { // minecraft:respawn_anchor
+		BaseID:    26007,
+		DefaultID: 26007,
 		Properties: []Property{
 			{"charges", PropertyInt, []string{"0", "1", "2", "3", "4"}},
 		},
 	},
-	1239: { // minecraft:rooted_dirt
-		BaseID:    33771,
-		DefaultID: 33771,
+	1264: { // minecraft:rooted_dirt
+		BaseID:    35888,
+		DefaultID: 35888,
 	},
-	613: { // minecraft:rose_bush
-		BaseID:    14766,
-		DefaultID: 14767,
+	622: { // minecraft:rose_bush
+		BaseID:    15591,
+		DefaultID: 15592,
 		Properties: []Property{
 			{"half", PropertyEnum, []string{"upper", "lower"}},
 		},
@@ -6998,17 +7171,17 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    677,
 		DefaultID: 677,
 	},
-	666: { // minecraft:sandstone_slab
-		BaseID:    15255,
-		DefaultID: 15258,
+	675: { // minecraft:sandstone_slab
+		BaseID:    16080,
+		DefaultID: 16083,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	448: { // minecraft:sandstone_stairs
-		BaseID:    11235,
-		DefaultID: 11246,
+	452: { // minecraft:sandstone_stairs
+		BaseID:    11648,
+		DefaultID: 11659,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -7016,9 +7189,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	924: { // minecraft:sandstone_wall
-		BaseID:    23091,
-		DefaultID: 23094,
+	934: { // minecraft:sandstone_wall
+		BaseID:    23920,
+		DefaultID: 23923,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -7028,47 +7201,47 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	927: { // minecraft:scaffolding
-		BaseID:    24063,
-		DefaultID: 24094,
+	937: { // minecraft:scaffolding
+		BaseID:    24892,
+		DefaultID: 24923,
 		Properties: []Property{
 			{"bottom", PropertyBool, []string{"true", "false"}},
 			{"distance", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1120: { // minecraft:sculk
-		BaseID:    31000,
-		DefaultID: 31000,
+	1143: { // minecraft:sculk
+		BaseID:    33076,
+		DefaultID: 33076,
 	},
-	1122: { // minecraft:sculk_catalyst
-		BaseID:    31129,
-		DefaultID: 31130,
+	1145: { // minecraft:sculk_catalyst
+		BaseID:    33205,
+		DefaultID: 33206,
 		Properties: []Property{
 			{"bloom", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1118: { // minecraft:sculk_sensor
-		BaseID:    30520,
-		DefaultID: 30521,
+	1141: { // minecraft:sculk_sensor
+		BaseID:    32596,
+		DefaultID: 32597,
 		Properties: []Property{
 			{"power", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 			{"sculk_sensor_phase", PropertyEnum, []string{"inactive", "active", "cooldown"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1123: { // minecraft:sculk_shrieker
-		BaseID:    31131,
-		DefaultID: 31138,
+	1146: { // minecraft:sculk_shrieker
+		BaseID:    33207,
+		DefaultID: 33214,
 		Properties: []Property{
 			{"can_summon", PropertyBool, []string{"true", "false"}},
 			{"shrieking", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1121: { // minecraft:sculk_vein
-		BaseID:    31001,
-		DefaultID: 31128,
+	1144: { // minecraft:sculk_vein
+		BaseID:    33077,
+		DefaultID: 33204,
 		Properties: []Property{
 			{"down", PropertyBool, []string{"true", "false"}},
 			{"east", PropertyBool, []string{"true", "false"}},
@@ -7079,13 +7252,13 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	590: { // minecraft:sea_lantern
-		BaseID:    14739,
-		DefaultID: 14739,
+	594: { // minecraft:sea_lantern
+		BaseID:    15152,
+		DefaultID: 15152,
 	},
-	878: { // minecraft:sea_pickle
-		BaseID:    18624,
-		DefaultID: 18624,
+	888: { // minecraft:sea_pickle
+		BaseID:    19453,
+		DefaultID: 19453,
 		Properties: []Property{
 			{"pickles", PropertyInt, []string{"1", "2", "3", "4"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
@@ -7095,9 +7268,9 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    2370,
 		DefaultID: 2370,
 	},
-	447: { // minecraft:shelf_mushroom
-		BaseID:    11227,
-		DefaultID: 11227,
+	451: { // minecraft:shelf_mushroom
+		BaseID:    11640,
+		DefaultID: 11640,
 		Properties: []Property{
 			{"age", PropertyInt, []string{"0", "1"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
@@ -7111,85 +7284,85 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    2363,
 		DefaultID: 2363,
 	},
-	967: { // minecraft:shroomlight
-		BaseID:    24333,
-		DefaultID: 24333,
+	977: { // minecraft:shroomlight
+		BaseID:    25162,
+		DefaultID: 25162,
 	},
-	735: { // minecraft:shulker_box
-		BaseID:    16845,
-		DefaultID: 16849,
+	745: { // minecraft:shulker_box
+		BaseID:    17674,
+		DefaultID: 17678,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 		},
 	},
-	506: { // minecraft:skeleton_skull
-		BaseID:    12682,
-		DefaultID: 12698,
+	510: { // minecraft:skeleton_skull
+		BaseID:    13095,
+		DefaultID: 13111,
 		Properties: []Property{
 			{"powered", PropertyBool, []string{"true", "false"}},
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
 	},
-	507: { // minecraft:skeleton_wall_skull
-		BaseID:    12714,
-		DefaultID: 12715,
+	511: { // minecraft:skeleton_wall_skull
+		BaseID:    13127,
+		DefaultID: 13128,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	577: { // minecraft:slime_block
-		BaseID:    14379,
-		DefaultID: 14379,
+	581: { // minecraft:slime_block
+		BaseID:    14792,
+		DefaultID: 14792,
 	},
-	1073: { // minecraft:small_amethyst_bud
-		BaseID:    26797,
-		DefaultID: 26806,
+	1084: { // minecraft:small_amethyst_bud
+		BaseID:    27638,
+		DefaultID: 27647,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1237: { // minecraft:small_dripleaf
-		BaseID:    33753,
-		DefaultID: 33756,
+	1262: { // minecraft:small_dripleaf
+		BaseID:    35870,
+		DefaultID: 35873,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"upper", "lower"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	936: { // minecraft:smithing_table
-		BaseID:    24157,
-		DefaultID: 24157,
+	946: { // minecraft:smithing_table
+		BaseID:    24986,
+		DefaultID: 24986,
 	},
-	930: { // minecraft:smoker
-		BaseID:    24111,
-		DefaultID: 24112,
+	940: { // minecraft:smoker
+		BaseID:    24940,
+		DefaultID: 24941,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"lit", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1262: { // minecraft:smooth_basalt
-		BaseID:    35426,
-		DefaultID: 35426,
+	1287: { // minecraft:smooth_basalt
+		BaseID:    37543,
+		DefaultID: 37543,
 	},
-	680: { // minecraft:smooth_quartz
-		BaseID:    15329,
-		DefaultID: 15329,
+	689: { // minecraft:smooth_quartz
+		BaseID:    16154,
+		DefaultID: 16154,
 	},
-	908: { // minecraft:smooth_quartz_slab
-		BaseID:    19815,
-		DefaultID: 19818,
+	918: { // minecraft:smooth_quartz_slab
+		BaseID:    20644,
+		DefaultID: 20647,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	895: { // minecraft:smooth_quartz_stairs
-		BaseID:    19293,
-		DefaultID: 19304,
+	905: { // minecraft:smooth_quartz_stairs
+		BaseID:    20122,
+		DefaultID: 20133,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -7197,21 +7370,21 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	681: { // minecraft:smooth_red_sandstone
-		BaseID:    15330,
-		DefaultID: 15330,
+	690: { // minecraft:smooth_red_sandstone
+		BaseID:    16155,
+		DefaultID: 16155,
 	},
-	902: { // minecraft:smooth_red_sandstone_slab
-		BaseID:    19779,
-		DefaultID: 19782,
+	912: { // minecraft:smooth_red_sandstone_slab
+		BaseID:    20608,
+		DefaultID: 20611,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	888: { // minecraft:smooth_red_sandstone_stairs
-		BaseID:    18733,
-		DefaultID: 18744,
+	898: { // minecraft:smooth_red_sandstone_stairs
+		BaseID:    19562,
+		DefaultID: 19573,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -7219,21 +7392,21 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	679: { // minecraft:smooth_sandstone
-		BaseID:    15328,
-		DefaultID: 15328,
+	688: { // minecraft:smooth_sandstone
+		BaseID:    16153,
+		DefaultID: 16153,
 	},
-	907: { // minecraft:smooth_sandstone_slab
-		BaseID:    19809,
-		DefaultID: 19812,
+	917: { // minecraft:smooth_sandstone_slab
+		BaseID:    20638,
+		DefaultID: 20641,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	894: { // minecraft:smooth_sandstone_stairs
-		BaseID:    19213,
-		DefaultID: 19224,
+	904: { // minecraft:smooth_sandstone_stairs
+		BaseID:    20042,
+		DefaultID: 20053,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -7241,21 +7414,21 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	677: { // minecraft:smooth_stone
-		BaseID:    15321,
-		DefaultID: 15321,
+	686: { // minecraft:smooth_stone
+		BaseID:    16146,
+		DefaultID: 16146,
 	},
-	678: { // minecraft:smooth_stone_slab
-		BaseID:    15322,
-		DefaultID: 15325,
+	687: { // minecraft:smooth_stone_slab
+		BaseID:    16147,
+		DefaultID: 16150,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	836: { // minecraft:sniffer_egg
-		BaseID:    18459,
-		DefaultID: 18459,
+	846: { // minecraft:sniffer_egg
+		BaseID:    19288,
+		DefaultID: 19288,
 		Properties: []Property{
 			{"hatch", PropertyInt, []string{"0", "1", "2"}},
 		},
@@ -7271,9 +7444,43 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    8598,
 		DefaultID: 8598,
 	},
-	950: { // minecraft:soul_campfire
-		BaseID:    24266,
-		DefaultID: 24269,
+	329: { // minecraft:snow_brick_slab
+		BaseID:    8600,
+		DefaultID: 8603,
+		Properties: []Property{
+			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+		},
+	},
+	330: { // minecraft:snow_brick_stairs
+		BaseID:    8606,
+		DefaultID: 8617,
+		Properties: []Property{
+			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
+			{"half", PropertyEnum, []string{"top", "bottom"}},
+			{"shape", PropertyEnum, []string{"straight", "inner_left", "inner_right", "outer_left", "outer_right"}},
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+		},
+	},
+	331: { // minecraft:snow_brick_wall
+		BaseID:    8686,
+		DefaultID: 8689,
+		Properties: []Property{
+			{"east", PropertyEnum, []string{"none", "low", "tall"}},
+			{"north", PropertyEnum, []string{"none", "low", "tall"}},
+			{"south", PropertyEnum, []string{"none", "low", "tall"}},
+			{"up", PropertyBool, []string{"true", "false"}},
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+			{"west", PropertyEnum, []string{"none", "low", "tall"}},
+		},
+	},
+	328: { // minecraft:snow_bricks
+		BaseID:    8599,
+		DefaultID: 8599,
+	},
+	960: { // minecraft:soul_campfire
+		BaseID:    25095,
+		DefaultID: 25098,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"lit", PropertyBool, []string{"true", "false"}},
@@ -7285,29 +7492,29 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    5443,
 		DefaultID: 5443,
 	},
-	940: { // minecraft:soul_lantern
-		BaseID:    24198,
-		DefaultID: 24201,
+	950: { // minecraft:soul_lantern
+		BaseID:    25027,
+		DefaultID: 25030,
 		Properties: []Property{
 			{"hanging", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	335: { // minecraft:soul_sand
-		BaseID:    8668,
-		DefaultID: 8668,
+	339: { // minecraft:soul_sand
+		BaseID:    9081,
+		DefaultID: 9081,
 	},
-	336: { // minecraft:soul_soil
-		BaseID:    8669,
-		DefaultID: 8669,
+	340: { // minecraft:soul_soil
+		BaseID:    9082,
+		DefaultID: 9082,
 	},
-	339: { // minecraft:soul_torch
-		BaseID:    8676,
-		DefaultID: 8676,
+	343: { // minecraft:soul_torch
+		BaseID:    9089,
+		DefaultID: 9089,
 	},
-	340: { // minecraft:soul_wall_torch
-		BaseID:    8677,
-		DefaultID: 8677,
+	344: { // minecraft:soul_wall_torch
+		BaseID:    9090,
+		DefaultID: 9090,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -7320,22 +7527,22 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    659,
 		DefaultID: 659,
 	},
-	1227: { // minecraft:spore_blossom
-		BaseID:    33660,
-		DefaultID: 33660,
+	1252: { // minecraft:spore_blossom
+		BaseID:    35777,
+		DefaultID: 35777,
 	},
-	496: { // minecraft:spruce_button
-		BaseID:    12442,
-		DefaultID: 12451,
+	500: { // minecraft:spruce_button
+		BaseID:    12855,
+		DefaultID: 12864,
 		Properties: []Property{
 			{"face", PropertyEnum, []string{"floor", "wall", "ceiling"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	702: { // minecraft:spruce_door
-		BaseID:    15971,
-		DefaultID: 15982,
+	711: { // minecraft:spruce_door
+		BaseID:    16796,
+		DefaultID: 16807,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"upper", "lower"}},
@@ -7344,9 +7551,9 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	692: { // minecraft:spruce_fence
-		BaseID:    15651,
-		DefaultID: 15682,
+	701: { // minecraft:spruce_fence
+		BaseID:    16476,
+		DefaultID: 16507,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -7355,9 +7562,9 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	682: { // minecraft:spruce_fence_gate
-		BaseID:    15331,
-		DefaultID: 15338,
+	691: { // minecraft:spruce_fence_gate
+		BaseID:    16156,
+		DefaultID: 16163,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"in_wall", PropertyBool, []string{"true", "false"}},
@@ -7426,17 +7633,17 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	654: { // minecraft:spruce_slab
-		BaseID:    15183,
-		DefaultID: 15186,
+	663: { // minecraft:spruce_slab
+		BaseID:    16008,
+		DefaultID: 16011,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	455: { // minecraft:spruce_stairs
-		BaseID:    11470,
-		DefaultID: 11481,
+	459: { // minecraft:spruce_stairs
+		BaseID:    11883,
+		DefaultID: 11894,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -7444,9 +7651,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	366: { // minecraft:spruce_trapdoor
-		BaseID:    8848,
-		DefaultID: 8863,
+	370: { // minecraft:spruce_trapdoor
+		BaseID:    9261,
+		DefaultID: 9276,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -7490,17 +7697,17 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    1,
 		DefaultID: 1,
 	},
-	671: { // minecraft:stone_brick_slab
-		BaseID:    15285,
-		DefaultID: 15288,
+	680: { // minecraft:stone_brick_slab
+		BaseID:    16110,
+		DefaultID: 16113,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	421: { // minecraft:stone_brick_stairs
-		BaseID:    10492,
-		DefaultID: 10503,
+	425: { // minecraft:stone_brick_stairs
+		BaseID:    10905,
+		DefaultID: 10916,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -7508,9 +7715,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	919: { // minecraft:stone_brick_wall
-		BaseID:    21471,
-		DefaultID: 21474,
+	929: { // minecraft:stone_brick_wall
+		BaseID:    22300,
+		DefaultID: 22303,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -7520,9 +7727,9 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	376: { // minecraft:stone_bricks
-		BaseID:    9488,
-		DefaultID: 9488,
+	380: { // minecraft:stone_bricks
+		BaseID:    9901,
+		DefaultID: 9901,
 	},
 	324: { // minecraft:stone_button
 		BaseID:    8565,
@@ -7540,17 +7747,17 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	665: { // minecraft:stone_slab
-		BaseID:    15249,
-		DefaultID: 15252,
+	674: { // minecraft:stone_slab
+		BaseID:    16074,
+		DefaultID: 16077,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	893: { // minecraft:stone_stairs
-		BaseID:    19133,
-		DefaultID: 19144,
+	903: { // minecraft:stone_stairs
+		BaseID:    19962,
+		DefaultID: 19973,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -7558,9 +7765,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	937: { // minecraft:stonecutter
-		BaseID:    24158,
-		DefaultID: 24158,
+	947: { // minecraft:stonecutter
+		BaseID:    24987,
+		DefaultID: 24987,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -7623,16 +7830,16 @@ var blockStates = map[int32]*blockStateData{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	964: { // minecraft:stripped_crimson_hyphae
-		BaseID:    24328,
-		DefaultID: 24329,
+	974: { // minecraft:stripped_crimson_hyphae
+		BaseID:    25157,
+		DefaultID: 25158,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	962: { // minecraft:stripped_crimson_stem
-		BaseID:    24322,
-		DefaultID: 24323,
+	972: { // minecraft:stripped_crimson_stem
+		BaseID:    25151,
+		DefaultID: 25152,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
@@ -7735,53 +7942,53 @@ var blockStates = map[int32]*blockStateData{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	955: { // minecraft:stripped_warped_hyphae
-		BaseID:    24311,
-		DefaultID: 24312,
+	965: { // minecraft:stripped_warped_hyphae
+		BaseID:    25140,
+		DefaultID: 25141,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	953: { // minecraft:stripped_warped_stem
-		BaseID:    24305,
-		DefaultID: 24306,
+	963: { // minecraft:stripped_warped_stem
+		BaseID:    25134,
+		DefaultID: 25135,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	995: { // minecraft:structure_block
-		BaseID:    25079,
-		DefaultID: 25080,
+	1005: { // minecraft:structure_block
+		BaseID:    25908,
+		DefaultID: 25909,
 		Properties: []Property{
 			{"mode", PropertyEnum, []string{"save", "load", "corner", "data"}},
 		},
 	},
-	733: { // minecraft:structure_void
-		BaseID:    16832,
-		DefaultID: 16832,
+	743: { // minecraft:structure_void
+		BaseID:    17661,
+		DefaultID: 17661,
 	},
-	331: { // minecraft:sugar_cane
-		BaseID:    8617,
-		DefaultID: 8617,
+	335: { // minecraft:sugar_cane
+		BaseID:    9028,
+		DefaultID: 9028,
 		Properties: []Property{
 			{"age", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
 	},
-	1088: { // minecraft:sulfur
-		BaseID:    28044,
-		DefaultID: 28044,
+	1099: { // minecraft:sulfur
+		BaseID:    28885,
+		DefaultID: 28885,
 	},
-	1098: { // minecraft:sulfur_brick_slab
-		BaseID:    28872,
-		DefaultID: 28875,
+	1109: { // minecraft:sulfur_brick_slab
+		BaseID:    29713,
+		DefaultID: 29716,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1099: { // minecraft:sulfur_brick_stairs
-		BaseID:    28878,
-		DefaultID: 28889,
+	1110: { // minecraft:sulfur_brick_stairs
+		BaseID:    29719,
+		DefaultID: 29730,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -7789,9 +7996,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1100: { // minecraft:sulfur_brick_wall
-		BaseID:    28958,
-		DefaultID: 28961,
+	1111: { // minecraft:sulfur_brick_wall
+		BaseID:    29799,
+		DefaultID: 29802,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -7801,30 +8008,30 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	1097: { // minecraft:sulfur_bricks
-		BaseID:    28871,
-		DefaultID: 28871,
+	1108: { // minecraft:sulfur_bricks
+		BaseID:    29712,
+		DefaultID: 29712,
 	},
-	1090: { // minecraft:sulfur_slab
-		BaseID:    28050,
-		DefaultID: 28053,
+	1101: { // minecraft:sulfur_slab
+		BaseID:    28891,
+		DefaultID: 28894,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1224: { // minecraft:sulfur_spike
-		BaseID:    33586,
-		DefaultID: 33591,
+	1249: { // minecraft:sulfur_spike
+		BaseID:    35703,
+		DefaultID: 35708,
 		Properties: []Property{
 			{"thickness", PropertyEnum, []string{"tip_merge", "tip", "frustum", "middle", "base"}},
 			{"vertical_direction", PropertyEnum, []string{"up", "down"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1091: { // minecraft:sulfur_stairs
-		BaseID:    28056,
-		DefaultID: 28067,
+	1102: { // minecraft:sulfur_stairs
+		BaseID:    28897,
+		DefaultID: 28908,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -7832,9 +8039,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1092: { // minecraft:sulfur_wall
-		BaseID:    28136,
-		DefaultID: 28139,
+	1103: { // minecraft:sulfur_wall
+		BaseID:    28977,
+		DefaultID: 28980,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -7844,9 +8051,9 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	611: { // minecraft:sunflower
-		BaseID:    14762,
-		DefaultID: 14763,
+	620: { // minecraft:sunflower
+		BaseID:    15587,
+		DefaultID: 15588,
 		Properties: []Property{
 			{"half", PropertyEnum, []string{"upper", "lower"}},
 		},
@@ -7865,9 +8072,9 @@ var blockStates = map[int32]*blockStateData{
 			{"dusted", PropertyInt, []string{"0", "1", "2", "3"}},
 		},
 	},
-	951: { // minecraft:sweet_berry_bush
-		BaseID:    24298,
-		DefaultID: 24298,
+	961: { // minecraft:sweet_berry_bush
+		BaseID:    25127,
+		DefaultID: 25127,
 		Properties: []Property{
 			{"age", PropertyInt, []string{"0", "1", "2", "3"}},
 		},
@@ -7876,9 +8083,9 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    2369,
 		DefaultID: 2369,
 	},
-	615: { // minecraft:tall_grass
-		BaseID:    14770,
-		DefaultID: 14771,
+	624: { // minecraft:tall_grass
+		BaseID:    15595,
+		DefaultID: 15596,
 		Properties: []Property{
 			{"half", PropertyEnum, []string{"upper", "lower"}},
 		},
@@ -7890,31 +8097,31 @@ var blockStates = map[int32]*blockStateData{
 			{"half", PropertyEnum, []string{"upper", "lower"}},
 		},
 	},
-	1000: { // minecraft:target
-		BaseID:    25109,
-		DefaultID: 25109,
+	1010: { // minecraft:target
+		BaseID:    25938,
+		DefaultID: 25938,
 		Properties: []Property{
 			{"power", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
 	},
-	608: { // minecraft:terracotta
-		BaseID:    14759,
-		DefaultID: 14759,
+	612: { // minecraft:terracotta
+		BaseID:    15172,
+		DefaultID: 15172,
 	},
-	997: { // minecraft:test_block
-		BaseID:    25095,
-		DefaultID: 25095,
+	1007: { // minecraft:test_block
+		BaseID:    25924,
+		DefaultID: 25924,
 		Properties: []Property{
 			{"mode", PropertyEnum, []string{"start", "log", "fail", "accept"}},
 		},
 	},
-	998: { // minecraft:test_instance_block
-		BaseID:    25099,
-		DefaultID: 25099,
+	1008: { // minecraft:test_instance_block
+		BaseID:    25928,
+		DefaultID: 25928,
 	},
-	1116: { // minecraft:tinted_glass
-		BaseID:    30518,
-		DefaultID: 30518,
+	1139: { // minecraft:tinted_glass
+		BaseID:    32594,
+		DefaultID: 32594,
 	},
 	220: { // minecraft:tnt
 		BaseID:    3833,
@@ -7931,33 +8138,33 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    3815,
 		DefaultID: 3815,
 	},
-	720: { // minecraft:torchflower_crop
-		BaseID:    16778,
-		DefaultID: 16778,
+	729: { // minecraft:torchflower_crop
+		BaseID:    17603,
+		DefaultID: 17603,
 		Properties: []Property{
 			{"age", PropertyInt, []string{"0", "1"}},
 		},
 	},
-	523: { // minecraft:trapped_chest
-		BaseID:    12974,
-		DefaultID: 12975,
+	527: { // minecraft:trapped_chest
+		BaseID:    13387,
+		DefaultID: 13388,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"type", PropertyEnum, []string{"single", "left", "right"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1275: { // minecraft:trial_spawner
-		BaseID:    35507,
-		DefaultID: 35513,
+	1300: { // minecraft:trial_spawner
+		BaseID:    37624,
+		DefaultID: 37630,
 		Properties: []Property{
 			{"ominous", PropertyBool, []string{"true", "false"}},
 			{"trial_spawner_state", PropertyEnum, []string{"inactive", "waiting_for_players", "active", "waiting_for_reward_ejection", "ejecting_reward", "cooldown"}},
 		},
 	},
-	453: { // minecraft:tripwire
-		BaseID:    11341,
-		DefaultID: 11468,
+	457: { // minecraft:tripwire
+		BaseID:    11754,
+		DefaultID: 11881,
 		Properties: []Property{
 			{"attached", PropertyBool, []string{"true", "false"}},
 			{"disarmed", PropertyBool, []string{"true", "false"}},
@@ -7968,90 +8175,56 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	452: { // minecraft:tripwire_hook
-		BaseID:    11325,
-		DefaultID: 11334,
+	456: { // minecraft:tripwire_hook
+		BaseID:    11738,
+		DefaultID: 11747,
 		Properties: []Property{
 			{"attached", PropertyBool, []string{"true", "false"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	853: { // minecraft:tube_coral
-		BaseID:    18514,
-		DefaultID: 18514,
+	863: { // minecraft:tube_coral
+		BaseID:    19343,
+		DefaultID: 19343,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	843: { // minecraft:tube_coral_block
-		BaseID:    18499,
-		DefaultID: 18499,
+	853: { // minecraft:tube_coral_block
+		BaseID:    19328,
+		DefaultID: 19328,
 	},
-	863: { // minecraft:tube_coral_fan
-		BaseID:    18534,
-		DefaultID: 18534,
+	873: { // minecraft:tube_coral_fan
+		BaseID:    19363,
+		DefaultID: 19363,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	873: { // minecraft:tube_coral_wall_fan
-		BaseID:    18584,
-		DefaultID: 18584,
+	883: { // minecraft:tube_coral_wall_fan
+		BaseID:    19413,
+		DefaultID: 19413,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1074: { // minecraft:tuff
-		BaseID:    26809,
-		DefaultID: 26809,
-	},
-	1084: { // minecraft:tuff_brick_slab
-		BaseID:    27633,
-		DefaultID: 27636,
-		Properties: []Property{
-			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
-			{"waterlogged", PropertyBool, []string{"true", "false"}},
-		},
-	},
-	1085: { // minecraft:tuff_brick_stairs
-		BaseID:    27639,
+	1085: { // minecraft:tuff
+		BaseID:    27650,
 		DefaultID: 27650,
-		Properties: []Property{
-			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
-			{"half", PropertyEnum, []string{"top", "bottom"}},
-			{"shape", PropertyEnum, []string{"straight", "inner_left", "inner_right", "outer_left", "outer_right"}},
-			{"waterlogged", PropertyBool, []string{"true", "false"}},
-		},
 	},
-	1086: { // minecraft:tuff_brick_wall
-		BaseID:    27719,
-		DefaultID: 27722,
-		Properties: []Property{
-			{"east", PropertyEnum, []string{"none", "low", "tall"}},
-			{"north", PropertyEnum, []string{"none", "low", "tall"}},
-			{"south", PropertyEnum, []string{"none", "low", "tall"}},
-			{"up", PropertyBool, []string{"true", "false"}},
-			{"waterlogged", PropertyBool, []string{"true", "false"}},
-			{"west", PropertyEnum, []string{"none", "low", "tall"}},
-		},
-	},
-	1083: { // minecraft:tuff_bricks
-		BaseID:    27632,
-		DefaultID: 27632,
-	},
-	1075: { // minecraft:tuff_slab
-		BaseID:    26810,
-		DefaultID: 26813,
+	1095: { // minecraft:tuff_brick_slab
+		BaseID:    28474,
+		DefaultID: 28477,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1076: { // minecraft:tuff_stairs
-		BaseID:    26816,
-		DefaultID: 26827,
+	1096: { // minecraft:tuff_brick_stairs
+		BaseID:    28480,
+		DefaultID: 28491,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -8059,9 +8232,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1077: { // minecraft:tuff_wall
-		BaseID:    26896,
-		DefaultID: 26899,
+	1097: { // minecraft:tuff_brick_wall
+		BaseID:    28560,
+		DefaultID: 28563,
 		Properties: []Property{
 			{"east", PropertyEnum, []string{"none", "low", "tall"}},
 			{"north", PropertyEnum, []string{"none", "low", "tall"}},
@@ -8071,44 +8244,78 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyEnum, []string{"none", "low", "tall"}},
 		},
 	},
-	835: { // minecraft:turtle_egg
-		BaseID:    18447,
-		DefaultID: 18447,
+	1094: { // minecraft:tuff_bricks
+		BaseID:    28473,
+		DefaultID: 28473,
+	},
+	1086: { // minecraft:tuff_slab
+		BaseID:    27651,
+		DefaultID: 27654,
+		Properties: []Property{
+			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+		},
+	},
+	1087: { // minecraft:tuff_stairs
+		BaseID:    27657,
+		DefaultID: 27668,
+		Properties: []Property{
+			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
+			{"half", PropertyEnum, []string{"top", "bottom"}},
+			{"shape", PropertyEnum, []string{"straight", "inner_left", "inner_right", "outer_left", "outer_right"}},
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+		},
+	},
+	1088: { // minecraft:tuff_wall
+		BaseID:    27737,
+		DefaultID: 27740,
+		Properties: []Property{
+			{"east", PropertyEnum, []string{"none", "low", "tall"}},
+			{"north", PropertyEnum, []string{"none", "low", "tall"}},
+			{"south", PropertyEnum, []string{"none", "low", "tall"}},
+			{"up", PropertyBool, []string{"true", "false"}},
+			{"waterlogged", PropertyBool, []string{"true", "false"}},
+			{"west", PropertyEnum, []string{"none", "low", "tall"}},
+		},
+	},
+	845: { // minecraft:turtle_egg
+		BaseID:    19276,
+		DefaultID: 19276,
 		Properties: []Property{
 			{"eggs", PropertyInt, []string{"1", "2", "3", "4"}},
 			{"hatch", PropertyInt, []string{"0", "1", "2"}},
 		},
 	},
-	970: { // minecraft:twisting_vines
-		BaseID:    24361,
-		DefaultID: 24361,
+	980: { // minecraft:twisting_vines
+		BaseID:    25190,
+		DefaultID: 25190,
 		Properties: []Property{
 			{"age", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25"}},
 		},
 	},
-	971: { // minecraft:twisting_vines_plant
-		BaseID:    24387,
-		DefaultID: 24387,
+	981: { // minecraft:twisting_vines_plant
+		BaseID:    25216,
+		DefaultID: 25216,
 	},
-	1276: { // minecraft:vault
-		BaseID:    35519,
-		DefaultID: 35523,
+	1301: { // minecraft:vault
+		BaseID:    37636,
+		DefaultID: 37640,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"ominous", PropertyBool, []string{"true", "false"}},
 			{"vault_state", PropertyEnum, []string{"inactive", "active", "unlocking", "ejecting"}},
 		},
 	},
-	1269: { // minecraft:verdant_froglight
-		BaseID:    35435,
-		DefaultID: 35436,
+	1294: { // minecraft:verdant_froglight
+		BaseID:    37552,
+		DefaultID: 37553,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	416: { // minecraft:vine
-		BaseID:    10092,
-		DefaultID: 10123,
+	420: { // minecraft:vine
+		BaseID:    10505,
+		DefaultID: 10536,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -8117,9 +8324,9 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	884: { // minecraft:void_air
-		BaseID:    18649,
-		DefaultID: 18649,
+	894: { // minecraft:void_air
+		BaseID:    19478,
+		DefaultID: 19478,
 	},
 	239: { // minecraft:wall_torch
 		BaseID:    4927,
@@ -8128,18 +8335,18 @@ var blockStates = map[int32]*blockStateData{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
 	},
-	988: { // minecraft:warped_button
-		BaseID:    24847,
-		DefaultID: 24856,
+	998: { // minecraft:warped_button
+		BaseID:    25676,
+		DefaultID: 25685,
 		Properties: []Property{
 			{"face", PropertyEnum, []string{"floor", "wall", "ceiling"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	990: { // minecraft:warped_door
-		BaseID:    24935,
-		DefaultID: 24946,
+	1000: { // minecraft:warped_door
+		BaseID:    25764,
+		DefaultID: 25775,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"upper", "lower"}},
@@ -8148,9 +8355,9 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	980: { // minecraft:warped_fence
-		BaseID:    24439,
-		DefaultID: 24470,
+	990: { // minecraft:warped_fence
+		BaseID:    25268,
+		DefaultID: 25299,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -8159,9 +8366,9 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	984: { // minecraft:warped_fence_gate
-		BaseID:    24631,
-		DefaultID: 24638,
+	994: { // minecraft:warped_fence_gate
+		BaseID:    25460,
+		DefaultID: 25467,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"in_wall", PropertyBool, []string{"true", "false"}},
@@ -8169,9 +8376,9 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	957: { // minecraft:warped_fungus
-		BaseID:    24315,
-		DefaultID: 24315,
+	967: { // minecraft:warped_fungus
+		BaseID:    25144,
+		DefaultID: 25144,
 	},
 	289: { // minecraft:warped_hanging_sign
 		BaseID:    8079,
@@ -8182,31 +8389,31 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	954: { // minecraft:warped_hyphae
-		BaseID:    24308,
-		DefaultID: 24309,
+	964: { // minecraft:warped_hyphae
+		BaseID:    25137,
+		DefaultID: 25138,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	956: { // minecraft:warped_nylium
-		BaseID:    24314,
-		DefaultID: 24314,
+	966: { // minecraft:warped_nylium
+		BaseID:    25143,
+		DefaultID: 25143,
 	},
-	974: { // minecraft:warped_planks
-		BaseID:    24390,
-		DefaultID: 24390,
+	984: { // minecraft:warped_planks
+		BaseID:    25219,
+		DefaultID: 25219,
 	},
-	978: { // minecraft:warped_pressure_plate
-		BaseID:    24405,
-		DefaultID: 24406,
+	988: { // minecraft:warped_pressure_plate
+		BaseID:    25234,
+		DefaultID: 25235,
 		Properties: []Property{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	959: { // minecraft:warped_roots
-		BaseID:    24317,
-		DefaultID: 24317,
+	969: { // minecraft:warped_roots
+		BaseID:    25146,
+		DefaultID: 25146,
 	},
 	235: { // minecraft:warped_shelf
 		BaseID:    4860,
@@ -8218,25 +8425,25 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	992: { // minecraft:warped_sign
-		BaseID:    25031,
-		DefaultID: 25048,
+	1002: { // minecraft:warped_sign
+		BaseID:    25860,
+		DefaultID: 25877,
 		Properties: []Property{
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	976: { // minecraft:warped_slab
-		BaseID:    24397,
-		DefaultID: 24400,
+	986: { // minecraft:warped_slab
+		BaseID:    25226,
+		DefaultID: 25229,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	986: { // minecraft:warped_stairs
-		BaseID:    24743,
-		DefaultID: 24754,
+	996: { // minecraft:warped_stairs
+		BaseID:    25572,
+		DefaultID: 25583,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -8244,16 +8451,16 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	952: { // minecraft:warped_stem
-		BaseID:    24302,
-		DefaultID: 24303,
+	962: { // minecraft:warped_stem
+		BaseID:    25131,
+		DefaultID: 25132,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 		},
 	},
-	982: { // minecraft:warped_trapdoor
-		BaseID:    24535,
-		DefaultID: 24550,
+	992: { // minecraft:warped_trapdoor
+		BaseID:    25364,
+		DefaultID: 25379,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -8270,17 +8477,17 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	994: { // minecraft:warped_wall_sign
-		BaseID:    25071,
-		DefaultID: 25072,
+	1004: { // minecraft:warped_wall_sign
+		BaseID:    25900,
+		DefaultID: 25901,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	958: { // minecraft:warped_wart_block
-		BaseID:    24316,
-		DefaultID: 24316,
+	968: { // minecraft:warped_wart_block
+		BaseID:    25145,
+		DefaultID: 25145,
 	},
 	37: { // minecraft:water
 		BaseID:    89,
@@ -8289,20 +8496,20 @@ var blockStates = map[int32]*blockStateData{
 			{"level", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
 	},
-	438: { // minecraft:water_cauldron
-		BaseID:    11195,
-		DefaultID: 11195,
+	442: { // minecraft:water_cauldron
+		BaseID:    11608,
+		DefaultID: 11608,
 		Properties: []Property{
 			{"level", PropertyInt, []string{"1", "2", "3"}},
 		},
 	},
-	1146: { // minecraft:waxed_chiseled_copper
-		BaseID:    31161,
-		DefaultID: 31161,
+	1170: { // minecraft:waxed_chiseled_copper
+		BaseID:    33238,
+		DefaultID: 33238,
 	},
-	396: { // minecraft:waxed_copper_bars
-		BaseID:    9852,
-		DefaultID: 9883,
+	400: { // minecraft:waxed_copper_bars
+		BaseID:    10265,
+		DefaultID: 10296,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -8311,38 +8518,38 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1128: { // minecraft:waxed_copper_block
-		BaseID:    31143,
-		DefaultID: 31143,
+	1152: { // minecraft:waxed_copper_block
+		BaseID:    33220,
+		DefaultID: 33220,
 	},
-	1194: { // minecraft:waxed_copper_bulb
-		BaseID:    32909,
-		DefaultID: 32912,
+	1218: { // minecraft:waxed_copper_bulb
+		BaseID:    34986,
+		DefaultID: 34989,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	405: { // minecraft:waxed_copper_chain
-		BaseID:    10010,
-		DefaultID: 10013,
+	409: { // minecraft:waxed_copper_chain
+		BaseID:    10423,
+		DefaultID: 10426,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1202: { // minecraft:waxed_copper_chest
-		BaseID:    33021,
-		DefaultID: 33022,
+	1226: { // minecraft:waxed_copper_chest
+		BaseID:    35098,
+		DefaultID: 35099,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"type", PropertyEnum, []string{"single", "left", "right"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1170: { // minecraft:waxed_copper_door
-		BaseID:    32109,
-		DefaultID: 32120,
+	1194: { // minecraft:waxed_copper_door
+		BaseID:    34186,
+		DefaultID: 34197,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"upper", "lower"}},
@@ -8351,33 +8558,33 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1210: { // minecraft:waxed_copper_golem_statue
-		BaseID:    33245,
-		DefaultID: 33246,
+	1234: { // minecraft:waxed_copper_golem_statue
+		BaseID:    35322,
+		DefaultID: 35323,
 		Properties: []Property{
 			{"copper_golem_pose", PropertyEnum, []string{"standing", "sitting", "running", "star"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1186: { // minecraft:waxed_copper_grate
-		BaseID:    32885,
-		DefaultID: 32886,
+	1210: { // minecraft:waxed_copper_grate
+		BaseID:    34962,
+		DefaultID: 34963,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	945: { // minecraft:waxed_copper_lantern
-		BaseID:    24218,
-		DefaultID: 24221,
+	955: { // minecraft:waxed_copper_lantern
+		BaseID:    25047,
+		DefaultID: 25050,
 		Properties: []Property{
 			{"hanging", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1178: { // minecraft:waxed_copper_trapdoor
-		BaseID:    32621,
-		DefaultID: 32636,
+	1202: { // minecraft:waxed_copper_trapdoor
+		BaseID:    34698,
+		DefaultID: 34713,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -8386,21 +8593,21 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1138: { // minecraft:waxed_cut_copper
-		BaseID:    31153,
-		DefaultID: 31153,
+	1162: { // minecraft:waxed_cut_copper
+		BaseID:    33230,
+		DefaultID: 33230,
 	},
-	1162: { // minecraft:waxed_cut_copper_slab
-		BaseID:    31829,
-		DefaultID: 31832,
+	1186: { // minecraft:waxed_cut_copper_slab
+		BaseID:    33906,
+		DefaultID: 33909,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1154: { // minecraft:waxed_cut_copper_stairs
-		BaseID:    31485,
-		DefaultID: 31496,
+	1178: { // minecraft:waxed_cut_copper_stairs
+		BaseID:    33562,
+		DefaultID: 33573,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -8408,17 +8615,17 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1147: { // minecraft:waxed_exposed_chiseled_copper
-		BaseID:    31162,
-		DefaultID: 31162,
+	1171: { // minecraft:waxed_exposed_chiseled_copper
+		BaseID:    33239,
+		DefaultID: 33239,
 	},
-	1129: { // minecraft:waxed_exposed_copper
-		BaseID:    31144,
-		DefaultID: 31144,
+	1153: { // minecraft:waxed_exposed_copper
+		BaseID:    33221,
+		DefaultID: 33221,
 	},
-	397: { // minecraft:waxed_exposed_copper_bars
-		BaseID:    9884,
-		DefaultID: 9915,
+	401: { // minecraft:waxed_exposed_copper_bars
+		BaseID:    10297,
+		DefaultID: 10328,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -8427,34 +8634,34 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1195: { // minecraft:waxed_exposed_copper_bulb
-		BaseID:    32913,
-		DefaultID: 32916,
+	1219: { // minecraft:waxed_exposed_copper_bulb
+		BaseID:    34990,
+		DefaultID: 34993,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	406: { // minecraft:waxed_exposed_copper_chain
-		BaseID:    10016,
-		DefaultID: 10019,
+	410: { // minecraft:waxed_exposed_copper_chain
+		BaseID:    10429,
+		DefaultID: 10432,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1203: { // minecraft:waxed_exposed_copper_chest
-		BaseID:    33045,
-		DefaultID: 33046,
+	1227: { // minecraft:waxed_exposed_copper_chest
+		BaseID:    35122,
+		DefaultID: 35123,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"type", PropertyEnum, []string{"single", "left", "right"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1171: { // minecraft:waxed_exposed_copper_door
-		BaseID:    32173,
-		DefaultID: 32184,
+	1195: { // minecraft:waxed_exposed_copper_door
+		BaseID:    34250,
+		DefaultID: 34261,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"upper", "lower"}},
@@ -8463,33 +8670,33 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1211: { // minecraft:waxed_exposed_copper_golem_statue
-		BaseID:    33277,
-		DefaultID: 33278,
+	1235: { // minecraft:waxed_exposed_copper_golem_statue
+		BaseID:    35354,
+		DefaultID: 35355,
 		Properties: []Property{
 			{"copper_golem_pose", PropertyEnum, []string{"standing", "sitting", "running", "star"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1187: { // minecraft:waxed_exposed_copper_grate
-		BaseID:    32887,
-		DefaultID: 32888,
+	1211: { // minecraft:waxed_exposed_copper_grate
+		BaseID:    34964,
+		DefaultID: 34965,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	946: { // minecraft:waxed_exposed_copper_lantern
-		BaseID:    24222,
-		DefaultID: 24225,
+	956: { // minecraft:waxed_exposed_copper_lantern
+		BaseID:    25051,
+		DefaultID: 25054,
 		Properties: []Property{
 			{"hanging", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1179: { // minecraft:waxed_exposed_copper_trapdoor
-		BaseID:    32685,
-		DefaultID: 32700,
+	1203: { // minecraft:waxed_exposed_copper_trapdoor
+		BaseID:    34762,
+		DefaultID: 34777,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -8498,21 +8705,21 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1139: { // minecraft:waxed_exposed_cut_copper
-		BaseID:    31154,
-		DefaultID: 31154,
+	1163: { // minecraft:waxed_exposed_cut_copper
+		BaseID:    33231,
+		DefaultID: 33231,
 	},
-	1163: { // minecraft:waxed_exposed_cut_copper_slab
-		BaseID:    31835,
-		DefaultID: 31838,
+	1187: { // minecraft:waxed_exposed_cut_copper_slab
+		BaseID:    33912,
+		DefaultID: 33915,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1155: { // minecraft:waxed_exposed_cut_copper_stairs
-		BaseID:    31565,
-		DefaultID: 31576,
+	1179: { // minecraft:waxed_exposed_cut_copper_stairs
+		BaseID:    33642,
+		DefaultID: 33653,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -8520,35 +8727,35 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1219: { // minecraft:waxed_exposed_lightning_rod
-		BaseID:    33493,
-		DefaultID: 33512,
+	1243: { // minecraft:waxed_exposed_lightning_rod
+		BaseID:    35570,
+		DefaultID: 35589,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1218: { // minecraft:waxed_lightning_rod
-		BaseID:    33469,
-		DefaultID: 33488,
+	1242: { // minecraft:waxed_lightning_rod
+		BaseID:    35546,
+		DefaultID: 35565,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1149: { // minecraft:waxed_oxidized_chiseled_copper
-		BaseID:    31164,
-		DefaultID: 31164,
+	1173: { // minecraft:waxed_oxidized_chiseled_copper
+		BaseID:    33241,
+		DefaultID: 33241,
 	},
-	1131: { // minecraft:waxed_oxidized_copper
-		BaseID:    31146,
-		DefaultID: 31146,
+	1155: { // minecraft:waxed_oxidized_copper
+		BaseID:    33223,
+		DefaultID: 33223,
 	},
-	399: { // minecraft:waxed_oxidized_copper_bars
-		BaseID:    9948,
-		DefaultID: 9979,
+	403: { // minecraft:waxed_oxidized_copper_bars
+		BaseID:    10361,
+		DefaultID: 10392,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -8557,34 +8764,34 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1197: { // minecraft:waxed_oxidized_copper_bulb
-		BaseID:    32921,
-		DefaultID: 32924,
+	1221: { // minecraft:waxed_oxidized_copper_bulb
+		BaseID:    34998,
+		DefaultID: 35001,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	408: { // minecraft:waxed_oxidized_copper_chain
-		BaseID:    10028,
-		DefaultID: 10031,
+	412: { // minecraft:waxed_oxidized_copper_chain
+		BaseID:    10441,
+		DefaultID: 10444,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1205: { // minecraft:waxed_oxidized_copper_chest
-		BaseID:    33093,
-		DefaultID: 33094,
+	1229: { // minecraft:waxed_oxidized_copper_chest
+		BaseID:    35170,
+		DefaultID: 35171,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"type", PropertyEnum, []string{"single", "left", "right"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1173: { // minecraft:waxed_oxidized_copper_door
-		BaseID:    32301,
-		DefaultID: 32312,
+	1197: { // minecraft:waxed_oxidized_copper_door
+		BaseID:    34378,
+		DefaultID: 34389,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"upper", "lower"}},
@@ -8593,33 +8800,33 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1213: { // minecraft:waxed_oxidized_copper_golem_statue
-		BaseID:    33341,
-		DefaultID: 33342,
+	1237: { // minecraft:waxed_oxidized_copper_golem_statue
+		BaseID:    35418,
+		DefaultID: 35419,
 		Properties: []Property{
 			{"copper_golem_pose", PropertyEnum, []string{"standing", "sitting", "running", "star"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1189: { // minecraft:waxed_oxidized_copper_grate
-		BaseID:    32891,
-		DefaultID: 32892,
+	1213: { // minecraft:waxed_oxidized_copper_grate
+		BaseID:    34968,
+		DefaultID: 34969,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	948: { // minecraft:waxed_oxidized_copper_lantern
-		BaseID:    24230,
-		DefaultID: 24233,
+	958: { // minecraft:waxed_oxidized_copper_lantern
+		BaseID:    25059,
+		DefaultID: 25062,
 		Properties: []Property{
 			{"hanging", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1181: { // minecraft:waxed_oxidized_copper_trapdoor
-		BaseID:    32813,
-		DefaultID: 32828,
+	1205: { // minecraft:waxed_oxidized_copper_trapdoor
+		BaseID:    34890,
+		DefaultID: 34905,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -8628,21 +8835,21 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1141: { // minecraft:waxed_oxidized_cut_copper
-		BaseID:    31156,
-		DefaultID: 31156,
+	1165: { // minecraft:waxed_oxidized_cut_copper
+		BaseID:    33233,
+		DefaultID: 33233,
 	},
-	1165: { // minecraft:waxed_oxidized_cut_copper_slab
-		BaseID:    31847,
-		DefaultID: 31850,
+	1189: { // minecraft:waxed_oxidized_cut_copper_slab
+		BaseID:    33924,
+		DefaultID: 33927,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1157: { // minecraft:waxed_oxidized_cut_copper_stairs
-		BaseID:    31725,
-		DefaultID: 31736,
+	1181: { // minecraft:waxed_oxidized_cut_copper_stairs
+		BaseID:    33802,
+		DefaultID: 33813,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -8650,26 +8857,26 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1221: { // minecraft:waxed_oxidized_lightning_rod
-		BaseID:    33541,
-		DefaultID: 33560,
+	1245: { // minecraft:waxed_oxidized_lightning_rod
+		BaseID:    35618,
+		DefaultID: 35637,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1148: { // minecraft:waxed_weathered_chiseled_copper
-		BaseID:    31163,
-		DefaultID: 31163,
+	1172: { // minecraft:waxed_weathered_chiseled_copper
+		BaseID:    33240,
+		DefaultID: 33240,
 	},
-	1130: { // minecraft:waxed_weathered_copper
-		BaseID:    31145,
-		DefaultID: 31145,
+	1154: { // minecraft:waxed_weathered_copper
+		BaseID:    33222,
+		DefaultID: 33222,
 	},
-	398: { // minecraft:waxed_weathered_copper_bars
-		BaseID:    9916,
-		DefaultID: 9947,
+	402: { // minecraft:waxed_weathered_copper_bars
+		BaseID:    10329,
+		DefaultID: 10360,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -8678,34 +8885,34 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1196: { // minecraft:waxed_weathered_copper_bulb
-		BaseID:    32917,
-		DefaultID: 32920,
+	1220: { // minecraft:waxed_weathered_copper_bulb
+		BaseID:    34994,
+		DefaultID: 34997,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	407: { // minecraft:waxed_weathered_copper_chain
-		BaseID:    10022,
-		DefaultID: 10025,
+	411: { // minecraft:waxed_weathered_copper_chain
+		BaseID:    10435,
+		DefaultID: 10438,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1204: { // minecraft:waxed_weathered_copper_chest
-		BaseID:    33069,
-		DefaultID: 33070,
+	1228: { // minecraft:waxed_weathered_copper_chest
+		BaseID:    35146,
+		DefaultID: 35147,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"type", PropertyEnum, []string{"single", "left", "right"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1172: { // minecraft:waxed_weathered_copper_door
-		BaseID:    32237,
-		DefaultID: 32248,
+	1196: { // minecraft:waxed_weathered_copper_door
+		BaseID:    34314,
+		DefaultID: 34325,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"upper", "lower"}},
@@ -8714,33 +8921,33 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1212: { // minecraft:waxed_weathered_copper_golem_statue
-		BaseID:    33309,
-		DefaultID: 33310,
+	1236: { // minecraft:waxed_weathered_copper_golem_statue
+		BaseID:    35386,
+		DefaultID: 35387,
 		Properties: []Property{
 			{"copper_golem_pose", PropertyEnum, []string{"standing", "sitting", "running", "star"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1188: { // minecraft:waxed_weathered_copper_grate
-		BaseID:    32889,
-		DefaultID: 32890,
+	1212: { // minecraft:waxed_weathered_copper_grate
+		BaseID:    34966,
+		DefaultID: 34967,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	947: { // minecraft:waxed_weathered_copper_lantern
-		BaseID:    24226,
-		DefaultID: 24229,
+	957: { // minecraft:waxed_weathered_copper_lantern
+		BaseID:    25055,
+		DefaultID: 25058,
 		Properties: []Property{
 			{"hanging", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1180: { // minecraft:waxed_weathered_copper_trapdoor
-		BaseID:    32749,
-		DefaultID: 32764,
+	1204: { // minecraft:waxed_weathered_copper_trapdoor
+		BaseID:    34826,
+		DefaultID: 34841,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -8749,21 +8956,21 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1140: { // minecraft:waxed_weathered_cut_copper
-		BaseID:    31155,
-		DefaultID: 31155,
+	1164: { // minecraft:waxed_weathered_cut_copper
+		BaseID:    33232,
+		DefaultID: 33232,
 	},
-	1164: { // minecraft:waxed_weathered_cut_copper_slab
-		BaseID:    31841,
-		DefaultID: 31844,
+	1188: { // minecraft:waxed_weathered_cut_copper_slab
+		BaseID:    33918,
+		DefaultID: 33921,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1156: { // minecraft:waxed_weathered_cut_copper_stairs
-		BaseID:    31645,
-		DefaultID: 31656,
+	1180: { // minecraft:waxed_weathered_cut_copper_stairs
+		BaseID:    33722,
+		DefaultID: 33733,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -8771,26 +8978,26 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1220: { // minecraft:waxed_weathered_lightning_rod
-		BaseID:    33517,
-		DefaultID: 33536,
+	1244: { // minecraft:waxed_weathered_lightning_rod
+		BaseID:    35594,
+		DefaultID: 35613,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1144: { // minecraft:weathered_chiseled_copper
-		BaseID:    31159,
-		DefaultID: 31159,
+	1168: { // minecraft:weathered_chiseled_copper
+		BaseID:    33236,
+		DefaultID: 33236,
 	},
-	1126: { // minecraft:weathered_copper
-		BaseID:    31141,
-		DefaultID: 31141,
+	1150: { // minecraft:weathered_copper
+		BaseID:    33218,
+		DefaultID: 33218,
 	},
-	394: { // minecraft:weathered_copper_bars
-		BaseID:    9788,
-		DefaultID: 9819,
+	398: { // minecraft:weathered_copper_bars
+		BaseID:    10201,
+		DefaultID: 10232,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -8799,34 +9006,34 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1192: { // minecraft:weathered_copper_bulb
-		BaseID:    32901,
-		DefaultID: 32904,
+	1216: { // minecraft:weathered_copper_bulb
+		BaseID:    34978,
+		DefaultID: 34981,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	403: { // minecraft:weathered_copper_chain
-		BaseID:    9998,
-		DefaultID: 10001,
+	407: { // minecraft:weathered_copper_chain
+		BaseID:    10411,
+		DefaultID: 10414,
 		Properties: []Property{
 			{"axis", PropertyEnum, []string{"x", "y", "z"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1200: { // minecraft:weathered_copper_chest
-		BaseID:    32973,
-		DefaultID: 32974,
+	1224: { // minecraft:weathered_copper_chest
+		BaseID:    35050,
+		DefaultID: 35051,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"type", PropertyEnum, []string{"single", "left", "right"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1168: { // minecraft:weathered_copper_door
-		BaseID:    31981,
-		DefaultID: 31992,
+	1192: { // minecraft:weathered_copper_door
+		BaseID:    34058,
+		DefaultID: 34069,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"upper", "lower"}},
@@ -8835,33 +9042,33 @@ var blockStates = map[int32]*blockStateData{
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1208: { // minecraft:weathered_copper_golem_statue
-		BaseID:    33181,
-		DefaultID: 33182,
+	1232: { // minecraft:weathered_copper_golem_statue
+		BaseID:    35258,
+		DefaultID: 35259,
 		Properties: []Property{
 			{"copper_golem_pose", PropertyEnum, []string{"standing", "sitting", "running", "star"}},
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1184: { // minecraft:weathered_copper_grate
-		BaseID:    32881,
-		DefaultID: 32882,
+	1208: { // minecraft:weathered_copper_grate
+		BaseID:    34958,
+		DefaultID: 34959,
 		Properties: []Property{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	943: { // minecraft:weathered_copper_lantern
-		BaseID:    24210,
-		DefaultID: 24213,
+	953: { // minecraft:weathered_copper_lantern
+		BaseID:    25039,
+		DefaultID: 25042,
 		Properties: []Property{
 			{"hanging", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1176: { // minecraft:weathered_copper_trapdoor
-		BaseID:    32493,
-		DefaultID: 32508,
+	1200: { // minecraft:weathered_copper_trapdoor
+		BaseID:    34570,
+		DefaultID: 34585,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -8870,21 +9077,21 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1136: { // minecraft:weathered_cut_copper
-		BaseID:    31151,
-		DefaultID: 31151,
+	1160: { // minecraft:weathered_cut_copper
+		BaseID:    33228,
+		DefaultID: 33228,
 	},
-	1160: { // minecraft:weathered_cut_copper_slab
-		BaseID:    31817,
-		DefaultID: 31820,
+	1184: { // minecraft:weathered_cut_copper_slab
+		BaseID:    33894,
+		DefaultID: 33897,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1152: { // minecraft:weathered_cut_copper_stairs
-		BaseID:    31325,
-		DefaultID: 31336,
+	1176: { // minecraft:weathered_cut_copper_stairs
+		BaseID:    33402,
+		DefaultID: 33413,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -8892,25 +9099,25 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1216: { // minecraft:weathered_lightning_rod
-		BaseID:    33421,
-		DefaultID: 33440,
+	1240: { // minecraft:weathered_lightning_rod
+		BaseID:    35498,
+		DefaultID: 35517,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	968: { // minecraft:weeping_vines
-		BaseID:    24334,
-		DefaultID: 24334,
+	978: { // minecraft:weeping_vines
+		BaseID:    25163,
+		DefaultID: 25163,
 		Properties: []Property{
 			{"age", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25"}},
 		},
 	},
-	969: { // minecraft:weeping_vines_plant
-		BaseID:    24360,
-		DefaultID: 24360,
+	979: { // minecraft:weeping_vines_plant
+		BaseID:    25189,
+		DefaultID: 25189,
 	},
 	109: { // minecraft:wet_sponge
 		BaseID:    660,
@@ -8923,9 +9130,9 @@ var blockStates = map[int32]*blockStateData{
 			{"age", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7"}},
 		},
 	},
-	617: { // minecraft:white_banner
-		BaseID:    14774,
-		DefaultID: 14782,
+	626: { // minecraft:white_banner
+		BaseID:    15599,
+		DefaultID: 15607,
 		Properties: []Property{
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
@@ -8939,45 +9146,45 @@ var blockStates = map[int32]*blockStateData{
 			{"part", PropertyEnum, []string{"head", "foot"}},
 		},
 	},
-	1035: { // minecraft:white_candle
-		BaseID:    26469,
-		DefaultID: 26472,
+	1045: { // minecraft:white_candle
+		BaseID:    27298,
+		DefaultID: 27301,
 		Properties: []Property{
 			{"candles", PropertyInt, []string{"1", "2", "3", "4"}},
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1052: { // minecraft:white_candle_cake
-		BaseID:    26727,
-		DefaultID: 26728,
+	1062: { // minecraft:white_candle_cake
+		BaseID:    27556,
+		DefaultID: 27557,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	592: { // minecraft:white_carpet
-		BaseID:    14743,
-		DefaultID: 14743,
+	596: { // minecraft:white_carpet
+		BaseID:    15156,
+		DefaultID: 15156,
 	},
-	768: { // minecraft:white_concrete
-		BaseID:    17011,
-		DefaultID: 17011,
+	778: { // minecraft:white_concrete
+		BaseID:    17840,
+		DefaultID: 17840,
 	},
-	816: { // minecraft:white_concrete_powder
-		BaseID:    18403,
-		DefaultID: 18403,
+	826: { // minecraft:white_concrete_powder
+		BaseID:    19232,
+		DefaultID: 19232,
 	},
-	800: { // minecraft:white_concrete_slab
-		BaseID:    18307,
-		DefaultID: 18310,
+	810: { // minecraft:white_concrete_slab
+		BaseID:    19136,
+		DefaultID: 19139,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	784: { // minecraft:white_concrete_stairs
-		BaseID:    17027,
-		DefaultID: 17038,
+	794: { // minecraft:white_concrete_stairs
+		BaseID:    17856,
+		DefaultID: 17867,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -8985,27 +9192,27 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	752: { // minecraft:white_glazed_terracotta
-		BaseID:    16947,
-		DefaultID: 16947,
+	762: { // minecraft:white_glazed_terracotta
+		BaseID:    17776,
+		DefaultID: 17776,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
 	},
-	736: { // minecraft:white_shulker_box
-		BaseID:    16851,
-		DefaultID: 16855,
+	746: { // minecraft:white_shulker_box
+		BaseID:    17680,
+		DefaultID: 17684,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 		},
 	},
-	349: { // minecraft:white_stained_glass
-		BaseID:    8768,
-		DefaultID: 8768,
+	353: { // minecraft:white_stained_glass
+		BaseID:    9181,
+		DefaultID: 9181,
 	},
-	553: { // minecraft:white_stained_glass_pane
-		BaseID:    13227,
-		DefaultID: 13258,
+	557: { // minecraft:white_stained_glass_pane
+		BaseID:    13640,
+		DefaultID: 13671,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -9014,17 +9221,17 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	537: { // minecraft:white_terracotta
-		BaseID:    13211,
-		DefaultID: 13211,
+	541: { // minecraft:white_terracotta
+		BaseID:    13624,
+		DefaultID: 13624,
 	},
 	209: { // minecraft:white_tulip
 		BaseID:    3822,
 		DefaultID: 3822,
 	},
-	633: { // minecraft:white_wall_banner
-		BaseID:    15030,
-		DefaultID: 15030,
+	642: { // minecraft:white_wall_banner
+		BaseID:    15855,
+		DefaultID: 15855,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -9051,9 +9258,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1232: { // minecraft:wildflowers
-		BaseID:    33680,
-		DefaultID: 33680,
+	1257: { // minecraft:wildflowers
+		BaseID:    35797,
+		DefaultID: 35797,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"flower_amount", PropertyInt, []string{"1", "2", "3", "4"}},
@@ -9063,25 +9270,25 @@ var blockStates = map[int32]*blockStateData{
 		BaseID:    3826,
 		DefaultID: 3826,
 	},
-	508: { // minecraft:wither_skeleton_skull
-		BaseID:    12722,
-		DefaultID: 12738,
+	512: { // minecraft:wither_skeleton_skull
+		BaseID:    13135,
+		DefaultID: 13151,
 		Properties: []Property{
 			{"powered", PropertyBool, []string{"true", "false"}},
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
 	},
-	509: { // minecraft:wither_skeleton_wall_skull
-		BaseID:    12754,
-		DefaultID: 12755,
+	513: { // minecraft:wither_skeleton_wall_skull
+		BaseID:    13167,
+		DefaultID: 13168,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	621: { // minecraft:yellow_banner
-		BaseID:    14838,
-		DefaultID: 14846,
+	630: { // minecraft:yellow_banner
+		BaseID:    15663,
+		DefaultID: 15671,
 		Properties: []Property{
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
@@ -9095,45 +9302,45 @@ var blockStates = map[int32]*blockStateData{
 			{"part", PropertyEnum, []string{"head", "foot"}},
 		},
 	},
-	1039: { // minecraft:yellow_candle
-		BaseID:    26533,
-		DefaultID: 26536,
+	1049: { // minecraft:yellow_candle
+		BaseID:    27362,
+		DefaultID: 27365,
 		Properties: []Property{
 			{"candles", PropertyInt, []string{"1", "2", "3", "4"}},
 			{"lit", PropertyBool, []string{"true", "false"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	1056: { // minecraft:yellow_candle_cake
-		BaseID:    26735,
-		DefaultID: 26736,
+	1066: { // minecraft:yellow_candle_cake
+		BaseID:    27564,
+		DefaultID: 27565,
 		Properties: []Property{
 			{"lit", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	596: { // minecraft:yellow_carpet
-		BaseID:    14747,
-		DefaultID: 14747,
+	600: { // minecraft:yellow_carpet
+		BaseID:    15160,
+		DefaultID: 15160,
 	},
-	772: { // minecraft:yellow_concrete
-		BaseID:    17015,
-		DefaultID: 17015,
+	782: { // minecraft:yellow_concrete
+		BaseID:    17844,
+		DefaultID: 17844,
 	},
-	820: { // minecraft:yellow_concrete_powder
-		BaseID:    18407,
-		DefaultID: 18407,
+	830: { // minecraft:yellow_concrete_powder
+		BaseID:    19236,
+		DefaultID: 19236,
 	},
-	804: { // minecraft:yellow_concrete_slab
-		BaseID:    18331,
-		DefaultID: 18334,
+	814: { // minecraft:yellow_concrete_slab
+		BaseID:    19160,
+		DefaultID: 19163,
 		Properties: []Property{
 			{"type", PropertyEnum, []string{"top", "bottom", "double"}},
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	788: { // minecraft:yellow_concrete_stairs
-		BaseID:    17347,
-		DefaultID: 17358,
+	798: { // minecraft:yellow_concrete_stairs
+		BaseID:    18176,
+		DefaultID: 18187,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"half", PropertyEnum, []string{"top", "bottom"}},
@@ -9141,9 +9348,9 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	756: { // minecraft:yellow_glazed_terracotta
-		BaseID:    16963,
-		DefaultID: 16963,
+	766: { // minecraft:yellow_glazed_terracotta
+		BaseID:    17792,
+		DefaultID: 17792,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -9157,20 +9364,20 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	740: { // minecraft:yellow_shulker_box
-		BaseID:    16875,
-		DefaultID: 16879,
+	750: { // minecraft:yellow_shulker_box
+		BaseID:    17704,
+		DefaultID: 17708,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "east", "south", "west", "up", "down"}},
 		},
 	},
-	353: { // minecraft:yellow_stained_glass
-		BaseID:    8772,
-		DefaultID: 8772,
+	357: { // minecraft:yellow_stained_glass
+		BaseID:    9185,
+		DefaultID: 9185,
 	},
-	557: { // minecraft:yellow_stained_glass_pane
-		BaseID:    13355,
-		DefaultID: 13386,
+	561: { // minecraft:yellow_stained_glass_pane
+		BaseID:    13768,
+		DefaultID: 13799,
 		Properties: []Property{
 			{"east", PropertyBool, []string{"true", "false"}},
 			{"north", PropertyBool, []string{"true", "false"}},
@@ -9179,13 +9386,13 @@ var blockStates = map[int32]*blockStateData{
 			{"west", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	541: { // minecraft:yellow_terracotta
-		BaseID:    13215,
-		DefaultID: 13215,
+	545: { // minecraft:yellow_terracotta
+		BaseID:    13628,
+		DefaultID: 13628,
 	},
-	637: { // minecraft:yellow_wall_banner
-		BaseID:    15046,
-		DefaultID: 15046,
+	646: { // minecraft:yellow_wall_banner
+		BaseID:    15871,
+		DefaultID: 15871,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 		},
@@ -9212,17 +9419,17 @@ var blockStates = map[int32]*blockStateData{
 			{"waterlogged", PropertyBool, []string{"true", "false"}},
 		},
 	},
-	510: { // minecraft:zombie_head
-		BaseID:    12762,
-		DefaultID: 12778,
+	514: { // minecraft:zombie_head
+		BaseID:    13175,
+		DefaultID: 13191,
 		Properties: []Property{
 			{"powered", PropertyBool, []string{"true", "false"}},
 			{"rotation", PropertyInt, []string{"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"}},
 		},
 	},
-	511: { // minecraft:zombie_wall_head
-		BaseID:    12794,
-		DefaultID: 12795,
+	515: { // minecraft:zombie_wall_head
+		BaseID:    13207,
+		DefaultID: 13208,
 		Properties: []Property{
 			{"facing", PropertyEnum, []string{"north", "south", "west", "east"}},
 			{"powered", PropertyBool, []string{"true", "false"}},
@@ -9560,964 +9767,989 @@ var stateRanges = []stateRangeEntry{
 	{8589, 8597, 325},
 	{8597, 8598, 326},
 	{8598, 8599, 327},
-	{8599, 8615, 328},
-	{8615, 8616, 329},
-	{8616, 8617, 330},
-	{8617, 8633, 331},
-	{8633, 8635, 332},
-	{8635, 8667, 333},
-	{8667, 8668, 334},
-	{8668, 8669, 335},
-	{8669, 8670, 336},
-	{8670, 8673, 337},
-	{8673, 8676, 338},
-	{8676, 8677, 339},
-	{8677, 8681, 340},
-	{8681, 8682, 341},
-	{8682, 8686, 342},
-	{8686, 8687, 343},
-	{8687, 8689, 344},
-	{8689, 8693, 345},
-	{8693, 8697, 346},
-	{8697, 8704, 347},
-	{8704, 8768, 348},
-	{8768, 8769, 349},
-	{8769, 8770, 350},
-	{8770, 8771, 351},
-	{8771, 8772, 352},
-	{8772, 8773, 353},
-	{8773, 8774, 354},
-	{8774, 8775, 355},
-	{8775, 8776, 356},
-	{8776, 8777, 357},
-	{8777, 8778, 358},
-	{8778, 8779, 359},
-	{8779, 8780, 360},
-	{8780, 8781, 361},
-	{8781, 8782, 362},
-	{8782, 8783, 363},
-	{8783, 8784, 364},
-	{8784, 8848, 365},
-	{8848, 8912, 366},
-	{8912, 8976, 367},
-	{8976, 9040, 368},
-	{9040, 9104, 369},
-	{9104, 9168, 370},
-	{9168, 9232, 371},
-	{9232, 9296, 372},
-	{9296, 9360, 373},
-	{9360, 9424, 374},
-	{9424, 9488, 375},
-	{9488, 9489, 376},
-	{9489, 9490, 377},
-	{9490, 9491, 378},
-	{9491, 9492, 379},
-	{9492, 9493, 380},
-	{9493, 9494, 381},
-	{9494, 9495, 382},
-	{9495, 9496, 383},
-	{9496, 9497, 384},
-	{9497, 9498, 385},
-	{9498, 9499, 386},
-	{9499, 9500, 387},
-	{9500, 9564, 388},
-	{9564, 9628, 389},
-	{9628, 9692, 390},
-	{9692, 9724, 391},
-	{9724, 9756, 392},
-	{9756, 9788, 393},
-	{9788, 9820, 394},
-	{9820, 9852, 395},
-	{9852, 9884, 396},
-	{9884, 9916, 397},
-	{9916, 9948, 398},
-	{9948, 9980, 399},
-	{9980, 9986, 400},
-	{9986, 9992, 401},
-	{9992, 9998, 402},
-	{9998, 10004, 403},
-	{10004, 10010, 404},
-	{10010, 10016, 405},
-	{10016, 10022, 406},
-	{10022, 10028, 407},
-	{10028, 10034, 408},
-	{10034, 10066, 409},
-	{10066, 10067, 410},
-	{10067, 10068, 411},
-	{10068, 10072, 412},
-	{10072, 10076, 413},
-	{10076, 10084, 414},
-	{10084, 10092, 415},
-	{10092, 10124, 416},
-	{10124, 10252, 417},
-	{10252, 10380, 418},
-	{10380, 10412, 419},
-	{10412, 10492, 420},
-	{10492, 10572, 421},
-	{10572, 10652, 422},
-	{10652, 10654, 423},
-	{10654, 10655, 424},
-	{10655, 10656, 425},
-	{10656, 10657, 426},
-	{10657, 10737, 427},
-	{10737, 10743, 428},
-	{10743, 11067, 429},
-	{11067, 11068, 430},
-	{11068, 11069, 431},
-	{11069, 11101, 432},
-	{11101, 11181, 433},
-	{11181, 11185, 434},
-	{11185, 11186, 435},
-	{11186, 11194, 436},
-	{11194, 11195, 437},
-	{11195, 11198, 438},
-	{11198, 11199, 439},
-	{11199, 11202, 440},
-	{11202, 11203, 441},
-	{11203, 11211, 442},
-	{11211, 11212, 443},
-	{11212, 11213, 444},
-	{11213, 11215, 445},
-	{11215, 11227, 446},
-	{11227, 11235, 447},
-	{11235, 11315, 448},
-	{11315, 11316, 449},
-	{11316, 11317, 450},
-	{11317, 11325, 451},
-	{11325, 11341, 452},
-	{11341, 11469, 453},
-	{11469, 11470, 454},
-	{11470, 11550, 455},
-	{11550, 11630, 456},
-	{11630, 11710, 457},
-	{11710, 11722, 458},
-	{11722, 11723, 459},
-	{11723, 12047, 460},
-	{12047, 12371, 461},
-	{12371, 12372, 462},
-	{12372, 12373, 463},
-	{12373, 12374, 464},
-	{12374, 12375, 465},
-	{12375, 12376, 466},
-	{12376, 12377, 467},
-	{12377, 12378, 468},
-	{12378, 12379, 469},
-	{12379, 12380, 470},
-	{12380, 12381, 471},
-	{12381, 12382, 472},
-	{12382, 12383, 473},
-	{12383, 12384, 474},
-	{12384, 12385, 475},
-	{12385, 12386, 476},
-	{12386, 12387, 477},
-	{12387, 12388, 478},
-	{12388, 12389, 479},
-	{12389, 12390, 480},
-	{12390, 12391, 481},
-	{12391, 12392, 482},
-	{12392, 12393, 483},
-	{12393, 12394, 484},
-	{12394, 12395, 485},
-	{12395, 12396, 486},
-	{12396, 12397, 487},
-	{12397, 12398, 488},
-	{12398, 12399, 489},
-	{12399, 12400, 490},
-	{12400, 12401, 491},
-	{12401, 12402, 492},
-	{12402, 12410, 493},
-	{12410, 12418, 494},
-	{12418, 12442, 495},
-	{12442, 12466, 496},
-	{12466, 12490, 497},
-	{12490, 12514, 498},
-	{12514, 12538, 499},
-	{12538, 12562, 500},
-	{12562, 12586, 501},
-	{12586, 12610, 502},
-	{12610, 12634, 503},
-	{12634, 12658, 504},
-	{12658, 12682, 505},
-	{12682, 12714, 506},
-	{12714, 12722, 507},
-	{12722, 12754, 508},
-	{12754, 12762, 509},
-	{12762, 12794, 510},
-	{12794, 12802, 511},
-	{12802, 12834, 512},
-	{12834, 12842, 513},
-	{12842, 12874, 514},
-	{12874, 12882, 515},
-	{12882, 12914, 516},
-	{12914, 12922, 517},
-	{12922, 12954, 518},
-	{12954, 12962, 519},
-	{12962, 12966, 520},
-	{12966, 12970, 521},
-	{12970, 12974, 522},
-	{12974, 12998, 523},
-	{12998, 13014, 524},
-	{13014, 13030, 525},
-	{13030, 13046, 526},
-	{13046, 13078, 527},
-	{13078, 13079, 528},
-	{13079, 13080, 529},
-	{13080, 13090, 530},
-	{13090, 13091, 531},
-	{13091, 13092, 532},
-	{13092, 13095, 533},
-	{13095, 13175, 534},
-	{13175, 13199, 535},
-	{13199, 13211, 536},
-	{13211, 13212, 537},
-	{13212, 13213, 538},
-	{13213, 13214, 539},
-	{13214, 13215, 540},
-	{13215, 13216, 541},
-	{13216, 13217, 542},
-	{13217, 13218, 543},
-	{13218, 13219, 544},
-	{13219, 13220, 545},
-	{13220, 13221, 546},
-	{13221, 13222, 547},
-	{13222, 13223, 548},
-	{13223, 13224, 549},
-	{13224, 13225, 550},
-	{13225, 13226, 551},
-	{13226, 13227, 552},
-	{13227, 13259, 553},
-	{13259, 13291, 554},
-	{13291, 13323, 555},
-	{13323, 13355, 556},
-	{13355, 13387, 557},
-	{13387, 13419, 558},
-	{13419, 13451, 559},
-	{13451, 13483, 560},
-	{13483, 13515, 561},
-	{13515, 13547, 562},
-	{13547, 13579, 563},
-	{13579, 13611, 564},
-	{13611, 13643, 565},
-	{13643, 13675, 566},
-	{13675, 13707, 567},
-	{13707, 13739, 568},
-	{13739, 13819, 569},
-	{13819, 13899, 570},
-	{13899, 13979, 571},
-	{13979, 14059, 572},
-	{14059, 14139, 573},
-	{14139, 14219, 574},
-	{14219, 14299, 575},
-	{14299, 14379, 576},
-	{14379, 14380, 577},
-	{14380, 14382, 578},
-	{14382, 14414, 579},
-	{14414, 14478, 580},
-	{14478, 14479, 581},
-	{14479, 14480, 582},
-	{14480, 14481, 583},
-	{14481, 14561, 584},
-	{14561, 14641, 585},
-	{14641, 14721, 586},
-	{14721, 14727, 587},
-	{14727, 14733, 588},
-	{14733, 14739, 589},
-	{14739, 14740, 590},
-	{14740, 14743, 591},
-	{14743, 14744, 592},
-	{14744, 14745, 593},
-	{14745, 14746, 594},
-	{14746, 14747, 595},
-	{14747, 14748, 596},
-	{14748, 14749, 597},
-	{14749, 14750, 598},
-	{14750, 14751, 599},
-	{14751, 14752, 600},
-	{14752, 14753, 601},
-	{14753, 14754, 602},
-	{14754, 14755, 603},
-	{14755, 14756, 604},
-	{14756, 14757, 605},
-	{14757, 14758, 606},
-	{14758, 14759, 607},
-	{14759, 14760, 608},
-	{14760, 14761, 609},
-	{14761, 14762, 610},
-	{14762, 14764, 611},
-	{14764, 14766, 612},
-	{14766, 14768, 613},
-	{14768, 14770, 614},
-	{14770, 14772, 615},
-	{14772, 14774, 616},
-	{14774, 14790, 617},
-	{14790, 14806, 618},
-	{14806, 14822, 619},
-	{14822, 14838, 620},
-	{14838, 14854, 621},
-	{14854, 14870, 622},
-	{14870, 14886, 623},
-	{14886, 14902, 624},
-	{14902, 14918, 625},
-	{14918, 14934, 626},
-	{14934, 14950, 627},
-	{14950, 14966, 628},
-	{14966, 14982, 629},
-	{14982, 14998, 630},
-	{14998, 15014, 631},
-	{15014, 15030, 632},
-	{15030, 15034, 633},
-	{15034, 15038, 634},
-	{15038, 15042, 635},
-	{15042, 15046, 636},
-	{15046, 15050, 637},
-	{15050, 15054, 638},
-	{15054, 15058, 639},
-	{15058, 15062, 640},
-	{15062, 15066, 641},
-	{15066, 15070, 642},
-	{15070, 15074, 643},
-	{15074, 15078, 644},
-	{15078, 15082, 645},
-	{15082, 15086, 646},
-	{15086, 15090, 647},
-	{15090, 15094, 648},
-	{15094, 15095, 649},
-	{15095, 15096, 650},
-	{15096, 15097, 651},
-	{15097, 15177, 652},
-	{15177, 15183, 653},
-	{15183, 15189, 654},
-	{15189, 15195, 655},
-	{15195, 15201, 656},
-	{15201, 15207, 657},
-	{15207, 15213, 658},
-	{15213, 15219, 659},
-	{15219, 15225, 660},
-	{15225, 15231, 661},
-	{15231, 15237, 662},
-	{15237, 15243, 663},
-	{15243, 15249, 664},
-	{15249, 15255, 665},
-	{15255, 15261, 666},
-	{15261, 15267, 667},
-	{15267, 15273, 668},
-	{15273, 15279, 669},
-	{15279, 15285, 670},
-	{15285, 15291, 671},
-	{15291, 15297, 672},
-	{15297, 15303, 673},
-	{15303, 15309, 674},
-	{15309, 15315, 675},
-	{15315, 15321, 676},
-	{15321, 15322, 677},
-	{15322, 15328, 678},
-	{15328, 15329, 679},
-	{15329, 15330, 680},
-	{15330, 15331, 681},
-	{15331, 15363, 682},
-	{15363, 15395, 683},
-	{15395, 15427, 684},
-	{15427, 15459, 685},
-	{15459, 15491, 686},
-	{15491, 15523, 687},
-	{15523, 15555, 688},
-	{15555, 15587, 689},
-	{15587, 15619, 690},
-	{15619, 15651, 691},
-	{15651, 15683, 692},
-	{15683, 15715, 693},
-	{15715, 15747, 694},
-	{15747, 15779, 695},
-	{15779, 15811, 696},
-	{15811, 15843, 697},
-	{15843, 15875, 698},
-	{15875, 15907, 699},
-	{15907, 15939, 700},
-	{15939, 15971, 701},
-	{15971, 16035, 702},
-	{16035, 16099, 703},
-	{16099, 16163, 704},
-	{16163, 16227, 705},
-	{16227, 16291, 706},
-	{16291, 16355, 707},
-	{16355, 16419, 708},
-	{16419, 16483, 709},
-	{16483, 16547, 710},
-	{16547, 16611, 711},
-	{16611, 16617, 712},
-	{16617, 16681, 713},
-	{16681, 16687, 714},
-	{16687, 16688, 715},
-	{16688, 16694, 716},
-	{16694, 16697, 717},
-	{16697, 16777, 718},
-	{16777, 16778, 719},
-	{16778, 16780, 720},
-	{16780, 16790, 721},
-	{16790, 16792, 722},
-	{16792, 16796, 723},
-	{16796, 16797, 724},
-	{16797, 16798, 725},
-	{16798, 16810, 726},
-	{16810, 16822, 727},
-	{16822, 16826, 728},
-	{16826, 16827, 729},
-	{16827, 16828, 730},
-	{16828, 16829, 731},
-	{16829, 16832, 732},
-	{16832, 16833, 733},
-	{16833, 16845, 734},
-	{16845, 16851, 735},
-	{16851, 16857, 736},
-	{16857, 16863, 737},
-	{16863, 16869, 738},
-	{16869, 16875, 739},
-	{16875, 16881, 740},
-	{16881, 16887, 741},
-	{16887, 16893, 742},
-	{16893, 16899, 743},
-	{16899, 16905, 744},
-	{16905, 16911, 745},
-	{16911, 16917, 746},
-	{16917, 16923, 747},
-	{16923, 16929, 748},
-	{16929, 16935, 749},
-	{16935, 16941, 750},
-	{16941, 16947, 751},
-	{16947, 16951, 752},
-	{16951, 16955, 753},
-	{16955, 16959, 754},
-	{16959, 16963, 755},
-	{16963, 16967, 756},
-	{16967, 16971, 757},
-	{16971, 16975, 758},
-	{16975, 16979, 759},
-	{16979, 16983, 760},
-	{16983, 16987, 761},
-	{16987, 16991, 762},
-	{16991, 16995, 763},
-	{16995, 16999, 764},
-	{16999, 17003, 765},
-	{17003, 17007, 766},
-	{17007, 17011, 767},
-	{17011, 17012, 768},
-	{17012, 17013, 769},
-	{17013, 17014, 770},
-	{17014, 17015, 771},
-	{17015, 17016, 772},
-	{17016, 17017, 773},
-	{17017, 17018, 774},
-	{17018, 17019, 775},
-	{17019, 17020, 776},
-	{17020, 17021, 777},
-	{17021, 17022, 778},
-	{17022, 17023, 779},
-	{17023, 17024, 780},
-	{17024, 17025, 781},
-	{17025, 17026, 782},
-	{17026, 17027, 783},
-	{17027, 17107, 784},
-	{17107, 17187, 785},
-	{17187, 17267, 786},
-	{17267, 17347, 787},
-	{17347, 17427, 788},
-	{17427, 17507, 789},
-	{17507, 17587, 790},
-	{17587, 17667, 791},
-	{17667, 17747, 792},
-	{17747, 17827, 793},
-	{17827, 17907, 794},
-	{17907, 17987, 795},
-	{17987, 18067, 796},
-	{18067, 18147, 797},
-	{18147, 18227, 798},
-	{18227, 18307, 799},
-	{18307, 18313, 800},
-	{18313, 18319, 801},
-	{18319, 18325, 802},
-	{18325, 18331, 803},
-	{18331, 18337, 804},
-	{18337, 18343, 805},
-	{18343, 18349, 806},
-	{18349, 18355, 807},
-	{18355, 18361, 808},
-	{18361, 18367, 809},
-	{18367, 18373, 810},
-	{18373, 18379, 811},
-	{18379, 18385, 812},
-	{18385, 18391, 813},
-	{18391, 18397, 814},
-	{18397, 18403, 815},
-	{18403, 18404, 816},
-	{18404, 18405, 817},
-	{18405, 18406, 818},
-	{18406, 18407, 819},
-	{18407, 18408, 820},
-	{18408, 18409, 821},
-	{18409, 18410, 822},
-	{18410, 18411, 823},
-	{18411, 18412, 824},
-	{18412, 18413, 825},
-	{18413, 18414, 826},
-	{18414, 18415, 827},
-	{18415, 18416, 828},
-	{18416, 18417, 829},
-	{18417, 18418, 830},
-	{18418, 18419, 831},
-	{18419, 18445, 832},
-	{18445, 18446, 833},
-	{18446, 18447, 834},
-	{18447, 18459, 835},
-	{18459, 18462, 836},
-	{18462, 18494, 837},
-	{18494, 18495, 838},
-	{18495, 18496, 839},
-	{18496, 18497, 840},
-	{18497, 18498, 841},
-	{18498, 18499, 842},
-	{18499, 18500, 843},
-	{18500, 18501, 844},
-	{18501, 18502, 845},
-	{18502, 18503, 846},
-	{18503, 18504, 847},
-	{18504, 18506, 848},
-	{18506, 18508, 849},
-	{18508, 18510, 850},
-	{18510, 18512, 851},
-	{18512, 18514, 852},
-	{18514, 18516, 853},
-	{18516, 18518, 854},
-	{18518, 18520, 855},
-	{18520, 18522, 856},
-	{18522, 18524, 857},
-	{18524, 18526, 858},
-	{18526, 18528, 859},
-	{18528, 18530, 860},
-	{18530, 18532, 861},
-	{18532, 18534, 862},
-	{18534, 18536, 863},
-	{18536, 18538, 864},
-	{18538, 18540, 865},
-	{18540, 18542, 866},
-	{18542, 18544, 867},
-	{18544, 18552, 868},
-	{18552, 18560, 869},
-	{18560, 18568, 870},
-	{18568, 18576, 871},
-	{18576, 18584, 872},
-	{18584, 18592, 873},
-	{18592, 18600, 874},
-	{18600, 18608, 875},
-	{18608, 18616, 876},
-	{18616, 18624, 877},
-	{18624, 18632, 878},
-	{18632, 18633, 879},
-	{18633, 18635, 880},
-	{18635, 18636, 881},
-	{18636, 18648, 882},
-	{18648, 18649, 883},
-	{18649, 18650, 884},
-	{18650, 18651, 885},
-	{18651, 18653, 886},
-	{18653, 18733, 887},
-	{18733, 18813, 888},
-	{18813, 18893, 889},
-	{18893, 18973, 890},
-	{18973, 19053, 891},
-	{19053, 19133, 892},
-	{19133, 19213, 893},
-	{19213, 19293, 894},
-	{19293, 19373, 895},
-	{19373, 19453, 896},
-	{19453, 19533, 897},
-	{19533, 19613, 898},
-	{19613, 19693, 899},
-	{19693, 19773, 900},
-	{19773, 19779, 901},
-	{19779, 19785, 902},
-	{19785, 19791, 903},
-	{19791, 19797, 904},
-	{19797, 19803, 905},
-	{19803, 19809, 906},
-	{19809, 19815, 907},
-	{19815, 19821, 908},
-	{19821, 19827, 909},
-	{19827, 19833, 910},
-	{19833, 19839, 911},
-	{19839, 19845, 912},
-	{19845, 19851, 913},
-	{19851, 20175, 914},
-	{20175, 20499, 915},
-	{20499, 20823, 916},
-	{20823, 21147, 917},
-	{21147, 21471, 918},
-	{21471, 21795, 919},
-	{21795, 22119, 920},
-	{22119, 22443, 921},
-	{22443, 22767, 922},
-	{22767, 23091, 923},
-	{23091, 23415, 924},
-	{23415, 23739, 925},
-	{23739, 24063, 926},
-	{24063, 24095, 927},
-	{24095, 24099, 928},
-	{24099, 24111, 929},
-	{24111, 24119, 930},
-	{24119, 24127, 931},
-	{24127, 24128, 932},
-	{24128, 24129, 933},
-	{24129, 24141, 934},
-	{24141, 24157, 935},
-	{24157, 24158, 936},
-	{24158, 24162, 937},
-	{24162, 24194, 938},
-	{24194, 24198, 939},
-	{24198, 24202, 940},
-	{24202, 24206, 941},
-	{24206, 24210, 942},
-	{24210, 24214, 943},
-	{24214, 24218, 944},
-	{24218, 24222, 945},
-	{24222, 24226, 946},
-	{24226, 24230, 947},
-	{24230, 24234, 948},
-	{24234, 24266, 949},
-	{24266, 24298, 950},
-	{24298, 24302, 951},
-	{24302, 24305, 952},
-	{24305, 24308, 953},
-	{24308, 24311, 954},
-	{24311, 24314, 955},
-	{24314, 24315, 956},
-	{24315, 24316, 957},
-	{24316, 24317, 958},
-	{24317, 24318, 959},
-	{24318, 24319, 960},
-	{24319, 24322, 961},
-	{24322, 24325, 962},
-	{24325, 24328, 963},
-	{24328, 24331, 964},
-	{24331, 24332, 965},
-	{24332, 24333, 966},
-	{24333, 24334, 967},
-	{24334, 24360, 968},
-	{24360, 24361, 969},
-	{24361, 24387, 970},
-	{24387, 24388, 971},
-	{24388, 24389, 972},
-	{24389, 24390, 973},
-	{24390, 24391, 974},
-	{24391, 24397, 975},
-	{24397, 24403, 976},
-	{24403, 24405, 977},
-	{24405, 24407, 978},
-	{24407, 24439, 979},
-	{24439, 24471, 980},
-	{24471, 24535, 981},
-	{24535, 24599, 982},
-	{24599, 24631, 983},
-	{24631, 24663, 984},
-	{24663, 24743, 985},
-	{24743, 24823, 986},
-	{24823, 24847, 987},
-	{24847, 24871, 988},
-	{24871, 24935, 989},
-	{24935, 24999, 990},
-	{24999, 25031, 991},
-	{25031, 25063, 992},
-	{25063, 25071, 993},
-	{25071, 25079, 994},
-	{25079, 25083, 995},
-	{25083, 25095, 996},
-	{25095, 25099, 997},
-	{25099, 25100, 998},
-	{25100, 25109, 999},
-	{25109, 25125, 1000},
-	{25125, 25149, 1001},
-	{25149, 25173, 1002},
-	{25173, 25174, 1003},
-	{25174, 25175, 1004},
-	{25175, 25176, 1005},
-	{25176, 25177, 1006},
-	{25177, 25178, 1007},
-	{25178, 25183, 1008},
-	{25183, 25184, 1009},
-	{25184, 25185, 1010},
-	{25185, 25186, 1011},
-	{25186, 25187, 1012},
-	{25187, 25188, 1013},
-	{25188, 25189, 1014},
-	{25189, 25269, 1015},
-	{25269, 25593, 1016},
-	{25593, 25599, 1017},
-	{25599, 25600, 1018},
-	{25600, 25601, 1019},
-	{25601, 25602, 1020},
-	{25602, 25603, 1021},
-	{25603, 25609, 1022},
-	{25609, 25689, 1023},
-	{25689, 26013, 1024},
-	{26013, 26014, 1025},
-	{26014, 26094, 1026},
-	{26094, 26100, 1027},
-	{26100, 26102, 1028},
-	{26102, 26126, 1029},
-	{26126, 26450, 1030},
-	{26450, 26451, 1031},
-	{26451, 26452, 1032},
-	{26452, 26453, 1033},
-	{26453, 26469, 1034},
-	{26469, 26485, 1035},
-	{26485, 26501, 1036},
-	{26501, 26517, 1037},
-	{26517, 26533, 1038},
-	{26533, 26549, 1039},
-	{26549, 26565, 1040},
-	{26565, 26581, 1041},
-	{26581, 26597, 1042},
-	{26597, 26613, 1043},
-	{26613, 26629, 1044},
-	{26629, 26645, 1045},
-	{26645, 26661, 1046},
-	{26661, 26677, 1047},
-	{26677, 26693, 1048},
-	{26693, 26709, 1049},
-	{26709, 26725, 1050},
-	{26725, 26727, 1051},
-	{26727, 26729, 1052},
-	{26729, 26731, 1053},
-	{26731, 26733, 1054},
-	{26733, 26735, 1055},
-	{26735, 26737, 1056},
-	{26737, 26739, 1057},
-	{26739, 26741, 1058},
-	{26741, 26743, 1059},
-	{26743, 26745, 1060},
-	{26745, 26747, 1061},
-	{26747, 26749, 1062},
-	{26749, 26751, 1063},
-	{26751, 26753, 1064},
-	{26753, 26755, 1065},
-	{26755, 26757, 1066},
-	{26757, 26759, 1067},
-	{26759, 26760, 1068},
-	{26760, 26761, 1069},
-	{26761, 26773, 1070},
-	{26773, 26785, 1071},
-	{26785, 26797, 1072},
-	{26797, 26809, 1073},
-	{26809, 26810, 1074},
-	{26810, 26816, 1075},
-	{26816, 26896, 1076},
-	{26896, 27220, 1077},
-	{27220, 27221, 1078},
-	{27221, 27227, 1079},
-	{27227, 27307, 1080},
-	{27307, 27631, 1081},
-	{27631, 27632, 1082},
-	{27632, 27633, 1083},
-	{27633, 27639, 1084},
-	{27639, 27719, 1085},
-	{27719, 28043, 1086},
-	{28043, 28044, 1087},
-	{28044, 28045, 1088},
-	{28045, 28050, 1089},
-	{28050, 28056, 1090},
-	{28056, 28136, 1091},
-	{28136, 28460, 1092},
-	{28460, 28461, 1093},
-	{28461, 28467, 1094},
-	{28467, 28547, 1095},
-	{28547, 28871, 1096},
-	{28871, 28872, 1097},
-	{28872, 28878, 1098},
-	{28878, 28958, 1099},
-	{28958, 29282, 1100},
-	{29282, 29283, 1101},
-	{29283, 29284, 1102},
-	{29284, 29290, 1103},
-	{29290, 29370, 1104},
-	{29370, 29694, 1105},
-	{29694, 29695, 1106},
-	{29695, 29701, 1107},
-	{29701, 29781, 1108},
-	{29781, 30105, 1109},
-	{30105, 30106, 1110},
-	{30106, 30112, 1111},
-	{30112, 30192, 1112},
-	{30192, 30516, 1113},
-	{30516, 30517, 1114},
-	{30517, 30518, 1115},
-	{30518, 30519, 1116},
-	{30519, 30520, 1117},
-	{30520, 30616, 1118},
-	{30616, 31000, 1119},
-	{31000, 31001, 1120},
-	{31001, 31129, 1121},
-	{31129, 31131, 1122},
-	{31131, 31139, 1123},
-	{31139, 31140, 1124},
-	{31140, 31141, 1125},
-	{31141, 31142, 1126},
-	{31142, 31143, 1127},
-	{31143, 31144, 1128},
-	{31144, 31145, 1129},
-	{31145, 31146, 1130},
-	{31146, 31147, 1131},
-	{31147, 31148, 1132},
-	{31148, 31149, 1133},
-	{31149, 31150, 1134},
-	{31150, 31151, 1135},
-	{31151, 31152, 1136},
-	{31152, 31153, 1137},
-	{31153, 31154, 1138},
-	{31154, 31155, 1139},
-	{31155, 31156, 1140},
-	{31156, 31157, 1141},
-	{31157, 31158, 1142},
-	{31158, 31159, 1143},
-	{31159, 31160, 1144},
-	{31160, 31161, 1145},
-	{31161, 31162, 1146},
-	{31162, 31163, 1147},
-	{31163, 31164, 1148},
-	{31164, 31165, 1149},
-	{31165, 31245, 1150},
-	{31245, 31325, 1151},
-	{31325, 31405, 1152},
-	{31405, 31485, 1153},
-	{31485, 31565, 1154},
-	{31565, 31645, 1155},
-	{31645, 31725, 1156},
-	{31725, 31805, 1157},
-	{31805, 31811, 1158},
-	{31811, 31817, 1159},
-	{31817, 31823, 1160},
-	{31823, 31829, 1161},
-	{31829, 31835, 1162},
-	{31835, 31841, 1163},
-	{31841, 31847, 1164},
-	{31847, 31853, 1165},
-	{31853, 31917, 1166},
-	{31917, 31981, 1167},
-	{31981, 32045, 1168},
-	{32045, 32109, 1169},
-	{32109, 32173, 1170},
-	{32173, 32237, 1171},
-	{32237, 32301, 1172},
-	{32301, 32365, 1173},
-	{32365, 32429, 1174},
-	{32429, 32493, 1175},
-	{32493, 32557, 1176},
-	{32557, 32621, 1177},
-	{32621, 32685, 1178},
-	{32685, 32749, 1179},
-	{32749, 32813, 1180},
-	{32813, 32877, 1181},
-	{32877, 32879, 1182},
-	{32879, 32881, 1183},
-	{32881, 32883, 1184},
-	{32883, 32885, 1185},
-	{32885, 32887, 1186},
-	{32887, 32889, 1187},
-	{32889, 32891, 1188},
-	{32891, 32893, 1189},
-	{32893, 32897, 1190},
-	{32897, 32901, 1191},
-	{32901, 32905, 1192},
-	{32905, 32909, 1193},
-	{32909, 32913, 1194},
-	{32913, 32917, 1195},
-	{32917, 32921, 1196},
-	{32921, 32925, 1197},
-	{32925, 32949, 1198},
-	{32949, 32973, 1199},
-	{32973, 32997, 1200},
-	{32997, 33021, 1201},
-	{33021, 33045, 1202},
-	{33045, 33069, 1203},
-	{33069, 33093, 1204},
-	{33093, 33117, 1205},
-	{33117, 33149, 1206},
-	{33149, 33181, 1207},
-	{33181, 33213, 1208},
-	{33213, 33245, 1209},
-	{33245, 33277, 1210},
-	{33277, 33309, 1211},
-	{33309, 33341, 1212},
-	{33341, 33373, 1213},
-	{33373, 33397, 1214},
-	{33397, 33421, 1215},
-	{33421, 33445, 1216},
-	{33445, 33469, 1217},
-	{33469, 33493, 1218},
-	{33493, 33517, 1219},
-	{33517, 33541, 1220},
-	{33541, 33565, 1221},
-	{33565, 33566, 1222},
-	{33566, 33586, 1223},
-	{33586, 33606, 1224},
-	{33606, 33658, 1225},
-	{33658, 33660, 1226},
-	{33660, 33661, 1227},
-	{33661, 33662, 1228},
-	{33662, 33663, 1229},
-	{33663, 33664, 1230},
-	{33664, 33680, 1231},
-	{33680, 33696, 1232},
-	{33696, 33712, 1233},
-	{33712, 33713, 1234},
-	{33713, 33745, 1235},
-	{33745, 33753, 1236},
-	{33753, 33769, 1237},
-	{33769, 33771, 1238},
-	{33771, 33772, 1239},
-	{33772, 33773, 1240},
-	{33773, 33776, 1241},
-	{33776, 33777, 1242},
-	{33777, 33857, 1243},
-	{33857, 33863, 1244},
-	{33863, 34187, 1245},
-	{34187, 34188, 1246},
-	{34188, 34268, 1247},
-	{34268, 34274, 1248},
-	{34274, 34598, 1249},
-	{34598, 34599, 1250},
-	{34599, 34679, 1251},
-	{34679, 34685, 1252},
-	{34685, 35009, 1253},
-	{35009, 35010, 1254},
-	{35010, 35090, 1255},
-	{35090, 35096, 1256},
-	{35096, 35420, 1257},
-	{35420, 35421, 1258},
-	{35421, 35422, 1259},
-	{35422, 35423, 1260},
-	{35423, 35426, 1261},
-	{35426, 35427, 1262},
-	{35427, 35428, 1263},
-	{35428, 35429, 1264},
-	{35429, 35430, 1265},
-	{35430, 35431, 1266},
-	{35431, 35432, 1267},
-	{35432, 35435, 1268},
-	{35435, 35438, 1269},
-	{35438, 35441, 1270},
-	{35441, 35442, 1271},
-	{35442, 35443, 1272},
-	{35443, 35459, 1273},
-	{35459, 35507, 1274},
-	{35507, 35519, 1275},
-	{35519, 35551, 1276},
-	{35551, 35553, 1277},
-	{35553, 35554, 1278},
-	{35554, 35716, 1279},
-	{35716, 35718, 1280},
-	{35718, 35719, 1281},
-	{35719, 35720, 1282},
-	{35720, 35721, 1283},
-	{35721, 35722, 1284},
-	{35722, 35723, 1285},
+	{8599, 8600, 328},
+	{8600, 8606, 329},
+	{8606, 8686, 330},
+	{8686, 9010, 331},
+	{9010, 9026, 332},
+	{9026, 9027, 333},
+	{9027, 9028, 334},
+	{9028, 9044, 335},
+	{9044, 9048, 336},
+	{9048, 9080, 337},
+	{9080, 9081, 338},
+	{9081, 9082, 339},
+	{9082, 9083, 340},
+	{9083, 9086, 341},
+	{9086, 9089, 342},
+	{9089, 9090, 343},
+	{9090, 9094, 344},
+	{9094, 9095, 345},
+	{9095, 9099, 346},
+	{9099, 9100, 347},
+	{9100, 9102, 348},
+	{9102, 9106, 349},
+	{9106, 9110, 350},
+	{9110, 9117, 351},
+	{9117, 9181, 352},
+	{9181, 9182, 353},
+	{9182, 9183, 354},
+	{9183, 9184, 355},
+	{9184, 9185, 356},
+	{9185, 9186, 357},
+	{9186, 9187, 358},
+	{9187, 9188, 359},
+	{9188, 9189, 360},
+	{9189, 9190, 361},
+	{9190, 9191, 362},
+	{9191, 9192, 363},
+	{9192, 9193, 364},
+	{9193, 9194, 365},
+	{9194, 9195, 366},
+	{9195, 9196, 367},
+	{9196, 9197, 368},
+	{9197, 9261, 369},
+	{9261, 9325, 370},
+	{9325, 9389, 371},
+	{9389, 9453, 372},
+	{9453, 9517, 373},
+	{9517, 9581, 374},
+	{9581, 9645, 375},
+	{9645, 9709, 376},
+	{9709, 9773, 377},
+	{9773, 9837, 378},
+	{9837, 9901, 379},
+	{9901, 9902, 380},
+	{9902, 9903, 381},
+	{9903, 9904, 382},
+	{9904, 9905, 383},
+	{9905, 9906, 384},
+	{9906, 9907, 385},
+	{9907, 9908, 386},
+	{9908, 9909, 387},
+	{9909, 9910, 388},
+	{9910, 9911, 389},
+	{9911, 9912, 390},
+	{9912, 9913, 391},
+	{9913, 9977, 392},
+	{9977, 10041, 393},
+	{10041, 10105, 394},
+	{10105, 10137, 395},
+	{10137, 10169, 396},
+	{10169, 10201, 397},
+	{10201, 10233, 398},
+	{10233, 10265, 399},
+	{10265, 10297, 400},
+	{10297, 10329, 401},
+	{10329, 10361, 402},
+	{10361, 10393, 403},
+	{10393, 10399, 404},
+	{10399, 10405, 405},
+	{10405, 10411, 406},
+	{10411, 10417, 407},
+	{10417, 10423, 408},
+	{10423, 10429, 409},
+	{10429, 10435, 410},
+	{10435, 10441, 411},
+	{10441, 10447, 412},
+	{10447, 10479, 413},
+	{10479, 10480, 414},
+	{10480, 10481, 415},
+	{10481, 10485, 416},
+	{10485, 10489, 417},
+	{10489, 10497, 418},
+	{10497, 10505, 419},
+	{10505, 10537, 420},
+	{10537, 10665, 421},
+	{10665, 10793, 422},
+	{10793, 10825, 423},
+	{10825, 10905, 424},
+	{10905, 10985, 425},
+	{10985, 11065, 426},
+	{11065, 11067, 427},
+	{11067, 11068, 428},
+	{11068, 11069, 429},
+	{11069, 11070, 430},
+	{11070, 11150, 431},
+	{11150, 11156, 432},
+	{11156, 11480, 433},
+	{11480, 11481, 434},
+	{11481, 11482, 435},
+	{11482, 11514, 436},
+	{11514, 11594, 437},
+	{11594, 11598, 438},
+	{11598, 11599, 439},
+	{11599, 11607, 440},
+	{11607, 11608, 441},
+	{11608, 11611, 442},
+	{11611, 11612, 443},
+	{11612, 11615, 444},
+	{11615, 11616, 445},
+	{11616, 11624, 446},
+	{11624, 11625, 447},
+	{11625, 11626, 448},
+	{11626, 11628, 449},
+	{11628, 11640, 450},
+	{11640, 11648, 451},
+	{11648, 11728, 452},
+	{11728, 11729, 453},
+	{11729, 11730, 454},
+	{11730, 11738, 455},
+	{11738, 11754, 456},
+	{11754, 11882, 457},
+	{11882, 11883, 458},
+	{11883, 11963, 459},
+	{11963, 12043, 460},
+	{12043, 12123, 461},
+	{12123, 12135, 462},
+	{12135, 12136, 463},
+	{12136, 12460, 464},
+	{12460, 12784, 465},
+	{12784, 12785, 466},
+	{12785, 12786, 467},
+	{12786, 12787, 468},
+	{12787, 12788, 469},
+	{12788, 12789, 470},
+	{12789, 12790, 471},
+	{12790, 12791, 472},
+	{12791, 12792, 473},
+	{12792, 12793, 474},
+	{12793, 12794, 475},
+	{12794, 12795, 476},
+	{12795, 12796, 477},
+	{12796, 12797, 478},
+	{12797, 12798, 479},
+	{12798, 12799, 480},
+	{12799, 12800, 481},
+	{12800, 12801, 482},
+	{12801, 12802, 483},
+	{12802, 12803, 484},
+	{12803, 12804, 485},
+	{12804, 12805, 486},
+	{12805, 12806, 487},
+	{12806, 12807, 488},
+	{12807, 12808, 489},
+	{12808, 12809, 490},
+	{12809, 12810, 491},
+	{12810, 12811, 492},
+	{12811, 12812, 493},
+	{12812, 12813, 494},
+	{12813, 12814, 495},
+	{12814, 12815, 496},
+	{12815, 12823, 497},
+	{12823, 12831, 498},
+	{12831, 12855, 499},
+	{12855, 12879, 500},
+	{12879, 12903, 501},
+	{12903, 12927, 502},
+	{12927, 12951, 503},
+	{12951, 12975, 504},
+	{12975, 12999, 505},
+	{12999, 13023, 506},
+	{13023, 13047, 507},
+	{13047, 13071, 508},
+	{13071, 13095, 509},
+	{13095, 13127, 510},
+	{13127, 13135, 511},
+	{13135, 13167, 512},
+	{13167, 13175, 513},
+	{13175, 13207, 514},
+	{13207, 13215, 515},
+	{13215, 13247, 516},
+	{13247, 13255, 517},
+	{13255, 13287, 518},
+	{13287, 13295, 519},
+	{13295, 13327, 520},
+	{13327, 13335, 521},
+	{13335, 13367, 522},
+	{13367, 13375, 523},
+	{13375, 13379, 524},
+	{13379, 13383, 525},
+	{13383, 13387, 526},
+	{13387, 13411, 527},
+	{13411, 13427, 528},
+	{13427, 13443, 529},
+	{13443, 13459, 530},
+	{13459, 13491, 531},
+	{13491, 13492, 532},
+	{13492, 13493, 533},
+	{13493, 13503, 534},
+	{13503, 13504, 535},
+	{13504, 13505, 536},
+	{13505, 13508, 537},
+	{13508, 13588, 538},
+	{13588, 13612, 539},
+	{13612, 13624, 540},
+	{13624, 13625, 541},
+	{13625, 13626, 542},
+	{13626, 13627, 543},
+	{13627, 13628, 544},
+	{13628, 13629, 545},
+	{13629, 13630, 546},
+	{13630, 13631, 547},
+	{13631, 13632, 548},
+	{13632, 13633, 549},
+	{13633, 13634, 550},
+	{13634, 13635, 551},
+	{13635, 13636, 552},
+	{13636, 13637, 553},
+	{13637, 13638, 554},
+	{13638, 13639, 555},
+	{13639, 13640, 556},
+	{13640, 13672, 557},
+	{13672, 13704, 558},
+	{13704, 13736, 559},
+	{13736, 13768, 560},
+	{13768, 13800, 561},
+	{13800, 13832, 562},
+	{13832, 13864, 563},
+	{13864, 13896, 564},
+	{13896, 13928, 565},
+	{13928, 13960, 566},
+	{13960, 13992, 567},
+	{13992, 14024, 568},
+	{14024, 14056, 569},
+	{14056, 14088, 570},
+	{14088, 14120, 571},
+	{14120, 14152, 572},
+	{14152, 14232, 573},
+	{14232, 14312, 574},
+	{14312, 14392, 575},
+	{14392, 14472, 576},
+	{14472, 14552, 577},
+	{14552, 14632, 578},
+	{14632, 14712, 579},
+	{14712, 14792, 580},
+	{14792, 14793, 581},
+	{14793, 14795, 582},
+	{14795, 14827, 583},
+	{14827, 14891, 584},
+	{14891, 14892, 585},
+	{14892, 14893, 586},
+	{14893, 14894, 587},
+	{14894, 14974, 588},
+	{14974, 15054, 589},
+	{15054, 15134, 590},
+	{15134, 15140, 591},
+	{15140, 15146, 592},
+	{15146, 15152, 593},
+	{15152, 15153, 594},
+	{15153, 15156, 595},
+	{15156, 15157, 596},
+	{15157, 15158, 597},
+	{15158, 15159, 598},
+	{15159, 15160, 599},
+	{15160, 15161, 600},
+	{15161, 15162, 601},
+	{15162, 15163, 602},
+	{15163, 15164, 603},
+	{15164, 15165, 604},
+	{15165, 15166, 605},
+	{15166, 15167, 606},
+	{15167, 15168, 607},
+	{15168, 15169, 608},
+	{15169, 15170, 609},
+	{15170, 15171, 610},
+	{15171, 15172, 611},
+	{15172, 15173, 612},
+	{15173, 15174, 613},
+	{15174, 15175, 614},
+	{15175, 15176, 615},
+	{15176, 15182, 616},
+	{15182, 15262, 617},
+	{15262, 15586, 618},
+	{15586, 15587, 619},
+	{15587, 15589, 620},
+	{15589, 15591, 621},
+	{15591, 15593, 622},
+	{15593, 15595, 623},
+	{15595, 15597, 624},
+	{15597, 15599, 625},
+	{15599, 15615, 626},
+	{15615, 15631, 627},
+	{15631, 15647, 628},
+	{15647, 15663, 629},
+	{15663, 15679, 630},
+	{15679, 15695, 631},
+	{15695, 15711, 632},
+	{15711, 15727, 633},
+	{15727, 15743, 634},
+	{15743, 15759, 635},
+	{15759, 15775, 636},
+	{15775, 15791, 637},
+	{15791, 15807, 638},
+	{15807, 15823, 639},
+	{15823, 15839, 640},
+	{15839, 15855, 641},
+	{15855, 15859, 642},
+	{15859, 15863, 643},
+	{15863, 15867, 644},
+	{15867, 15871, 645},
+	{15871, 15875, 646},
+	{15875, 15879, 647},
+	{15879, 15883, 648},
+	{15883, 15887, 649},
+	{15887, 15891, 650},
+	{15891, 15895, 651},
+	{15895, 15899, 652},
+	{15899, 15903, 653},
+	{15903, 15907, 654},
+	{15907, 15911, 655},
+	{15911, 15915, 656},
+	{15915, 15919, 657},
+	{15919, 15920, 658},
+	{15920, 15921, 659},
+	{15921, 15922, 660},
+	{15922, 16002, 661},
+	{16002, 16008, 662},
+	{16008, 16014, 663},
+	{16014, 16020, 664},
+	{16020, 16026, 665},
+	{16026, 16032, 666},
+	{16032, 16038, 667},
+	{16038, 16044, 668},
+	{16044, 16050, 669},
+	{16050, 16056, 670},
+	{16056, 16062, 671},
+	{16062, 16068, 672},
+	{16068, 16074, 673},
+	{16074, 16080, 674},
+	{16080, 16086, 675},
+	{16086, 16092, 676},
+	{16092, 16098, 677},
+	{16098, 16104, 678},
+	{16104, 16110, 679},
+	{16110, 16116, 680},
+	{16116, 16122, 681},
+	{16122, 16128, 682},
+	{16128, 16134, 683},
+	{16134, 16140, 684},
+	{16140, 16146, 685},
+	{16146, 16147, 686},
+	{16147, 16153, 687},
+	{16153, 16154, 688},
+	{16154, 16155, 689},
+	{16155, 16156, 690},
+	{16156, 16188, 691},
+	{16188, 16220, 692},
+	{16220, 16252, 693},
+	{16252, 16284, 694},
+	{16284, 16316, 695},
+	{16316, 16348, 696},
+	{16348, 16380, 697},
+	{16380, 16412, 698},
+	{16412, 16444, 699},
+	{16444, 16476, 700},
+	{16476, 16508, 701},
+	{16508, 16540, 702},
+	{16540, 16572, 703},
+	{16572, 16604, 704},
+	{16604, 16636, 705},
+	{16636, 16668, 706},
+	{16668, 16700, 707},
+	{16700, 16732, 708},
+	{16732, 16764, 709},
+	{16764, 16796, 710},
+	{16796, 16860, 711},
+	{16860, 16924, 712},
+	{16924, 16988, 713},
+	{16988, 17052, 714},
+	{17052, 17116, 715},
+	{17116, 17180, 716},
+	{17180, 17244, 717},
+	{17244, 17308, 718},
+	{17308, 17372, 719},
+	{17372, 17436, 720},
+	{17436, 17442, 721},
+	{17442, 17506, 722},
+	{17506, 17512, 723},
+	{17512, 17513, 724},
+	{17513, 17519, 725},
+	{17519, 17522, 726},
+	{17522, 17602, 727},
+	{17602, 17603, 728},
+	{17603, 17605, 729},
+	{17605, 17615, 730},
+	{17615, 17617, 731},
+	{17617, 17621, 732},
+	{17621, 17622, 733},
+	{17622, 17623, 734},
+	{17623, 17635, 735},
+	{17635, 17647, 736},
+	{17647, 17651, 737},
+	{17651, 17655, 738},
+	{17655, 17656, 739},
+	{17656, 17657, 740},
+	{17657, 17658, 741},
+	{17658, 17661, 742},
+	{17661, 17662, 743},
+	{17662, 17674, 744},
+	{17674, 17680, 745},
+	{17680, 17686, 746},
+	{17686, 17692, 747},
+	{17692, 17698, 748},
+	{17698, 17704, 749},
+	{17704, 17710, 750},
+	{17710, 17716, 751},
+	{17716, 17722, 752},
+	{17722, 17728, 753},
+	{17728, 17734, 754},
+	{17734, 17740, 755},
+	{17740, 17746, 756},
+	{17746, 17752, 757},
+	{17752, 17758, 758},
+	{17758, 17764, 759},
+	{17764, 17770, 760},
+	{17770, 17776, 761},
+	{17776, 17780, 762},
+	{17780, 17784, 763},
+	{17784, 17788, 764},
+	{17788, 17792, 765},
+	{17792, 17796, 766},
+	{17796, 17800, 767},
+	{17800, 17804, 768},
+	{17804, 17808, 769},
+	{17808, 17812, 770},
+	{17812, 17816, 771},
+	{17816, 17820, 772},
+	{17820, 17824, 773},
+	{17824, 17828, 774},
+	{17828, 17832, 775},
+	{17832, 17836, 776},
+	{17836, 17840, 777},
+	{17840, 17841, 778},
+	{17841, 17842, 779},
+	{17842, 17843, 780},
+	{17843, 17844, 781},
+	{17844, 17845, 782},
+	{17845, 17846, 783},
+	{17846, 17847, 784},
+	{17847, 17848, 785},
+	{17848, 17849, 786},
+	{17849, 17850, 787},
+	{17850, 17851, 788},
+	{17851, 17852, 789},
+	{17852, 17853, 790},
+	{17853, 17854, 791},
+	{17854, 17855, 792},
+	{17855, 17856, 793},
+	{17856, 17936, 794},
+	{17936, 18016, 795},
+	{18016, 18096, 796},
+	{18096, 18176, 797},
+	{18176, 18256, 798},
+	{18256, 18336, 799},
+	{18336, 18416, 800},
+	{18416, 18496, 801},
+	{18496, 18576, 802},
+	{18576, 18656, 803},
+	{18656, 18736, 804},
+	{18736, 18816, 805},
+	{18816, 18896, 806},
+	{18896, 18976, 807},
+	{18976, 19056, 808},
+	{19056, 19136, 809},
+	{19136, 19142, 810},
+	{19142, 19148, 811},
+	{19148, 19154, 812},
+	{19154, 19160, 813},
+	{19160, 19166, 814},
+	{19166, 19172, 815},
+	{19172, 19178, 816},
+	{19178, 19184, 817},
+	{19184, 19190, 818},
+	{19190, 19196, 819},
+	{19196, 19202, 820},
+	{19202, 19208, 821},
+	{19208, 19214, 822},
+	{19214, 19220, 823},
+	{19220, 19226, 824},
+	{19226, 19232, 825},
+	{19232, 19233, 826},
+	{19233, 19234, 827},
+	{19234, 19235, 828},
+	{19235, 19236, 829},
+	{19236, 19237, 830},
+	{19237, 19238, 831},
+	{19238, 19239, 832},
+	{19239, 19240, 833},
+	{19240, 19241, 834},
+	{19241, 19242, 835},
+	{19242, 19243, 836},
+	{19243, 19244, 837},
+	{19244, 19245, 838},
+	{19245, 19246, 839},
+	{19246, 19247, 840},
+	{19247, 19248, 841},
+	{19248, 19274, 842},
+	{19274, 19275, 843},
+	{19275, 19276, 844},
+	{19276, 19288, 845},
+	{19288, 19291, 846},
+	{19291, 19323, 847},
+	{19323, 19324, 848},
+	{19324, 19325, 849},
+	{19325, 19326, 850},
+	{19326, 19327, 851},
+	{19327, 19328, 852},
+	{19328, 19329, 853},
+	{19329, 19330, 854},
+	{19330, 19331, 855},
+	{19331, 19332, 856},
+	{19332, 19333, 857},
+	{19333, 19335, 858},
+	{19335, 19337, 859},
+	{19337, 19339, 860},
+	{19339, 19341, 861},
+	{19341, 19343, 862},
+	{19343, 19345, 863},
+	{19345, 19347, 864},
+	{19347, 19349, 865},
+	{19349, 19351, 866},
+	{19351, 19353, 867},
+	{19353, 19355, 868},
+	{19355, 19357, 869},
+	{19357, 19359, 870},
+	{19359, 19361, 871},
+	{19361, 19363, 872},
+	{19363, 19365, 873},
+	{19365, 19367, 874},
+	{19367, 19369, 875},
+	{19369, 19371, 876},
+	{19371, 19373, 877},
+	{19373, 19381, 878},
+	{19381, 19389, 879},
+	{19389, 19397, 880},
+	{19397, 19405, 881},
+	{19405, 19413, 882},
+	{19413, 19421, 883},
+	{19421, 19429, 884},
+	{19429, 19437, 885},
+	{19437, 19445, 886},
+	{19445, 19453, 887},
+	{19453, 19461, 888},
+	{19461, 19462, 889},
+	{19462, 19464, 890},
+	{19464, 19465, 891},
+	{19465, 19477, 892},
+	{19477, 19478, 893},
+	{19478, 19479, 894},
+	{19479, 19480, 895},
+	{19480, 19482, 896},
+	{19482, 19562, 897},
+	{19562, 19642, 898},
+	{19642, 19722, 899},
+	{19722, 19802, 900},
+	{19802, 19882, 901},
+	{19882, 19962, 902},
+	{19962, 20042, 903},
+	{20042, 20122, 904},
+	{20122, 20202, 905},
+	{20202, 20282, 906},
+	{20282, 20362, 907},
+	{20362, 20442, 908},
+	{20442, 20522, 909},
+	{20522, 20602, 910},
+	{20602, 20608, 911},
+	{20608, 20614, 912},
+	{20614, 20620, 913},
+	{20620, 20626, 914},
+	{20626, 20632, 915},
+	{20632, 20638, 916},
+	{20638, 20644, 917},
+	{20644, 20650, 918},
+	{20650, 20656, 919},
+	{20656, 20662, 920},
+	{20662, 20668, 921},
+	{20668, 20674, 922},
+	{20674, 20680, 923},
+	{20680, 21004, 924},
+	{21004, 21328, 925},
+	{21328, 21652, 926},
+	{21652, 21976, 927},
+	{21976, 22300, 928},
+	{22300, 22624, 929},
+	{22624, 22948, 930},
+	{22948, 23272, 931},
+	{23272, 23596, 932},
+	{23596, 23920, 933},
+	{23920, 24244, 934},
+	{24244, 24568, 935},
+	{24568, 24892, 936},
+	{24892, 24924, 937},
+	{24924, 24928, 938},
+	{24928, 24940, 939},
+	{24940, 24948, 940},
+	{24948, 24956, 941},
+	{24956, 24957, 942},
+	{24957, 24958, 943},
+	{24958, 24970, 944},
+	{24970, 24986, 945},
+	{24986, 24987, 946},
+	{24987, 24991, 947},
+	{24991, 25023, 948},
+	{25023, 25027, 949},
+	{25027, 25031, 950},
+	{25031, 25035, 951},
+	{25035, 25039, 952},
+	{25039, 25043, 953},
+	{25043, 25047, 954},
+	{25047, 25051, 955},
+	{25051, 25055, 956},
+	{25055, 25059, 957},
+	{25059, 25063, 958},
+	{25063, 25095, 959},
+	{25095, 25127, 960},
+	{25127, 25131, 961},
+	{25131, 25134, 962},
+	{25134, 25137, 963},
+	{25137, 25140, 964},
+	{25140, 25143, 965},
+	{25143, 25144, 966},
+	{25144, 25145, 967},
+	{25145, 25146, 968},
+	{25146, 25147, 969},
+	{25147, 25148, 970},
+	{25148, 25151, 971},
+	{25151, 25154, 972},
+	{25154, 25157, 973},
+	{25157, 25160, 974},
+	{25160, 25161, 975},
+	{25161, 25162, 976},
+	{25162, 25163, 977},
+	{25163, 25189, 978},
+	{25189, 25190, 979},
+	{25190, 25216, 980},
+	{25216, 25217, 981},
+	{25217, 25218, 982},
+	{25218, 25219, 983},
+	{25219, 25220, 984},
+	{25220, 25226, 985},
+	{25226, 25232, 986},
+	{25232, 25234, 987},
+	{25234, 25236, 988},
+	{25236, 25268, 989},
+	{25268, 25300, 990},
+	{25300, 25364, 991},
+	{25364, 25428, 992},
+	{25428, 25460, 993},
+	{25460, 25492, 994},
+	{25492, 25572, 995},
+	{25572, 25652, 996},
+	{25652, 25676, 997},
+	{25676, 25700, 998},
+	{25700, 25764, 999},
+	{25764, 25828, 1000},
+	{25828, 25860, 1001},
+	{25860, 25892, 1002},
+	{25892, 25900, 1003},
+	{25900, 25908, 1004},
+	{25908, 25912, 1005},
+	{25912, 25924, 1006},
+	{25924, 25928, 1007},
+	{25928, 25929, 1008},
+	{25929, 25938, 1009},
+	{25938, 25954, 1010},
+	{25954, 25978, 1011},
+	{25978, 26002, 1012},
+	{26002, 26003, 1013},
+	{26003, 26004, 1014},
+	{26004, 26005, 1015},
+	{26005, 26006, 1016},
+	{26006, 26007, 1017},
+	{26007, 26012, 1018},
+	{26012, 26013, 1019},
+	{26013, 26014, 1020},
+	{26014, 26015, 1021},
+	{26015, 26016, 1022},
+	{26016, 26017, 1023},
+	{26017, 26018, 1024},
+	{26018, 26098, 1025},
+	{26098, 26422, 1026},
+	{26422, 26428, 1027},
+	{26428, 26429, 1028},
+	{26429, 26430, 1029},
+	{26430, 26431, 1030},
+	{26431, 26432, 1031},
+	{26432, 26438, 1032},
+	{26438, 26518, 1033},
+	{26518, 26842, 1034},
+	{26842, 26843, 1035},
+	{26843, 26923, 1036},
+	{26923, 26929, 1037},
+	{26929, 26931, 1038},
+	{26931, 26955, 1039},
+	{26955, 27279, 1040},
+	{27279, 27280, 1041},
+	{27280, 27281, 1042},
+	{27281, 27282, 1043},
+	{27282, 27298, 1044},
+	{27298, 27314, 1045},
+	{27314, 27330, 1046},
+	{27330, 27346, 1047},
+	{27346, 27362, 1048},
+	{27362, 27378, 1049},
+	{27378, 27394, 1050},
+	{27394, 27410, 1051},
+	{27410, 27426, 1052},
+	{27426, 27442, 1053},
+	{27442, 27458, 1054},
+	{27458, 27474, 1055},
+	{27474, 27490, 1056},
+	{27490, 27506, 1057},
+	{27506, 27522, 1058},
+	{27522, 27538, 1059},
+	{27538, 27554, 1060},
+	{27554, 27556, 1061},
+	{27556, 27558, 1062},
+	{27558, 27560, 1063},
+	{27560, 27562, 1064},
+	{27562, 27564, 1065},
+	{27564, 27566, 1066},
+	{27566, 27568, 1067},
+	{27568, 27570, 1068},
+	{27570, 27572, 1069},
+	{27572, 27574, 1070},
+	{27574, 27576, 1071},
+	{27576, 27578, 1072},
+	{27578, 27580, 1073},
+	{27580, 27582, 1074},
+	{27582, 27584, 1075},
+	{27584, 27586, 1076},
+	{27586, 27588, 1077},
+	{27588, 27589, 1078},
+	{27589, 27601, 1079},
+	{27601, 27602, 1080},
+	{27602, 27614, 1081},
+	{27614, 27626, 1082},
+	{27626, 27638, 1083},
+	{27638, 27650, 1084},
+	{27650, 27651, 1085},
+	{27651, 27657, 1086},
+	{27657, 27737, 1087},
+	{27737, 28061, 1088},
+	{28061, 28062, 1089},
+	{28062, 28068, 1090},
+	{28068, 28148, 1091},
+	{28148, 28472, 1092},
+	{28472, 28473, 1093},
+	{28473, 28474, 1094},
+	{28474, 28480, 1095},
+	{28480, 28560, 1096},
+	{28560, 28884, 1097},
+	{28884, 28885, 1098},
+	{28885, 28886, 1099},
+	{28886, 28891, 1100},
+	{28891, 28897, 1101},
+	{28897, 28977, 1102},
+	{28977, 29301, 1103},
+	{29301, 29302, 1104},
+	{29302, 29308, 1105},
+	{29308, 29388, 1106},
+	{29388, 29712, 1107},
+	{29712, 29713, 1108},
+	{29713, 29719, 1109},
+	{29719, 29799, 1110},
+	{29799, 30123, 1111},
+	{30123, 30124, 1112},
+	{30124, 30125, 1113},
+	{30125, 30131, 1114},
+	{30131, 30211, 1115},
+	{30211, 30535, 1116},
+	{30535, 30536, 1117},
+	{30536, 30542, 1118},
+	{30542, 30622, 1119},
+	{30622, 30946, 1120},
+	{30946, 30947, 1121},
+	{30947, 30953, 1122},
+	{30953, 31033, 1123},
+	{31033, 31357, 1124},
+	{31357, 31358, 1125},
+	{31358, 31359, 1126},
+	{31359, 31362, 1127},
+	{31362, 31368, 1128},
+	{31368, 31448, 1129},
+	{31448, 31772, 1130},
+	{31772, 31773, 1131},
+	{31773, 31779, 1132},
+	{31779, 31859, 1133},
+	{31859, 32183, 1134},
+	{32183, 32184, 1135},
+	{32184, 32190, 1136},
+	{32190, 32270, 1137},
+	{32270, 32594, 1138},
+	{32594, 32595, 1139},
+	{32595, 32596, 1140},
+	{32596, 32692, 1141},
+	{32692, 33076, 1142},
+	{33076, 33077, 1143},
+	{33077, 33205, 1144},
+	{33205, 33207, 1145},
+	{33207, 33215, 1146},
+	{33215, 33216, 1147},
+	{33216, 33217, 1148},
+	{33217, 33218, 1149},
+	{33218, 33219, 1150},
+	{33219, 33220, 1151},
+	{33220, 33221, 1152},
+	{33221, 33222, 1153},
+	{33222, 33223, 1154},
+	{33223, 33224, 1155},
+	{33224, 33225, 1156},
+	{33225, 33226, 1157},
+	{33226, 33227, 1158},
+	{33227, 33228, 1159},
+	{33228, 33229, 1160},
+	{33229, 33230, 1161},
+	{33230, 33231, 1162},
+	{33231, 33232, 1163},
+	{33232, 33233, 1164},
+	{33233, 33234, 1165},
+	{33234, 33235, 1166},
+	{33235, 33236, 1167},
+	{33236, 33237, 1168},
+	{33237, 33238, 1169},
+	{33238, 33239, 1170},
+	{33239, 33240, 1171},
+	{33240, 33241, 1172},
+	{33241, 33242, 1173},
+	{33242, 33322, 1174},
+	{33322, 33402, 1175},
+	{33402, 33482, 1176},
+	{33482, 33562, 1177},
+	{33562, 33642, 1178},
+	{33642, 33722, 1179},
+	{33722, 33802, 1180},
+	{33802, 33882, 1181},
+	{33882, 33888, 1182},
+	{33888, 33894, 1183},
+	{33894, 33900, 1184},
+	{33900, 33906, 1185},
+	{33906, 33912, 1186},
+	{33912, 33918, 1187},
+	{33918, 33924, 1188},
+	{33924, 33930, 1189},
+	{33930, 33994, 1190},
+	{33994, 34058, 1191},
+	{34058, 34122, 1192},
+	{34122, 34186, 1193},
+	{34186, 34250, 1194},
+	{34250, 34314, 1195},
+	{34314, 34378, 1196},
+	{34378, 34442, 1197},
+	{34442, 34506, 1198},
+	{34506, 34570, 1199},
+	{34570, 34634, 1200},
+	{34634, 34698, 1201},
+	{34698, 34762, 1202},
+	{34762, 34826, 1203},
+	{34826, 34890, 1204},
+	{34890, 34954, 1205},
+	{34954, 34956, 1206},
+	{34956, 34958, 1207},
+	{34958, 34960, 1208},
+	{34960, 34962, 1209},
+	{34962, 34964, 1210},
+	{34964, 34966, 1211},
+	{34966, 34968, 1212},
+	{34968, 34970, 1213},
+	{34970, 34974, 1214},
+	{34974, 34978, 1215},
+	{34978, 34982, 1216},
+	{34982, 34986, 1217},
+	{34986, 34990, 1218},
+	{34990, 34994, 1219},
+	{34994, 34998, 1220},
+	{34998, 35002, 1221},
+	{35002, 35026, 1222},
+	{35026, 35050, 1223},
+	{35050, 35074, 1224},
+	{35074, 35098, 1225},
+	{35098, 35122, 1226},
+	{35122, 35146, 1227},
+	{35146, 35170, 1228},
+	{35170, 35194, 1229},
+	{35194, 35226, 1230},
+	{35226, 35258, 1231},
+	{35258, 35290, 1232},
+	{35290, 35322, 1233},
+	{35322, 35354, 1234},
+	{35354, 35386, 1235},
+	{35386, 35418, 1236},
+	{35418, 35450, 1237},
+	{35450, 35474, 1238},
+	{35474, 35498, 1239},
+	{35498, 35522, 1240},
+	{35522, 35546, 1241},
+	{35546, 35570, 1242},
+	{35570, 35594, 1243},
+	{35594, 35618, 1244},
+	{35618, 35642, 1245},
+	{35642, 35643, 1246},
+	{35643, 35683, 1247},
+	{35683, 35703, 1248},
+	{35703, 35723, 1249},
+	{35723, 35775, 1250},
+	{35775, 35777, 1251},
+	{35777, 35778, 1252},
+	{35778, 35779, 1253},
+	{35779, 35780, 1254},
+	{35780, 35781, 1255},
+	{35781, 35797, 1256},
+	{35797, 35813, 1257},
+	{35813, 35829, 1258},
+	{35829, 35830, 1259},
+	{35830, 35862, 1260},
+	{35862, 35870, 1261},
+	{35870, 35886, 1262},
+	{35886, 35888, 1263},
+	{35888, 35889, 1264},
+	{35889, 35890, 1265},
+	{35890, 35893, 1266},
+	{35893, 35894, 1267},
+	{35894, 35974, 1268},
+	{35974, 35980, 1269},
+	{35980, 36304, 1270},
+	{36304, 36305, 1271},
+	{36305, 36385, 1272},
+	{36385, 36391, 1273},
+	{36391, 36715, 1274},
+	{36715, 36716, 1275},
+	{36716, 36796, 1276},
+	{36796, 36802, 1277},
+	{36802, 37126, 1278},
+	{37126, 37127, 1279},
+	{37127, 37207, 1280},
+	{37207, 37213, 1281},
+	{37213, 37537, 1282},
+	{37537, 37538, 1283},
+	{37538, 37539, 1284},
+	{37539, 37540, 1285},
+	{37540, 37543, 1286},
+	{37543, 37544, 1287},
+	{37544, 37545, 1288},
+	{37545, 37546, 1289},
+	{37546, 37547, 1290},
+	{37547, 37548, 1291},
+	{37548, 37549, 1292},
+	{37549, 37552, 1293},
+	{37552, 37555, 1294},
+	{37555, 37558, 1295},
+	{37558, 37559, 1296},
+	{37559, 37560, 1297},
+	{37560, 37576, 1298},
+	{37576, 37624, 1299},
+	{37624, 37636, 1300},
+	{37636, 37668, 1301},
+	{37668, 37670, 1302},
+	{37670, 37671, 1303},
+	{37671, 37833, 1304},
+	{37833, 37835, 1305},
+	{37835, 37836, 1306},
+	{37836, 37837, 1307},
+	{37837, 37838, 1308},
+	{37838, 37839, 1309},
+	{37839, 37840, 1310},
 }
 
 // blockEntityTypes maps each block with a block entity (BlockState.hasBlockEntity)
@@ -10533,30 +10765,30 @@ var blockEntityTypes = map[int32]string{
 	264:  "minecraft:sign",                    // minecraft:bamboo_sign
 	305:  "minecraft:hanging_sign",            // minecraft:bamboo_wall_hanging_sign
 	279:  "minecraft:sign",                    // minecraft:bamboo_wall_sign
-	929:  "minecraft:barrel",                  // minecraft:barrel
-	459:  "minecraft:beacon",                  // minecraft:beacon
-	1001: "minecraft:beehive",                 // minecraft:bee_nest
-	1002: "minecraft:beehive",                 // minecraft:beehive
-	938:  "minecraft:bell",                    // minecraft:bell
+	939:  "minecraft:barrel",                  // minecraft:barrel
+	463:  "minecraft:beacon",                  // minecraft:beacon
+	1011: "minecraft:beehive",                 // minecraft:bee_nest
+	1012: "minecraft:beehive",                 // minecraft:beehive
+	948:  "minecraft:bell",                    // minecraft:bell
 	282:  "minecraft:hanging_sign",            // minecraft:birch_hanging_sign
 	225:  "minecraft:shelf",                   // minecraft:birch_shelf
 	256:  "minecraft:sign",                    // minecraft:birch_sign
 	295:  "minecraft:hanging_sign",            // minecraft:birch_wall_hanging_sign
 	271:  "minecraft:sign",                    // minecraft:birch_wall_sign
-	632:  "minecraft:banner",                  // minecraft:black_banner
-	751:  "minecraft:shulker_box",             // minecraft:black_shulker_box
-	648:  "minecraft:banner",                  // minecraft:black_wall_banner
-	931:  "minecraft:blast_furnace",           // minecraft:blast_furnace
-	628:  "minecraft:banner",                  // minecraft:blue_banner
-	747:  "minecraft:shulker_box",             // minecraft:blue_shulker_box
-	644:  "minecraft:banner",                  // minecraft:blue_wall_banner
-	436:  "minecraft:brewing_stand",           // minecraft:brewing_stand
-	629:  "minecraft:banner",                  // minecraft:brown_banner
-	748:  "minecraft:shulker_box",             // minecraft:brown_shulker_box
-	645:  "minecraft:banner",                  // minecraft:brown_wall_banner
-	1119: "minecraft:calibrated_sculk_sensor", // minecraft:calibrated_sculk_sensor
-	949:  "minecraft:campfire",                // minecraft:campfire
-	727:  "minecraft:command_block",           // minecraft:chain_command_block
+	641:  "minecraft:banner",                  // minecraft:black_banner
+	761:  "minecraft:shulker_box",             // minecraft:black_shulker_box
+	657:  "minecraft:banner",                  // minecraft:black_wall_banner
+	941:  "minecraft:blast_furnace",           // minecraft:blast_furnace
+	637:  "minecraft:banner",                  // minecraft:blue_banner
+	757:  "minecraft:shulker_box",             // minecraft:blue_shulker_box
+	653:  "minecraft:banner",                  // minecraft:blue_wall_banner
+	440:  "minecraft:brewing_stand",           // minecraft:brewing_stand
+	638:  "minecraft:banner",                  // minecraft:brown_banner
+	758:  "minecraft:shulker_box",             // minecraft:brown_shulker_box
+	654:  "minecraft:banner",                  // minecraft:brown_wall_banner
+	1142: "minecraft:calibrated_sculk_sensor", // minecraft:calibrated_sculk_sensor
+	959:  "minecraft:campfire",                // minecraft:campfire
+	736:  "minecraft:command_block",           // minecraft:chain_command_block
 	284:  "minecraft:hanging_sign",            // minecraft:cherry_hanging_sign
 	226:  "minecraft:shelf",                   // minecraft:cherry_shelf
 	258:  "minecraft:sign",                    // minecraft:cherry_sign
@@ -10564,68 +10796,68 @@ var blockEntityTypes = map[int32]string{
 	273:  "minecraft:sign",                    // minecraft:cherry_wall_sign
 	245:  "minecraft:chest",                   // minecraft:chest
 	222:  "minecraft:chiseled_bookshelf",      // minecraft:chiseled_bookshelf
-	458:  "minecraft:command_block",           // minecraft:command_block
-	526:  "minecraft:comparator",              // minecraft:comparator
-	880:  "minecraft:conduit",                 // minecraft:conduit
-	1198: "minecraft:chest",                   // minecraft:copper_chest
-	1206: "minecraft:copper_golem_statue",     // minecraft:copper_golem_statue
-	1274: "minecraft:crafter",                 // minecraft:crafter
+	462:  "minecraft:command_block",           // minecraft:command_block
+	530:  "minecraft:comparator",              // minecraft:comparator
+	890:  "minecraft:conduit",                 // minecraft:conduit
+	1222: "minecraft:chest",                   // minecraft:copper_chest
+	1230: "minecraft:copper_golem_statue",     // minecraft:copper_golem_statue
+	1299: "minecraft:crafter",                 // minecraft:crafter
 	243:  "minecraft:creaking_heart",          // minecraft:creaking_heart
-	514:  "minecraft:skull",                   // minecraft:creeper_head
-	515:  "minecraft:skull",                   // minecraft:creeper_wall_head
+	518:  "minecraft:skull",                   // minecraft:creeper_head
+	519:  "minecraft:skull",                   // minecraft:creeper_wall_head
 	288:  "minecraft:hanging_sign",            // minecraft:crimson_hanging_sign
 	227:  "minecraft:shelf",                   // minecraft:crimson_shelf
-	991:  "minecraft:sign",                    // minecraft:crimson_sign
+	1001: "minecraft:sign",                    // minecraft:crimson_sign
 	303:  "minecraft:hanging_sign",            // minecraft:crimson_wall_hanging_sign
-	993:  "minecraft:sign",                    // minecraft:crimson_wall_sign
-	626:  "minecraft:banner",                  // minecraft:cyan_banner
-	745:  "minecraft:shulker_box",             // minecraft:cyan_shulker_box
-	642:  "minecraft:banner",                  // minecraft:cyan_wall_banner
+	1003: "minecraft:sign",                    // minecraft:crimson_wall_sign
+	635:  "minecraft:banner",                  // minecraft:cyan_banner
+	755:  "minecraft:shulker_box",             // minecraft:cyan_shulker_box
+	651:  "minecraft:banner",                  // minecraft:cyan_wall_banner
 	286:  "minecraft:hanging_sign",            // minecraft:dark_oak_hanging_sign
 	228:  "minecraft:shelf",                   // minecraft:dark_oak_shelf
 	260:  "minecraft:sign",                    // minecraft:dark_oak_sign
 	299:  "minecraft:hanging_sign",            // minecraft:dark_oak_wall_hanging_sign
 	275:  "minecraft:sign",                    // minecraft:dark_oak_wall_sign
-	527:  "minecraft:daylight_detector",       // minecraft:daylight_detector
-	1273: "minecraft:decorated_pot",           // minecraft:decorated_pot
+	531:  "minecraft:daylight_detector",       // minecraft:daylight_detector
+	1298: "minecraft:decorated_pot",           // minecraft:decorated_pot
 	114:  "minecraft:dispenser",               // minecraft:dispenser
-	516:  "minecraft:skull",                   // minecraft:dragon_head
-	517:  "minecraft:skull",                   // minecraft:dragon_wall_head
-	536:  "minecraft:dropper",                 // minecraft:dropper
-	435:  "minecraft:enchanting_table",        // minecraft:enchanting_table
-	725:  "minecraft:end_gateway",             // minecraft:end_gateway
-	441:  "minecraft:end_portal",              // minecraft:end_portal
-	451:  "minecraft:ender_chest",             // minecraft:ender_chest
-	1199: "minecraft:chest",                   // minecraft:exposed_copper_chest
-	1207: "minecraft:copper_golem_statue",     // minecraft:exposed_copper_golem_statue
+	520:  "minecraft:skull",                   // minecraft:dragon_head
+	521:  "minecraft:skull",                   // minecraft:dragon_wall_head
+	540:  "minecraft:dropper",                 // minecraft:dropper
+	439:  "minecraft:enchanting_table",        // minecraft:enchanting_table
+	734:  "minecraft:end_gateway",             // minecraft:end_gateway
+	445:  "minecraft:end_portal",              // minecraft:end_portal
+	455:  "minecraft:ender_chest",             // minecraft:ender_chest
+	1223: "minecraft:chest",                   // minecraft:exposed_copper_chest
+	1231: "minecraft:copper_golem_statue",     // minecraft:exposed_copper_golem_statue
 	253:  "minecraft:furnace",                 // minecraft:furnace
-	624:  "minecraft:banner",                  // minecraft:gray_banner
-	743:  "minecraft:shulker_box",             // minecraft:gray_shulker_box
-	640:  "minecraft:banner",                  // minecraft:gray_wall_banner
-	630:  "minecraft:banner",                  // minecraft:green_banner
-	749:  "minecraft:shulker_box",             // minecraft:green_shulker_box
-	646:  "minecraft:banner",                  // minecraft:green_wall_banner
-	530:  "minecraft:hopper",                  // minecraft:hopper
-	996:  "minecraft:jigsaw",                  // minecraft:jigsaw
-	332:  "minecraft:jukebox",                 // minecraft:jukebox
+	633:  "minecraft:banner",                  // minecraft:gray_banner
+	753:  "minecraft:shulker_box",             // minecraft:gray_shulker_box
+	649:  "minecraft:banner",                  // minecraft:gray_wall_banner
+	639:  "minecraft:banner",                  // minecraft:green_banner
+	759:  "minecraft:shulker_box",             // minecraft:green_shulker_box
+	655:  "minecraft:banner",                  // minecraft:green_wall_banner
+	534:  "minecraft:hopper",                  // minecraft:hopper
+	1006: "minecraft:jigsaw",                  // minecraft:jigsaw
+	336:  "minecraft:jukebox",                 // minecraft:jukebox
 	285:  "minecraft:hanging_sign",            // minecraft:jungle_hanging_sign
 	229:  "minecraft:shelf",                   // minecraft:jungle_shelf
 	259:  "minecraft:sign",                    // minecraft:jungle_sign
 	298:  "minecraft:hanging_sign",            // minecraft:jungle_wall_hanging_sign
 	274:  "minecraft:sign",                    // minecraft:jungle_wall_sign
-	935:  "minecraft:lectern",                 // minecraft:lectern
-	620:  "minecraft:banner",                  // minecraft:light_blue_banner
-	739:  "minecraft:shulker_box",             // minecraft:light_blue_shulker_box
-	636:  "minecraft:banner",                  // minecraft:light_blue_wall_banner
-	625:  "minecraft:banner",                  // minecraft:light_gray_banner
-	744:  "minecraft:shulker_box",             // minecraft:light_gray_shulker_box
-	641:  "minecraft:banner",                  // minecraft:light_gray_wall_banner
-	622:  "minecraft:banner",                  // minecraft:lime_banner
-	741:  "minecraft:shulker_box",             // minecraft:lime_shulker_box
-	638:  "minecraft:banner",                  // minecraft:lime_wall_banner
-	619:  "minecraft:banner",                  // minecraft:magenta_banner
-	738:  "minecraft:shulker_box",             // minecraft:magenta_shulker_box
-	635:  "minecraft:banner",                  // minecraft:magenta_wall_banner
+	945:  "minecraft:lectern",                 // minecraft:lectern
+	629:  "minecraft:banner",                  // minecraft:light_blue_banner
+	749:  "minecraft:shulker_box",             // minecraft:light_blue_shulker_box
+	645:  "minecraft:banner",                  // minecraft:light_blue_wall_banner
+	634:  "minecraft:banner",                  // minecraft:light_gray_banner
+	754:  "minecraft:shulker_box",             // minecraft:light_gray_shulker_box
+	650:  "minecraft:banner",                  // minecraft:light_gray_wall_banner
+	631:  "minecraft:banner",                  // minecraft:lime_banner
+	751:  "minecraft:shulker_box",             // minecraft:lime_shulker_box
+	647:  "minecraft:banner",                  // minecraft:lime_wall_banner
+	628:  "minecraft:banner",                  // minecraft:magenta_banner
+	748:  "minecraft:shulker_box",             // minecraft:magenta_shulker_box
+	644:  "minecraft:banner",                  // minecraft:magenta_wall_banner
 	290:  "minecraft:hanging_sign",            // minecraft:mangrove_hanging_sign
 	230:  "minecraft:shelf",                   // minecraft:mangrove_shelf
 	262:  "minecraft:sign",                    // minecraft:mangrove_sign
@@ -10637,81 +10869,81 @@ var blockEntityTypes = map[int32]string{
 	254:  "minecraft:sign",                    // minecraft:oak_sign
 	293:  "minecraft:hanging_sign",            // minecraft:oak_wall_hanging_sign
 	269:  "minecraft:sign",                    // minecraft:oak_wall_sign
-	618:  "minecraft:banner",                  // minecraft:orange_banner
-	737:  "minecraft:shulker_box",             // minecraft:orange_shulker_box
-	634:  "minecraft:banner",                  // minecraft:orange_wall_banner
-	1201: "minecraft:chest",                   // minecraft:oxidized_copper_chest
-	1209: "minecraft:copper_golem_statue",     // minecraft:oxidized_copper_golem_statue
+	627:  "minecraft:banner",                  // minecraft:orange_banner
+	747:  "minecraft:shulker_box",             // minecraft:orange_shulker_box
+	643:  "minecraft:banner",                  // minecraft:orange_wall_banner
+	1225: "minecraft:chest",                   // minecraft:oxidized_copper_chest
+	1233: "minecraft:copper_golem_statue",     // minecraft:oxidized_copper_golem_statue
 	287:  "minecraft:hanging_sign",            // minecraft:pale_oak_hanging_sign
 	232:  "minecraft:shelf",                   // minecraft:pale_oak_shelf
 	261:  "minecraft:sign",                    // minecraft:pale_oak_sign
 	300:  "minecraft:hanging_sign",            // minecraft:pale_oak_wall_hanging_sign
 	276:  "minecraft:sign",                    // minecraft:pale_oak_wall_sign
-	518:  "minecraft:skull",                   // minecraft:piglin_head
-	519:  "minecraft:skull",                   // minecraft:piglin_wall_head
-	623:  "minecraft:banner",                  // minecraft:pink_banner
-	742:  "minecraft:shulker_box",             // minecraft:pink_shulker_box
-	639:  "minecraft:banner",                  // minecraft:pink_wall_banner
-	512:  "minecraft:skull",                   // minecraft:player_head
-	513:  "minecraft:skull",                   // minecraft:player_wall_head
+	522:  "minecraft:skull",                   // minecraft:piglin_head
+	523:  "minecraft:skull",                   // minecraft:piglin_wall_head
+	632:  "minecraft:banner",                  // minecraft:pink_banner
+	752:  "minecraft:shulker_box",             // minecraft:pink_shulker_box
+	648:  "minecraft:banner",                  // minecraft:pink_wall_banner
+	516:  "minecraft:skull",                   // minecraft:player_head
+	517:  "minecraft:skull",                   // minecraft:player_wall_head
 	291:  "minecraft:hanging_sign",            // minecraft:poplar_hanging_sign
 	233:  "minecraft:shelf",                   // minecraft:poplar_shelf
 	263:  "minecraft:sign",                    // minecraft:poplar_sign
 	302:  "minecraft:hanging_sign",            // minecraft:poplar_wall_hanging_sign
 	278:  "minecraft:sign",                    // minecraft:poplar_wall_sign
-	1089: "minecraft:potent_sulfur",           // minecraft:potent_sulfur
-	627:  "minecraft:banner",                  // minecraft:purple_banner
-	746:  "minecraft:shulker_box",             // minecraft:purple_shulker_box
-	643:  "minecraft:banner",                  // minecraft:purple_wall_banner
-	631:  "minecraft:banner",                  // minecraft:red_banner
-	750:  "minecraft:shulker_box",             // minecraft:red_shulker_box
-	647:  "minecraft:banner",                  // minecraft:red_wall_banner
-	726:  "minecraft:command_block",           // minecraft:repeating_command_block
-	1122: "minecraft:sculk_catalyst",          // minecraft:sculk_catalyst
-	1118: "minecraft:sculk_sensor",            // minecraft:sculk_sensor
-	1123: "minecraft:sculk_shrieker",          // minecraft:sculk_shrieker
-	735:  "minecraft:shulker_box",             // minecraft:shulker_box
-	506:  "minecraft:skull",                   // minecraft:skeleton_skull
-	507:  "minecraft:skull",                   // minecraft:skeleton_wall_skull
-	930:  "minecraft:smoker",                  // minecraft:smoker
-	950:  "minecraft:campfire",                // minecraft:soul_campfire
+	1100: "minecraft:potent_sulfur",           // minecraft:potent_sulfur
+	636:  "minecraft:banner",                  // minecraft:purple_banner
+	756:  "minecraft:shulker_box",             // minecraft:purple_shulker_box
+	652:  "minecraft:banner",                  // minecraft:purple_wall_banner
+	640:  "minecraft:banner",                  // minecraft:red_banner
+	760:  "minecraft:shulker_box",             // minecraft:red_shulker_box
+	656:  "minecraft:banner",                  // minecraft:red_wall_banner
+	735:  "minecraft:command_block",           // minecraft:repeating_command_block
+	1145: "minecraft:sculk_catalyst",          // minecraft:sculk_catalyst
+	1141: "minecraft:sculk_sensor",            // minecraft:sculk_sensor
+	1146: "minecraft:sculk_shrieker",          // minecraft:sculk_shrieker
+	745:  "minecraft:shulker_box",             // minecraft:shulker_box
+	510:  "minecraft:skull",                   // minecraft:skeleton_skull
+	511:  "minecraft:skull",                   // minecraft:skeleton_wall_skull
+	940:  "minecraft:smoker",                  // minecraft:smoker
+	960:  "minecraft:campfire",                // minecraft:soul_campfire
 	242:  "minecraft:mob_spawner",             // minecraft:spawner
 	281:  "minecraft:hanging_sign",            // minecraft:spruce_hanging_sign
 	234:  "minecraft:shelf",                   // minecraft:spruce_shelf
 	255:  "minecraft:sign",                    // minecraft:spruce_sign
 	294:  "minecraft:hanging_sign",            // minecraft:spruce_wall_hanging_sign
 	270:  "minecraft:sign",                    // minecraft:spruce_wall_sign
-	995:  "minecraft:structure_block",         // minecraft:structure_block
+	1005: "minecraft:structure_block",         // minecraft:structure_block
 	43:   "minecraft:brushable_block",         // minecraft:suspicious_gravel
 	40:   "minecraft:brushable_block",         // minecraft:suspicious_sand
-	997:  "minecraft:test_block",              // minecraft:test_block
-	998:  "minecraft:test_instance_block",     // minecraft:test_instance_block
-	523:  "minecraft:trapped_chest",           // minecraft:trapped_chest
-	1275: "minecraft:trial_spawner",           // minecraft:trial_spawner
-	1276: "minecraft:vault",                   // minecraft:vault
+	1007: "minecraft:test_block",              // minecraft:test_block
+	1008: "minecraft:test_instance_block",     // minecraft:test_instance_block
+	527:  "minecraft:trapped_chest",           // minecraft:trapped_chest
+	1300: "minecraft:trial_spawner",           // minecraft:trial_spawner
+	1301: "minecraft:vault",                   // minecraft:vault
 	289:  "minecraft:hanging_sign",            // minecraft:warped_hanging_sign
 	235:  "minecraft:shelf",                   // minecraft:warped_shelf
-	992:  "minecraft:sign",                    // minecraft:warped_sign
+	1002: "minecraft:sign",                    // minecraft:warped_sign
 	304:  "minecraft:hanging_sign",            // minecraft:warped_wall_hanging_sign
-	994:  "minecraft:sign",                    // minecraft:warped_wall_sign
-	1202: "minecraft:chest",                   // minecraft:waxed_copper_chest
-	1210: "minecraft:copper_golem_statue",     // minecraft:waxed_copper_golem_statue
-	1203: "minecraft:chest",                   // minecraft:waxed_exposed_copper_chest
-	1211: "minecraft:copper_golem_statue",     // minecraft:waxed_exposed_copper_golem_statue
-	1205: "minecraft:chest",                   // minecraft:waxed_oxidized_copper_chest
-	1213: "minecraft:copper_golem_statue",     // minecraft:waxed_oxidized_copper_golem_statue
-	1204: "minecraft:chest",                   // minecraft:waxed_weathered_copper_chest
-	1212: "minecraft:copper_golem_statue",     // minecraft:waxed_weathered_copper_golem_statue
-	1200: "minecraft:chest",                   // minecraft:weathered_copper_chest
-	1208: "minecraft:copper_golem_statue",     // minecraft:weathered_copper_golem_statue
-	617:  "minecraft:banner",                  // minecraft:white_banner
-	736:  "minecraft:shulker_box",             // minecraft:white_shulker_box
-	633:  "minecraft:banner",                  // minecraft:white_wall_banner
-	508:  "minecraft:skull",                   // minecraft:wither_skeleton_skull
-	509:  "minecraft:skull",                   // minecraft:wither_skeleton_wall_skull
-	621:  "minecraft:banner",                  // minecraft:yellow_banner
-	740:  "minecraft:shulker_box",             // minecraft:yellow_shulker_box
-	637:  "minecraft:banner",                  // minecraft:yellow_wall_banner
-	510:  "minecraft:skull",                   // minecraft:zombie_head
-	511:  "minecraft:skull",                   // minecraft:zombie_wall_head
+	1004: "minecraft:sign",                    // minecraft:warped_wall_sign
+	1226: "minecraft:chest",                   // minecraft:waxed_copper_chest
+	1234: "minecraft:copper_golem_statue",     // minecraft:waxed_copper_golem_statue
+	1227: "minecraft:chest",                   // minecraft:waxed_exposed_copper_chest
+	1235: "minecraft:copper_golem_statue",     // minecraft:waxed_exposed_copper_golem_statue
+	1229: "minecraft:chest",                   // minecraft:waxed_oxidized_copper_chest
+	1237: "minecraft:copper_golem_statue",     // minecraft:waxed_oxidized_copper_golem_statue
+	1228: "minecraft:chest",                   // minecraft:waxed_weathered_copper_chest
+	1236: "minecraft:copper_golem_statue",     // minecraft:waxed_weathered_copper_golem_statue
+	1224: "minecraft:chest",                   // minecraft:weathered_copper_chest
+	1232: "minecraft:copper_golem_statue",     // minecraft:weathered_copper_golem_statue
+	626:  "minecraft:banner",                  // minecraft:white_banner
+	746:  "minecraft:shulker_box",             // minecraft:white_shulker_box
+	642:  "minecraft:banner",                  // minecraft:white_wall_banner
+	512:  "minecraft:skull",                   // minecraft:wither_skeleton_skull
+	513:  "minecraft:skull",                   // minecraft:wither_skeleton_wall_skull
+	630:  "minecraft:banner",                  // minecraft:yellow_banner
+	750:  "minecraft:shulker_box",             // minecraft:yellow_shulker_box
+	646:  "minecraft:banner",                  // minecraft:yellow_wall_banner
+	514:  "minecraft:skull",                   // minecraft:zombie_head
+	515:  "minecraft:skull",                   // minecraft:zombie_wall_head
 }

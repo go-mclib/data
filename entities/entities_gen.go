@@ -1,4 +1,4 @@
-// Code generated for Minecraft 26.3 (Protocol 777); DO NOT EDIT.
+// Code generated for Minecraft 26.4 (Protocol 778); DO NOT EDIT.
 
 package entities
 
@@ -61,6 +61,7 @@ var entityCategory = map[string]string{
 	"minecraft:fishing_bobber":         "misc",
 	"minecraft:fox":                    "creature",
 	"minecraft:frog":                   "creature",
+	"minecraft:frostbite":              "monster",
 	"minecraft:furnace_minecart":       "misc",
 	"minecraft:ghast":                  "monster",
 	"minecraft:giant":                  "monster",
@@ -73,6 +74,7 @@ var entityCategory = map[string]string{
 	"minecraft:hopper_minecart":        "misc",
 	"minecraft:horse":                  "creature",
 	"minecraft:husk":                   "monster",
+	"minecraft:ice_ball":               "misc",
 	"minecraft:illusioner":             "monster",
 	"minecraft:interaction":            "misc",
 	"minecraft:iron_golem":             "misc",

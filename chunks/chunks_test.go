@@ -94,37 +94,32 @@ func TestPalettedContainerBiomes(t *testing.T) {
 	assert.Equal(t, int32(0), decoded.GetXYZ(3, 3, 3))
 }
 
-// TestPalettedContainerBiomesDirect covers a direct (global-palette) biome
-// container. With >8 distinct biomes a section overflows the indirect palette
-// and packs with the global-palette width (ceil(log2(66 biomes)) = 7 bits in
-// 26.2). Regression: the decoder used to hardcode 6 bits here, reading one long
-// too few and desyncing the rest of the column.
+// A custom biome registry can overflow the 256-entry indirect palette.
 func TestPalettedContainerBiomesDirect(t *testing.T) {
 	c := chunks.NewSingleValue(chunks.BiomesKind, 0)
-	for i := range 9 { // 9 distinct values force the indirect palette to direct
-		c.SetXYZ(i, 0, 0, int32(10+i))
+	for i := range 257 {
+		c.Set(i, int32(i))
 	}
-	assert.Equal(t, 7, c.BitsPerEntry(), "9 distinct biomes should use the 7-bit global palette")
+	assert.Equal(t, 9, c.BitsPerEntry())
 
 	buf := ns.NewWriter()
 	require.NoError(t, c.Encode(buf))
 
 	decoded := chunks.NewSingleValue(chunks.BiomesKind, 0)
 	require.NoError(t, decoded.Decode(ns.NewReader(buf.Bytes())))
-	assert.Equal(t, 7, decoded.BitsPerEntry())
-	for i := range 9 {
-		assert.Equal(t, int32(10+i), decoded.GetXYZ(i, 0, 0))
+	assert.Equal(t, 9, decoded.BitsPerEntry())
+	for i := range 257 {
+		assert.Equal(t, int32(i), decoded.Get(i))
 	}
 }
 
-// TestChunkSectionDirectBiomeNoDesync proves a section whose biome container is
-// direct does not desync the next section read from the same buffer.
-func TestChunkSectionDirectBiomeNoDesync(t *testing.T) {
+func TestChunkSectionBlockResolutionBiomes(t *testing.T) {
 	first := chunks.NewEmptySection()
 	for i := range 9 {
-		first.SetBiome(i, 0, 0, int32(20+i)) // force direct biome palette
+		first.SetBiome(i, 0, 0, int32(20+i))
 	}
-	assert.Equal(t, 7, first.Biomes.BitsPerEntry())
+	first.SetBiome(15, 15, 15, 67)
+	assert.Equal(t, 4, first.Biomes.BitsPerEntry())
 
 	second := chunks.NewEmptySection()
 	second.BlockCount = 3
@@ -133,12 +128,16 @@ func TestChunkSectionDirectBiomeNoDesync(t *testing.T) {
 
 	buf := ns.NewWriter()
 	require.NoError(t, first.Encode(buf))
+	// Two counts, uniform air, a 4-bit palette of 11 entries, 256 packed longs.
+	require.Len(t, buf.Bytes(), 4+2+2+11+256*8)
 	require.NoError(t, second.Encode(buf))
 
 	r := ns.NewReader(buf.Bytes())
 	d1, d2 := &chunks.Section{}, &chunks.Section{}
 	require.NoError(t, d1.Decode(r))
-	require.NoError(t, d2.Decode(r), "second section must stay aligned after a direct biome container")
+	require.NoError(t, d2.Decode(r), "second section must stay aligned after a biome container")
+	assert.Equal(t, int32(67), d1.GetBiome(15, 15, 15))
+	assert.Equal(t, int32(0), d1.GetBiome(14, 15, 15))
 	assert.Equal(t, int32(20), d1.GetBiome(0, 0, 0))
 	assert.Equal(t, int16(3), d2.BlockCount)
 	assert.Equal(t, int16(7), d2.FluidCount)
@@ -364,12 +363,12 @@ func TestFillBiomesRecreatesThePalette(t *testing.T) {
 	}
 	// the palette starts from the old first value and grows in x, y, z order
 	s.FillBiomes(func(x, y, z int, current int32) int32 {
-		if x == 3 && y == 3 && z == 3 {
+		if x == 15 && y == 15 && z == 15 {
 			return 7
 		}
 		return current
 	})
-	if got := s.GetBiome(3, 3, 3); got != 7 || s.GetBiome(0, 0, 0) != 0 {
+	if got := s.GetBiome(15, 15, 15); got != 7 || s.GetBiome(0, 0, 0) != 0 {
 		t.Fatalf("partial fill: corner %d, origin %d", got, s.GetBiome(0, 0, 0))
 	}
 }

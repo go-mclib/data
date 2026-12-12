@@ -1,7 +1,6 @@
 package items
 
 import (
-	"cmp"
 	"fmt"
 	"slices"
 
@@ -21,7 +20,7 @@ func readEquippable(buf *ns.PacketBuffer) (*Equippable, error) {
 	if slotID < 0 || int(slotID) >= len(equipmentSlots) {
 		slotID = 0 // ByIdMap.OutOfBoundsStrategy.ZERO
 	}
-	equipSound, err := readSoundHolder(buf)
+	equipSound, err := readOptionalSoundHolder(buf)
 	if err != nil {
 		return nil, err
 	}
@@ -57,7 +56,7 @@ func readEquippable(buf *ns.PacketBuffer) (*Equippable, error) {
 	if err != nil {
 		return nil, err
 	}
-	shearingSound, err := readSoundHolder(buf)
+	shearingSound, err := readOptionalSoundHolder(buf)
 	if err != nil {
 		return nil, err
 	}
@@ -77,8 +76,7 @@ func writeEquippable(w *ns.PacketBuffer, component *Equippable) error {
 		return fmt.Errorf("unknown equipment slot %q", component.Slot)
 	}
 	w.WriteVarInt(ns.VarInt(slotID))
-	equipSound := cmp.Or(component.EquipSound, "minecraft:item.armor.equip_generic")
-	if err := writeSoundHolder(w, equipSound, component.EquipSoundDirect, component.EquipSoundRange); err != nil {
+	if err := writeOptionalSoundHolder(w, component.EquipSound, component.EquipSoundDirect, component.EquipSoundRange); err != nil {
 		return err
 	}
 	writeOptionalIdentifier(w, component.AssetID)
@@ -91,8 +89,7 @@ func writeEquippable(w *ns.PacketBuffer, component *Equippable) error {
 	w.WriteBool(ns.Boolean(component.DamageOnHurt))
 	w.WriteBool(ns.Boolean(component.EquipOnInteract))
 	w.WriteBool(ns.Boolean(component.CanBeSheared))
-	shearingSound := cmp.Or(component.ShearingSound, "minecraft:item.shears.snip")
-	return writeSoundHolder(w, shearingSound, component.ShearingSoundDirect, component.ShearingSoundRange)
+	return writeOptionalSoundHolder(w, component.ShearingSound, component.ShearingSoundDirect, component.ShearingSoundRange)
 }
 
 func readOptionalIdentifier(buf *ns.PacketBuffer) (string, error) {

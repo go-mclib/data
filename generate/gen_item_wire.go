@@ -37,7 +37,7 @@ func generateDefaultComponentWire(mcdumpPath, metadataPath string, registries ma
 		// sorted components keep the value table's order stable across runs
 		for _, component := range sortedKeys(items[name].ComponentWire) {
 			encoded := items[name].ComponentWire[component]
-			if !metadata.Components[component].Passthrough {
+			if !metadata.Components[component].Passthrough && !isEntityVariant(component, metadata) {
 				continue
 			}
 			ct, ok := componentRegistry.Entries[component]

@@ -1,4 +1,4 @@
-// Code generated for Minecraft 26.3 (Protocol 777); DO NOT EDIT.
+// Code generated for Minecraft 26.4 (Protocol 778); DO NOT EDIT.
 
 package registries
 
@@ -11,6 +11,7 @@ var mobEffectColors = map[string]int32{
 	"minecraft:darkness":               2696993,
 	"minecraft:dolphins_grace":         8954814,
 	"minecraft:fire_resistance":        16750848,
+	"minecraft:freezing":               10415854,
 	"minecraft:glowing":                9740385,
 	"minecraft:haste":                  14270531,
 	"minecraft:health_boost":           16284963,

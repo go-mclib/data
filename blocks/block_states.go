@@ -138,6 +138,12 @@ func IsReplaceable(stateID int32) bool {
 	return replaceableStates[stateID/64]&(uint64(1)<<(stateID%64)) != 0
 }
 
+// LandPathfindable reports BlockState.isPathfindable(PathComputationType.LAND).
+func LandPathfindable(stateID int32) bool {
+	return stateID >= 0 && int(stateID/64) < len(landPathfindableStates) &&
+		landPathfindableStates[stateID/64]&(uint64(1)<<(stateID%64)) != 0
+}
+
 // MapColor returns the vanilla base map-color ID for a block state.
 func MapColor(stateID int32) uint8 {
 	if stateID < 0 || int(stateID) >= len(mapColors) {
@@ -165,7 +171,7 @@ func LightDampening(stateID int32) uint8 {
 	return lightDampening[stateID]
 }
 
-// PushReaction values: the 26.3 PushReaction ordinals.
+// PushReaction values are the vanilla PushReaction ordinals.
 const (
 	PushNormal  uint8 = iota // PUSH_PULL
 	PushOnly                 // PUSH

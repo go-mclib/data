@@ -5,8 +5,7 @@ import (
 	"strings"
 )
 
-// generateBlockSounds emits each block state's SoundType
-// (BlockState.getSoundType) indexed by block-state id.
+// generateBlockSounds resolves vanilla block sound sets by block-state ID.
 func generateBlockSounds(dump *mcdumpBlocks, outPath string) {
 	checkMinCount("block sound types", len(dump.SoundTypes), 50)
 	if len(dump.SoundTypes) > 256 {
@@ -24,15 +23,13 @@ func generateBlockSounds(dump *mcdumpBlocks, outPath string) {
 
 	var sb strings.Builder
 	sb.WriteString(generatedFileHeader("blocks"))
-	sb.WriteString(`// SoundType is net.minecraft.world.level.block.SoundType: a block's
-// volume, pitch and sound events.
+	sb.WriteString(`// SoundType represents a vanilla BlockSoundSet. Empty event names mean silence.
 type SoundType struct {
 	Volume, Pitch                 float32
 	Break, Step, Place, Hit, Fall string
 }
 
-// SoundTypeOf is BlockState.getSoundType; the zero SoundType for an unknown
-// state.
+// SoundTypeOf returns the vanilla sound set, or zero for an unknown state.
 func SoundTypeOf(stateID int32) SoundType {
 	if stateID < 0 || int(stateID) >= len(stateSoundTypes) {
 		return SoundType{}

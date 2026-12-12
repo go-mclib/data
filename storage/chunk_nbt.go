@@ -195,41 +195,31 @@ func blockStatesToNBT(sec *chunks.Section) nbt.Compound {
 func biomesToNBT(sec *chunks.Section) nbt.Compound {
 	biomes := registries.SynchronizedEntries["minecraft:worldgen/biome"]
 
-	// collect unique biome IDs
 	biomeToIdx := make(map[int32]int32)
-	type biomeEntry struct {
-		id   int32
-		name string
+	var palette []nbt.Tag
+	count := 4096
+	if sec.Biomes.BitsPerEntry() == 0 {
+		count = 1
 	}
-	var palette []biomeEntry
-
-	for i := range 64 {
-		biomeID := sec.Biomes.Get(i)
-		if _, ok := biomeToIdx[biomeID]; ok {
+	for i := range count {
+		id := sec.Biomes.Get(i)
+		if _, ok := biomeToIdx[id]; ok {
 			continue
 		}
-		idx := int32(len(palette))
-		biomeToIdx[biomeID] = idx
-
-		name := biomes.ByID(biomeID)
+		biomeToIdx[id] = int32(len(palette))
+		name := biomes.ByID(id)
 		if name == "" {
 			name = "minecraft:plains"
 		}
-		palette = append(palette, biomeEntry{id: biomeID, name: name})
-	}
-
-	paletteTags := make([]nbt.Tag, len(palette))
-	for i, entry := range palette {
-		paletteTags[i] = nbt.String(entry.name)
+		palette = append(palette, nbt.String(name))
 	}
 
 	result := nbt.Compound{
-		"palette": nbt.List{ElementType: nbt.TagString, Elements: paletteTags},
+		"palette": nbt.List{ElementType: nbt.TagString, Elements: palette},
 	}
-
 	if len(palette) > 1 {
-		bpe := max(1, bits.Len(uint(len(palette)-1)))
-		result["data"] = packLongArray(sec.Biomes, biomeToIdx, 64, bpe)
+		bpe := bits.Len(uint(len(palette) - 1))
+		result["data"] = packLongArray(sec.Biomes, biomeToIdx, 4096, bpe)
 	}
 
 	return result
@@ -478,10 +468,8 @@ func loadBiomes(sec *chunks.Section, comp nbt.Compound) {
 		}
 	}
 
+	sec.Biomes = chunks.NewBiomeContainer(biomeIDs[0])
 	if paletteList.Len() == 1 {
-		for i := range 64 {
-			sec.Biomes.Set(i, biomeIDs[0])
-		}
 		return
 	}
 
@@ -494,7 +482,7 @@ func loadBiomes(sec *chunks.Section, comp nbt.Compound) {
 	valuesPerLong := 64 / bpe
 	mask := int64((1 << bpe) - 1)
 
-	for i := range 64 {
+	for i := range 4096 {
 		longIdx := i / valuesPerLong
 		if longIdx >= len(dataArr) {
 			break

@@ -1,4 +1,4 @@
-// Code generated for Minecraft 26.3 (Protocol 777); DO NOT EDIT.
+// Code generated for Minecraft 26.4 (Protocol 778); DO NOT EDIT.
 
 package packetids
 
@@ -25,4 +25,5 @@ const (
 	S2CClearDialogConfigurationID         = 18
 	S2CShowDialogConfigurationID          = 19
 	S2CCodeOfConductID                    = 20
+	S2CCommandsConfigurationID            = 21
 )

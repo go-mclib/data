@@ -222,6 +222,28 @@ func (p *S2CAddEntity) Write(buf *ns.PacketBuffer) error {
 	return buf.WriteVarInt(p.Data)
 }
 
+// S2CAddEntityMotion adds an impulse to the entity's existing velocity.
+type S2CAddEntityMotion struct {
+	EntityID ns.VarInt
+	Impulse  ns.LpVec3
+}
+
+func (p *S2CAddEntityMotion) Read(buf *ns.PacketBuffer) error {
+	var err error
+	if p.EntityID, err = buf.ReadVarInt(); err != nil {
+		return err
+	}
+	p.Impulse, err = buf.ReadLpVec3()
+	return err
+}
+
+func (p *S2CAddEntityMotion) Write(buf *ns.PacketBuffer) error {
+	if err := buf.WriteVarInt(p.EntityID); err != nil {
+		return err
+	}
+	return buf.WriteLpVec3(p.Impulse)
+}
+
 // Animate no longer carries hand-swing animations; use S2CSwingAnimation.
 const (
 	AnimateWakeUp ns.Uint8 = iota
@@ -684,21 +706,40 @@ type S2CChunkBatchStart struct{}
 func (p *S2CChunkBatchStart) Read(*ns.PacketBuffer) error  { return nil }
 func (p *S2CChunkBatchStart) Write(*ns.PacketBuffer) error { return nil }
 
-// S2CChunksBiomes represents "Chunk Biomes".
-//
-// https://minecraft.wiki/w/Java_Edition_protocol/Packets#Chunk_Biomes
-type S2CChunksBiomes struct {
-	ChunkBiomeData ns.ByteArray // rest of the packet body, undecoded
+// ChunkBiomeData holds one column's section palettes in ascending Y order.
+type ChunkBiomeData struct {
+	X, Z int32
+	Data ns.ByteArray
 }
 
+// S2CChunksBiomes replaces the biome palettes of already loaded columns.
+type S2CChunksBiomes struct {
+	Chunks ns.PrefixedArray[ChunkBiomeData]
+}
+
+const maxBiomeBytes = 2 << 20
+
 func (p *S2CChunksBiomes) Read(buf *ns.PacketBuffer) error {
-	var err error
-	p.ChunkBiomeData, err = buf.ReadRemaining()
-	return err
+	return p.Chunks.DecodeWith(buf, func(b *ns.PacketBuffer) (ChunkBiomeData, error) {
+		pos, err := b.ReadInt64()
+		if err != nil {
+			return ChunkBiomeData{}, err
+		}
+		data, err := b.ReadByteArray(maxBiomeBytes)
+		return ChunkBiomeData{X: int32(pos), Z: int32(pos >> 32), Data: data}, err
+	})
 }
 
 func (p *S2CChunksBiomes) Write(buf *ns.PacketBuffer) error {
-	return buf.WriteFixedByteArray(p.ChunkBiomeData)
+	return p.Chunks.EncodeWith(buf, func(b *ns.PacketBuffer, c ChunkBiomeData) error {
+		if len(c.Data) > maxBiomeBytes {
+			return fmt.Errorf("biome data exceeds %d bytes", maxBiomeBytes)
+		}
+		if err := b.WriteInt64(ns.Int64(uint32(c.X)) | ns.Int64(c.Z)<<32); err != nil {
+			return err
+		}
+		return b.WriteByteArray(c.Data)
+	})
 }
 
 // S2CClearTitles represents "Clear Titles".
@@ -796,19 +837,17 @@ func (p *S2CCommandSuggestions) Write(buf *ns.PacketBuffer) error {
 	return nil
 }
 
-// S2CCommands represents "Commands".
-//
-// https://minecraft.wiki/w/Java_Edition_protocol/Packets#Commands
-type S2CCommands struct {
+// S2CCommandsPlay replaces the player's command graph during play.
+type S2CCommandsPlay struct {
 	Nodes     []CommandNode
 	RootIndex ns.VarInt
 }
 
-func (p *S2CCommands) Read(buf *ns.PacketBuffer) error {
+func (p *S2CCommandsPlay) Read(buf *ns.PacketBuffer) error {
 	return p.read(buf)
 }
 
-func (p *S2CCommands) Write(buf *ns.PacketBuffer) error {
+func (p *S2CCommandsPlay) Write(buf *ns.PacketBuffer) error {
 	return p.write(buf)
 }
 
@@ -1330,6 +1369,7 @@ type S2CEntityPositionSync struct {
 	Path     PositionPath
 	Yaw      ns.Float32
 	Pitch    ns.Float32
+	HeadYaw  ns.Float32
 	OnGround ns.Boolean
 }
 
@@ -1345,6 +1385,9 @@ func (p *S2CEntityPositionSync) Read(buf *ns.PacketBuffer) error {
 		return err
 	}
 	if p.Pitch, err = buf.ReadFloat32(); err != nil {
+		return err
+	}
+	if p.HeadYaw, err = buf.ReadFloat32(); err != nil {
 		return err
 	}
 	p.OnGround, err = buf.ReadBool()
@@ -1364,58 +1407,151 @@ func (p *S2CEntityPositionSync) Write(buf *ns.PacketBuffer) error {
 	if err := buf.WriteFloat32(p.Pitch); err != nil {
 		return err
 	}
+	if err := buf.WriteFloat32(p.HeadYaw); err != nil {
+		return err
+	}
 	return buf.WriteBool(p.OnGround)
 }
 
-// S2CExplode represents "Explosion".
-//
-// https://minecraft.wiki/w/Java_Edition_protocol/Packets#Explosion
-type S2CExplode struct {
-	X    ns.Float64
-	Y    ns.Float64
-	Z    ns.Float64
-	Data ns.ByteArray
-	// PlaySound follows the unframed explosion data.
-	PlaySound ns.Boolean
+// ParticleOptions holds the particle registry ID and its unframed option bytes.
+type ParticleOptions struct {
+	ParticleID ns.VarInt
+	Data       ns.ByteArray
 }
 
-func (p *S2CExplode) Read(buf *ns.PacketBuffer) error {
-	var err error
-	if p.X, err = buf.ReadFloat64(); err != nil {
-		return err
+func readParticleOptions(buf *ns.PacketBuffer) (ParticleOptions, error) {
+	options := ns.NewWriter()
+	if err := entities.CopyParticle(buf, options); err != nil {
+		return ParticleOptions{}, err
 	}
-	if p.Y, err = buf.ReadFloat64(); err != nil {
-		return err
-	}
-	if p.Z, err = buf.ReadFloat64(); err != nil {
-		return err
-	}
-	data, err := buf.ReadRemaining()
+	r := bytes.NewReader(options.Bytes())
+	id, err := ns.NewReaderFrom(r).ReadVarInt()
 	if err != nil {
+		return ParticleOptions{}, err
+	}
+	p := ParticleOptions{ParticleID: id}
+	if r.Len() > 0 {
+		p.Data = options.Bytes()[options.Len()-r.Len():]
+	}
+	return p, nil
+}
+
+func writeParticleOptions(buf *ns.PacketBuffer, p ParticleOptions) error {
+	if err := buf.WriteVarInt(p.ParticleID); err != nil {
 		return err
 	}
-	if len(data) == 0 {
-		return io.ErrUnexpectedEOF
+	return buf.WriteFixedByteArray(p.Data)
+}
+
+// ExplosionParticleInfo is a weighted particle emitted by affected blocks.
+type ExplosionParticleInfo struct {
+	Particle ParticleOptions
+	Scaling  ns.Float32
+	Speed    ns.Float32
+	Weight   ns.VarInt
+}
+
+func readExplosionParticle(buf *ns.PacketBuffer) (p ExplosionParticleInfo, err error) {
+	if p.Particle, err = readParticleOptions(buf); err != nil {
+		return p, err
 	}
-	p.Data = data[:len(data)-1]
-	p.PlaySound = data[len(data)-1] != 0
+	if p.Scaling, err = buf.ReadFloat32(); err != nil {
+		return p, err
+	}
+	if p.Speed, err = buf.ReadFloat32(); err != nil {
+		return p, err
+	}
+	p.Weight, err = buf.ReadVarInt()
+	return p, err
+}
+
+func writeExplosionParticle(buf *ns.PacketBuffer, p ExplosionParticleInfo) error {
+	if err := writeParticleOptions(buf, p.Particle); err != nil {
+		return err
+	}
+	if err := buf.WriteFloat32(p.Scaling); err != nil {
+		return err
+	}
+	if err := buf.WriteFloat32(p.Speed); err != nil {
+		return err
+	}
+	return buf.WriteVarInt(p.Weight)
+}
+
+// S2CExplode carries the blast effects. Knockback arrives separately in S2CAddEntityMotion.
+type S2CExplode struct {
+	X                 ns.Float64
+	Y                 ns.Float64
+	Z                 ns.Float64
+	Radius            ns.Float32
+	BlockCount        ns.Int32
+	ExplosionParticle ns.PrefixedOptional[ParticleOptions]
+	ExplosionSound    ns.PrefixedOptional[ns.SoundEvent]
+	BlockParticles    ns.PrefixedArray[ExplosionParticleInfo]
+}
+
+func (p *S2CExplode) validateWeights() error {
+	var total int64
+	for i := range p.BlockParticles {
+		weight := p.BlockParticles[i].Weight
+		total += int64(weight)
+		if weight < 0 || total > 1<<31-1 {
+			return fmt.Errorf("invalid explosion particle weight %d at index %d (sum %d)", weight, i, total)
+		}
+	}
 	return nil
 }
 
+func (p *S2CExplode) Read(buf *ns.PacketBuffer) error {
+	*p = S2CExplode{}
+	var err error
+	if p.X, p.Y, p.Z, err = readPathCoordinates(buf); err != nil {
+		return err
+	}
+	if p.Radius, err = buf.ReadFloat32(); err != nil {
+		return err
+	}
+	if p.BlockCount, err = buf.ReadInt32(); err != nil {
+		return err
+	}
+	if err = p.ExplosionParticle.DecodeWith(buf, readParticleOptions); err != nil {
+		return err
+	}
+	if err = p.ExplosionSound.DecodeWith(buf, func(b *ns.PacketBuffer) (ns.SoundEvent, error) {
+		var sound ns.SoundEvent
+		err := sound.Decode(b)
+		return sound, err
+	}); err != nil {
+		return err
+	}
+	if err = p.BlockParticles.DecodeWith(buf, readExplosionParticle); err != nil {
+		return err
+	}
+	return p.validateWeights()
+}
+
 func (p *S2CExplode) Write(buf *ns.PacketBuffer) error {
-	if err := buf.WriteFloat64(p.X); err != nil {
+	if err := p.validateWeights(); err != nil {
 		return err
 	}
-	if err := buf.WriteFloat64(p.Y); err != nil {
+	if err := writePathCoordinates(buf, p.X, p.Y, p.Z); err != nil {
 		return err
 	}
-	if err := buf.WriteFloat64(p.Z); err != nil {
+	if err := buf.WriteFloat32(p.Radius); err != nil {
 		return err
 	}
-	if err := buf.WriteFixedByteArray(p.Data); err != nil {
+	if err := buf.WriteInt32(p.BlockCount); err != nil {
 		return err
 	}
-	return buf.WriteBool(p.PlaySound)
+	if err := p.ExplosionParticle.EncodeWith(buf, writeParticleOptions); err != nil {
+		return err
+	}
+	if err := p.ExplosionSound.EncodeWith(buf, func(b *ns.PacketBuffer, sound ns.SoundEvent) error {
+		return sound.Encode(b)
+	}); err != nil {
+		return err
+	}
+	return p.BlockParticles.EncodeWith(buf, writeExplosionParticle)
 }
 
 // S2CForgetLevelChunk represents "Unload Chunk".
@@ -1736,16 +1872,11 @@ type S2CLevelParticles struct {
 }
 
 func (p *S2CLevelParticles) Read(buf *ns.PacketBuffer) error {
-	var err error
-	options := ns.NewWriter()
-	if err = entities.CopyParticle(buf, options); err != nil {
+	options, err := readParticleOptions(buf)
+	if err != nil {
 		return err
 	}
-	optionReader := bytes.NewReader(options.Bytes())
-	if p.ParticleID, err = ns.NewReaderFrom(optionReader).ReadVarInt(); err != nil {
-		return err
-	}
-	p.Data = options.Bytes()[len(options.Bytes())-optionReader.Len():]
+	p.ParticleID, p.Data = options.ParticleID, options.Data
 	if p.LongDistance, err = buf.ReadBool(); err != nil {
 		return err
 	}
@@ -1787,10 +1918,7 @@ func (p *S2CLevelParticles) Read(buf *ns.PacketBuffer) error {
 }
 
 func (p *S2CLevelParticles) Write(buf *ns.PacketBuffer) error {
-	if err := buf.WriteVarInt(p.ParticleID); err != nil {
-		return err
-	}
-	if err := buf.WriteFixedByteArray(p.Data); err != nil {
+	if err := writeParticleOptions(buf, ParticleOptions{ParticleID: p.ParticleID, Data: p.Data}); err != nil {
 		return err
 	}
 	if err := buf.WriteBool(p.LongDistance); err != nil {
@@ -1877,10 +2005,8 @@ type S2CLogin struct {
 	DoLimitedCrafting   ns.Boolean
 	DimensionType       ns.VarInt
 	DimensionName       ns.Identifier
-	HashedSeed          ns.Int64
 	GameMode            ns.VarInt
 	PreviousGameMode    ns.VarInt // -1 means absent; encoded as OPTIONAL_VAR_INT.
-	IsDebug             ns.Boolean
 	IsFlat              ns.Boolean
 	DeathLocation       ns.PrefixedOptional[ns.GlobalPos]
 	PortalCooldown      ns.VarInt
@@ -1927,16 +2053,10 @@ func (p *S2CLogin) Read(buf *ns.PacketBuffer) error {
 	if p.DimensionName, err = buf.ReadIdentifier(); err != nil {
 		return err
 	}
-	if p.HashedSeed, err = buf.ReadInt64(); err != nil {
-		return err
-	}
 	if p.GameMode, err = buf.ReadVarInt(); err != nil {
 		return err
 	}
 	if p.PreviousGameMode, err = readPreviousGameMode(buf); err != nil {
-		return err
-	}
-	if p.IsDebug, err = buf.ReadBool(); err != nil {
 		return err
 	}
 	if p.IsFlat, err = buf.ReadBool(); err != nil {
@@ -1996,16 +2116,10 @@ func (p *S2CLogin) Write(buf *ns.PacketBuffer) error {
 	if err := buf.WriteIdentifier(p.DimensionName); err != nil {
 		return err
 	}
-	if err := buf.WriteInt64(p.HashedSeed); err != nil {
-		return err
-	}
 	if err := buf.WriteVarInt(p.GameMode); err != nil {
 		return err
 	}
 	if err := writePreviousGameMode(buf, p.PreviousGameMode); err != nil {
-		return err
-	}
-	if err := buf.WriteBool(p.IsDebug); err != nil {
 		return err
 	}
 	if err := buf.WriteBool(p.IsFlat); err != nil {
@@ -3387,10 +3501,8 @@ func (p *S2CResourcePackPushPlay) Write(buf *ns.PacketBuffer) error {
 type S2CRespawn struct {
 	DimensionType    ns.VarInt
 	DimensionName    ns.Identifier
-	HashedSeed       ns.Int64
 	GameMode         ns.VarInt
 	PreviousGameMode ns.VarInt // -1 means absent; encoded as OPTIONAL_VAR_INT.
-	IsDebug          ns.Boolean
 	IsFlat           ns.Boolean
 	DeathLocation    ns.PrefixedOptional[ns.GlobalPos]
 	PortalCooldown   ns.VarInt
@@ -3406,16 +3518,10 @@ func (p *S2CRespawn) Read(buf *ns.PacketBuffer) error {
 	if p.DimensionName, err = buf.ReadIdentifier(); err != nil {
 		return err
 	}
-	if p.HashedSeed, err = buf.ReadInt64(); err != nil {
-		return err
-	}
 	if p.GameMode, err = buf.ReadVarInt(); err != nil {
 		return err
 	}
 	if p.PreviousGameMode, err = readPreviousGameMode(buf); err != nil {
-		return err
-	}
-	if p.IsDebug, err = buf.ReadBool(); err != nil {
 		return err
 	}
 	if p.IsFlat, err = buf.ReadBool(); err != nil {
@@ -3443,16 +3549,10 @@ func (p *S2CRespawn) Write(buf *ns.PacketBuffer) error {
 	if err := buf.WriteIdentifier(p.DimensionName); err != nil {
 		return err
 	}
-	if err := buf.WriteInt64(p.HashedSeed); err != nil {
-		return err
-	}
 	if err := buf.WriteVarInt(p.GameMode); err != nil {
 		return err
 	}
 	if err := writePreviousGameMode(buf, p.PreviousGameMode); err != nil {
-		return err
-	}
-	if err := buf.WriteBool(p.IsDebug); err != nil {
 		return err
 	}
 	if err := buf.WriteBool(p.IsFlat); err != nil {
@@ -4941,24 +5041,17 @@ func (p *S2CTickingStep) Write(buf *ns.PacketBuffer) error {
 //
 // https://minecraft.wiki/w/Java_Edition_protocol/Packets#Transfer_(Play)
 type S2CTransferPlay struct {
-	Host ns.String
-	Port ns.VarInt
+	Host       ns.String
+	Port       ns.VarInt
+	Properties map[ns.String]ns.String
 }
 
 func (p *S2CTransferPlay) Read(buf *ns.PacketBuffer) error {
-	var err error
-	if p.Host, err = buf.ReadString(32767); err != nil {
-		return err
-	}
-	p.Port, err = buf.ReadVarInt()
-	return err
+	return (*S2CTransferConfiguration)(p).Read(buf)
 }
 
 func (p *S2CTransferPlay) Write(buf *ns.PacketBuffer) error {
-	if err := buf.WriteString(p.Host); err != nil {
-		return err
-	}
-	return buf.WriteVarInt(p.Port)
+	return (*S2CTransferConfiguration)(p).Write(buf)
 }
 
 // S2CUpdateAdvancements represents "Update Advancements".

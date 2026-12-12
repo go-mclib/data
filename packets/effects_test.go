@@ -26,12 +26,35 @@ func TestSoundPacketsRoundTrip(t *testing.T) {
 	}, &packets.S2CSoundEntity{})
 }
 
-func TestExplosionFieldsAreTrailingData(t *testing.T) {
+func TestExplosionWithDirectSoundAndBlockParticles(t *testing.T) {
 	roundTrip(t, &packets.S2CExplode{
-		X: 1, Y: 2, Z: 3,
-		Data:      []byte{0x40, 0x80, 0x00, 0x00, 0, 0, 0, 0, 0, 0x1d, 0xbc, 0x05, 0},
-		PlaySound: true,
+		X: 1, Y: 2, Z: 3, Radius: 4, BlockCount: 123,
+		ExplosionSound: ns.Some(ns.SoundEvent{
+			Direct: true, SoundID: "minecraft:custom.sound", FixedRange: ns.Some(ns.Float32(32)),
+		}),
+		BlockParticles: []packets.ExplosionParticleInfo{
+			{Particle: packets.ParticleOptions{ParticleID: ns.VarInt(registries.ParticleType.Get("minecraft:block")), Data: []byte{0xac, 2}}, Scaling: 1, Speed: 0.5, Weight: 300},
+			{Particle: packets.ParticleOptions{ParticleID: ns.VarInt(registries.ParticleType.Get("minecraft:smoke"))}, Scaling: 0.5, Speed: 1, Weight: 2},
+		},
 	}, &packets.S2CExplode{})
+}
+
+func TestExplosionRejectsInvalidBlockParticleWeights(t *testing.T) {
+	for _, weights := range [][]ns.VarInt{{-1}, {1<<31 - 1, 1}} {
+		wire := ns.NewWriter()
+		wire.Write(make([]byte, 34)) // Center, radius, block count and two absent effects.
+		wire.WriteVarInt(ns.VarInt(len(weights)))
+		for _, weight := range weights {
+			wire.WriteVarInt(ns.VarInt(registries.ParticleType.Get("minecraft:smoke")))
+			wire.WriteFloat32(1)
+			wire.WriteFloat32(1)
+			wire.WriteVarInt(weight)
+		}
+		var explosion packets.S2CExplode
+		if err := explosion.Read(ns.NewReader(wire.Bytes())); err == nil {
+			t.Fatalf("accepted explosion particle weights %v", weights)
+		}
+	}
 }
 
 func TestItemParticleOptionsPreserveFollowingFields(t *testing.T) {

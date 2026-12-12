@@ -209,7 +209,7 @@ func CopyParticle(buf, w *ns.PacketBuffer) error {
 	}
 	w.WriteVarInt(particleType)
 
-	// Registry-dispatched ParticleOptions.STREAM_CODEC in vanilla 26.2.
+	// ParticleOptions.STREAM_CODEC dispatches by registry ID.
 	// Even consumers that only need flags must consume every particle payload:
 	// otherwise its bytes become bogus metadata entries or an early terminator.
 	switch name := registries.ParticleType.ByID(int32(particleType)); name {
@@ -224,7 +224,7 @@ func CopyParticle(buf, w *ns.PacketBuffer) error {
 			return err
 		}
 		return copyFloat32Value(buf, w)
-	case "minecraft:dragon_breath", "minecraft:sculk_charge":
+	case "minecraft:dragon_breath", "minecraft:sculk_charge", "minecraft:current_down", "minecraft:bubble_column_up":
 		return copyFloat32Value(buf, w)
 	case "minecraft:dust_color_transition":
 		for range 2 {

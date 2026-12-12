@@ -2,7 +2,6 @@ package chunks
 
 import (
 	"fmt"
-	"math/bits"
 	"slices"
 
 	ns "github.com/go-mclib/protocol/javaproto/wire"
@@ -20,10 +19,11 @@ type containerKind struct {
 // vanilla's PalettedContainer strategy. It is only used when encoding a
 // container that overflows to the direct palette; decoding reads the width from
 // the wire (see Decode). Bump these when the registries grow past a power of
-// two (26.3: 35723 block states -> 16 bits, 66 biomes -> 7 bits).
+// two. Vanilla's 68 biomes always fit an indirect palette. A custom registry
+// that overflows it needs at least 9 bits to distinguish direct encoding.
 var (
 	blockStatesKind = containerKind{EntryCount: 4096, MinIndirectBits: 4, MaxIndirectBits: 8, DirectBits: 16}
-	biomesKind      = containerKind{EntryCount: 64, MinIndirectBits: 1, MaxIndirectBits: 3, DirectBits: 7}
+	biomesKind      = containerKind{EntryCount: 4096, MinIndirectBits: 1, MaxIndirectBits: 8, DirectBits: 9}
 )
 
 // PalettedContainer stores entries (block state IDs or biome IDs) using palette compression.
@@ -49,14 +49,8 @@ func newSingleValue(kind containerKind, value int32) *PalettedContainer {
 	}
 }
 
-// sideLen returns the side length of the container (16 for blocks, 4 for biomes).
-func (p *PalettedContainer) sideLen() int {
-	return 1 << (bits.TrailingZeros(uint(p.kind.EntryCount)) / 3)
-}
-
 func (p *PalettedContainer) flatIndex(x, y, z int) int {
-	side := p.sideLen()
-	return (y*side+z)*side + x
+	return (y*16+z)*16 + x
 }
 
 // dataArrayLen returns the number of uint64s needed for the given bits per entry.
@@ -84,7 +78,7 @@ func (p *PalettedContainer) Get(index int) int32 {
 }
 
 // getXYZ returns the entry at the given x, y, z coordinates.
-// For blocks: 0-15 each. For biomes: 0-3 each.
+// Block and biome coordinates both range from 0 to 15.
 func (p *PalettedContainer) getXYZ(x, y, z int) int32 {
 	return p.Get(p.flatIndex(x, y, z))
 }

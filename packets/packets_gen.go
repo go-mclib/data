@@ -70,6 +70,12 @@ func (p *S2CCodeOfConduct) ID() ns.VarInt   { return ns.VarInt(packetids.S2CCode
 func (p *S2CCodeOfConduct) State() jp.State { return jp.StateConfiguration }
 func (p *S2CCodeOfConduct) Bound() jp.Bound { return jp.S2C }
 
+func (p *S2CCommandsConfiguration) ID() ns.VarInt {
+	return ns.VarInt(packetids.S2CCommandsConfigurationID)
+}
+func (p *S2CCommandsConfiguration) State() jp.State { return jp.StateConfiguration }
+func (p *S2CCommandsConfiguration) Bound() jp.Bound { return jp.S2C }
+
 func (p *S2CCookieRequestConfiguration) ID() ns.VarInt {
 	return ns.VarInt(packetids.S2CCookieRequestConfigurationID)
 }
@@ -198,6 +204,14 @@ func (p *C2SLoginAcknowledged) ID() ns.VarInt   { return ns.VarInt(packetids.C2S
 func (p *C2SLoginAcknowledged) State() jp.State { return jp.StateLogin }
 func (p *C2SLoginAcknowledged) Bound() jp.Bound { return jp.C2S }
 
+func (p *C2SOptionsApplied) ID() ns.VarInt   { return ns.VarInt(packetids.C2SOptionsAppliedID) }
+func (p *C2SOptionsApplied) State() jp.State { return jp.StateLogin }
+func (p *C2SOptionsApplied) Bound() jp.Bound { return jp.C2S }
+
+func (p *S2CApplyOptions) ID() ns.VarInt   { return ns.VarInt(packetids.S2CApplyOptionsID) }
+func (p *S2CApplyOptions) State() jp.State { return jp.StateLogin }
+func (p *S2CApplyOptions) Bound() jp.Bound { return jp.S2C }
+
 func (p *S2CCookieRequestLogin) ID() ns.VarInt   { return ns.VarInt(packetids.S2CCookieRequestLoginID) }
 func (p *S2CCookieRequestLogin) State() jp.State { return jp.StateLogin }
 func (p *S2CCookieRequestLogin) Bound() jp.Bound { return jp.S2C }
@@ -206,13 +220,9 @@ func (p *S2CCustomQuery) ID() ns.VarInt   { return ns.VarInt(packetids.S2CCustom
 func (p *S2CCustomQuery) State() jp.State { return jp.StateLogin }
 func (p *S2CCustomQuery) Bound() jp.Bound { return jp.S2C }
 
-func (p *S2CHello) ID() ns.VarInt   { return ns.VarInt(packetids.S2CHelloID) }
-func (p *S2CHello) State() jp.State { return jp.StateLogin }
-func (p *S2CHello) Bound() jp.Bound { return jp.S2C }
-
-func (p *S2CLoginCompression) ID() ns.VarInt   { return ns.VarInt(packetids.S2CLoginCompressionID) }
-func (p *S2CLoginCompression) State() jp.State { return jp.StateLogin }
-func (p *S2CLoginCompression) Bound() jp.Bound { return jp.S2C }
+func (p *S2CKey) ID() ns.VarInt   { return ns.VarInt(packetids.S2CKeyID) }
+func (p *S2CKey) State() jp.State { return jp.StateLogin }
+func (p *S2CKey) Bound() jp.Bound { return jp.S2C }
 
 func (p *S2CLoginDisconnectLogin) ID() ns.VarInt   { return ns.VarInt(packetids.S2CLoginDisconnectID) }
 func (p *S2CLoginDisconnectLogin) State() jp.State { return jp.StateLogin }
@@ -221,6 +231,10 @@ func (p *S2CLoginDisconnectLogin) Bound() jp.Bound { return jp.S2C }
 func (p *S2CLoginFinished) ID() ns.VarInt   { return ns.VarInt(packetids.S2CLoginFinishedID) }
 func (p *S2CLoginFinished) State() jp.State { return jp.StateLogin }
 func (p *S2CLoginFinished) Bound() jp.Bound { return jp.S2C }
+
+func (p *S2CSetupCompression) ID() ns.VarInt   { return ns.VarInt(packetids.S2CSetupCompressionID) }
+func (p *S2CSetupCompression) State() jp.State { return jp.StateLogin }
+func (p *S2CSetupCompression) Bound() jp.Bound { return jp.S2C }
 
 func (p *C2SAcceptTeleportation) ID() ns.VarInt   { return ns.VarInt(packetids.C2SAcceptTeleportationID) }
 func (p *C2SAcceptTeleportation) State() jp.State { return jp.StatePlay }
@@ -522,6 +536,10 @@ func (p *S2CAddEntity) ID() ns.VarInt   { return ns.VarInt(packetids.S2CAddEntit
 func (p *S2CAddEntity) State() jp.State { return jp.StatePlay }
 func (p *S2CAddEntity) Bound() jp.Bound { return jp.S2C }
 
+func (p *S2CAddEntityMotion) ID() ns.VarInt   { return ns.VarInt(packetids.S2CAddEntityMotionID) }
+func (p *S2CAddEntityMotion) State() jp.State { return jp.StatePlay }
+func (p *S2CAddEntityMotion) Bound() jp.Bound { return jp.S2C }
+
 func (p *S2CAddTransientBlock) ID() ns.VarInt   { return ns.VarInt(packetids.S2CAddTransientBlockID) }
 func (p *S2CAddTransientBlock) State() jp.State { return jp.StatePlay }
 func (p *S2CAddTransientBlock) Bound() jp.Bound { return jp.S2C }
@@ -590,9 +608,9 @@ func (p *S2CCommandSuggestions) ID() ns.VarInt   { return ns.VarInt(packetids.S2
 func (p *S2CCommandSuggestions) State() jp.State { return jp.StatePlay }
 func (p *S2CCommandSuggestions) Bound() jp.Bound { return jp.S2C }
 
-func (p *S2CCommands) ID() ns.VarInt   { return ns.VarInt(packetids.S2CCommandsID) }
-func (p *S2CCommands) State() jp.State { return jp.StatePlay }
-func (p *S2CCommands) Bound() jp.Bound { return jp.S2C }
+func (p *S2CCommandsPlay) ID() ns.VarInt   { return ns.VarInt(packetids.S2CCommandsPlayID) }
+func (p *S2CCommandsPlay) State() jp.State { return jp.StatePlay }
+func (p *S2CCommandsPlay) Bound() jp.Bound { return jp.S2C }
 
 func (p *S2CContainerClose) ID() ns.VarInt   { return ns.VarInt(packetids.S2CContainerCloseID) }
 func (p *S2CContainerClose) State() jp.State { return jp.StatePlay }

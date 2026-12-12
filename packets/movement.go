@@ -11,10 +11,11 @@ import (
 // Steps is nonempty. Each stepped displacement is relative to the previous step,
 // not the initial position. Coordinates use the protocol's 1/4096 block units.
 type VecDelta struct {
-	X     ns.Int16
-	Y     ns.Int16
-	Z     ns.Int16
-	Steps []VecDeltaStep
+	X                ns.Int16
+	Y                ns.Int16
+	Z                ns.Int16
+	Steps            []VecDeltaStep
+	StartImmediately ns.Boolean // discard queued interpolation for a stepped path
 }
 
 type VecDeltaStep struct {
@@ -37,6 +38,9 @@ func readVecDelta(buf *ns.PacketBuffer) (VecDelta, ns.Boolean, error) {
 	count := properties >> 1
 	if count == 0 {
 		delta.X, delta.Y, delta.Z, err = readDeltaCoordinates(buf)
+		return delta, onGround, err
+	}
+	if delta.StartImmediately, err = buf.ReadBool(); err != nil {
 		return delta, onGround, err
 	}
 	// Append only completely decoded steps: an untrusted count never controls
@@ -79,6 +83,9 @@ func writeVecDelta(buf *ns.PacketBuffer, delta VecDelta, onGround ns.Boolean) er
 	if len(delta.Steps) == 0 {
 		return writeDeltaCoordinates(buf, delta.X, delta.Y, delta.Z)
 	}
+	if err := buf.WriteBool(delta.StartImmediately); err != nil {
+		return err
+	}
 	for _, step := range delta.Steps {
 		if err := buf.WriteVarInt(step.Ticks); err != nil {
 			return err
@@ -104,10 +111,11 @@ func writeDeltaCoordinates(buf *ns.PacketBuffer, x, y, z ns.Int16) error {
 // selects the stepped encoding and must contain at least one position. X/Y/Z
 // are used only for a linear path. This packet carries no velocity.
 type PositionPath struct {
-	X     ns.Float64
-	Y     ns.Float64
-	Z     ns.Float64
-	Steps []PositionStep
+	X                ns.Float64
+	Y                ns.Float64
+	Z                ns.Float64
+	Steps            []PositionStep
+	StartImmediately ns.Boolean // discard queued interpolation for a stepped path
 }
 
 type PositionStep struct {
@@ -145,7 +153,8 @@ func (p *PositionPath) Read(buf *ns.PacketBuffer) error {
 			}
 			p.Steps = append(p.Steps, step)
 		}
-		return nil
+		p.StartImmediately, err = buf.ReadBool()
+		return err
 	default:
 		return fmt.Errorf("unknown position path type %d", kind)
 	}
@@ -175,7 +184,7 @@ func (p PositionPath) Write(buf *ns.PacketBuffer) error {
 			return err
 		}
 	}
-	return nil
+	return buf.WriteBool(p.StartImmediately)
 }
 
 func readPathCoordinates(buf *ns.PacketBuffer) (x, y, z ns.Float64, err error) {

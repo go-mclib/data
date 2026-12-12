@@ -127,7 +127,8 @@
       "fields": [
         {"index": 16, "name": "IsBaby", "serializer": 8, "goField": "IsBaby", "goType": "bool"},
         {"index": 17, "name": "SpecialType", "serializer": 1, "goField": "SpecialType", "goType": "int32", "description": "unused"},
-        {"index": 18, "name": "DrownedConversion", "serializer": 8, "goField": "BecomingDrowned", "goType": "bool"}
+        {"index": 18, "name": "DrownedConversion", "serializer": 8, "goField": "BecomingDrowned", "goType": "bool"},
+        {"index": 19, "name": "FrostbiteConversion", "serializer": 8, "goField": "BecomingFrostbite", "goType": "bool"}
       ]
     },
     "Pig": {

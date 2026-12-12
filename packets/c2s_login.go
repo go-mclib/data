@@ -30,33 +30,33 @@ func (p *C2SHello) Write(buf *ns.PacketBuffer) error {
 	return buf.WriteUUID(p.PlayerUUID)
 }
 
-// C2SKey represents "Encryption Response".
-//
-// See protocol encryption for details.
-//
-// https://minecraft.wiki/w/Java_Edition_protocol/Packets#Encryption_Response
+// C2SKey returns the client's X.509 X25519 key and the handshake HMAC.
 type C2SKey struct {
-	// Shared Secret value, encrypted with the server's public key.
-	SharedSecret ns.ByteArray
-	// Verify Token value, encrypted with the same public key as the shared secret.
-	VerifyToken ns.ByteArray
+	ClientKey ns.ByteArray
+	Signature [32]byte
 }
 
 func (p *C2SKey) Read(buf *ns.PacketBuffer) error {
 	var err error
-	if p.SharedSecret, err = buf.ReadByteArray(256); err != nil {
+	if p.ClientKey, err = buf.ReadByteArray(maxXDHKeySize); err != nil {
 		return err
 	}
-	p.VerifyToken, err = buf.ReadByteArray(256)
+	_, err = buf.Read(p.Signature[:])
 	return err
 }
 
 func (p *C2SKey) Write(buf *ns.PacketBuffer) error {
-	if err := buf.WriteByteArray(p.SharedSecret); err != nil {
+	if err := buf.WriteByteArray(p.ClientKey); err != nil {
 		return err
 	}
-	return buf.WriteByteArray(p.VerifyToken)
+	return buf.WriteFixedByteArray(p.Signature[:])
 }
+
+// C2SOptionsApplied is the last packet sent with the previous codecs.
+type C2SOptionsApplied struct{}
+
+func (p *C2SOptionsApplied) Read(*ns.PacketBuffer) error  { return nil }
+func (p *C2SOptionsApplied) Write(*ns.PacketBuffer) error { return nil }
 
 // C2SCustomQueryAnswer represents "Login Plugin Response".
 //
@@ -73,18 +73,14 @@ func (p *C2SCustomQueryAnswer) Read(buf *ns.PacketBuffer) error {
 	if p.MessageID, err = buf.ReadVarInt(); err != nil {
 		return err
 	}
-	return p.Data.DecodeWith(buf, func(b *ns.PacketBuffer) (ns.ByteArray, error) {
-		return b.ReadByteArray(1048576)
-	})
+	return p.Data.DecodeWith(buf, readQueryPayload)
 }
 
 func (p *C2SCustomQueryAnswer) Write(buf *ns.PacketBuffer) error {
 	if err := buf.WriteVarInt(p.MessageID); err != nil {
 		return err
 	}
-	return p.Data.EncodeWith(buf, func(b *ns.PacketBuffer, v ns.ByteArray) error {
-		return b.WriteByteArray(v)
-	})
+	return p.Data.EncodeWith(buf, (*ns.PacketBuffer).WriteFixedByteArray)
 }
 
 // C2SLoginAcknowledged represents "Login Acknowledged".

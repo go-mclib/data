@@ -1,4 +1,4 @@
-// Code generated for Minecraft 26.3 (Protocol 777); DO NOT EDIT.
+// Code generated for Minecraft 26.4 (Protocol 778); DO NOT EDIT.
 
 package entities
 
@@ -297,9 +297,10 @@ const (
 
 // Zombie metadata indices
 const (
-	ZombieIndexIsBaby          = 16
-	ZombieIndexSpecialType     = 17
-	ZombieIndexBecomingDrowned = 18
+	ZombieIndexIsBaby            = 16
+	ZombieIndexSpecialType       = 17
+	ZombieIndexBecomingDrowned   = 18
+	ZombieIndexBecomingFrostbite = 19
 )
 
 // MetadataEntry represents a single entity metadata entry.

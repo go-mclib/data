@@ -1,8 +1,8 @@
-// Code generated for Minecraft 26.3 (Protocol 777); DO NOT EDIT.
+// Code generated for Minecraft 26.4 (Protocol 778); DO NOT EDIT.
 
 package entities
 
-// dimensions contains the standing hitbox dimensions for 161 entity types.
+// dimensions contains the standing hitbox dimensions for 163 entity types.
 var dimensions = map[string]struct{ Width, Height, EyeHeight float32 }{
 	"minecraft:acacia_boat":            {1.375, 0.5625, 0.5625},
 	"minecraft:acacia_chest_boat":      {1.375, 0.5625, 0.5625},
@@ -62,6 +62,7 @@ var dimensions = map[string]struct{ Width, Height, EyeHeight float32 }{
 	"minecraft:fishing_bobber":         {0.25, 0.25, 0.2125},
 	"minecraft:fox":                    {0.6, 0.7, 0.4},
 	"minecraft:frog":                   {0.5, 0.5, 0.425},
+	"minecraft:frostbite":              {0.6, 1.95, 1.74},
 	"minecraft:furnace_minecart":       {0.98, 0.7, 0.595},
 	"minecraft:ghast":                  {4.0, 4.0, 2.6},
 	"minecraft:giant":                  {3.6, 12.0, 10.44},
@@ -74,6 +75,7 @@ var dimensions = map[string]struct{ Width, Height, EyeHeight float32 }{
 	"minecraft:hopper_minecart":        {0.98, 0.7, 0.595},
 	"minecraft:horse":                  {1.396484, 1.6, 1.52},
 	"minecraft:husk":                   {0.6, 1.95, 1.74},
+	"minecraft:ice_ball":               {0.25, 0.25, 0.2125},
 	"minecraft:illusioner":             {0.6, 1.95, 1.6575},
 	"minecraft:interaction":            {0.0, 0.0, 0.0},
 	"minecraft:iron_golem":             {1.4, 2.7, 2.295},

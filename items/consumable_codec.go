@@ -11,11 +11,10 @@ import (
 
 type consumableCodec struct{}
 
-// Vanilla Consumable defaults (Consumable.DEFAULT_CONSUME_SECONDS, ItemUseAnimation.EAT, SoundEvents.GENERIC_EAT).
+// Consumable.CODEC defaults. An omitted sound means silence.
 const (
 	defaultConsumeSeconds   = 1.6
 	defaultConsumeAnimation = "eat"
-	defaultConsumeSound     = "minecraft:entity.generic.eat"
 )
 
 var consumeAnimations = []string{
@@ -43,7 +42,7 @@ func (consumableCodec) Apply(c *Components, data []byte) error {
 	if animationID < 0 || int(animationID) >= len(consumeAnimations) {
 		return fmt.Errorf("invalid consume animation %d", animationID)
 	}
-	consumeSound, err := readSoundHolder(buf)
+	consumeSound, err := readOptionalSoundHolder(buf)
 	if err != nil {
 		return err
 	}
@@ -81,7 +80,14 @@ func (consumableCodec) Apply(c *Components, data []byte) error {
 func (consumableCodec) Clear(c *Components) { c.Consumable = nil }
 
 func (consumableCodec) Differs(c, defaults *Components) (bool, bool) {
-	return !reflect.DeepEqual(c.Consumable, defaults.Consumable), c.Consumable != nil
+	a, b := c.Consumable, defaults.Consumable
+	if a == nil || b == nil {
+		return a != b, a != nil
+	}
+	return float32(a.ConsumeSeconds) != float32(b.ConsumeSeconds) || a.Animation != b.Animation ||
+		a.Sound != b.Sound || a.SoundDirect != b.SoundDirect || !equalValue(a.SoundRange, b.SoundRange) ||
+		a.HasParticles != b.HasParticles || len(a.OnConsumeEffects) != len(b.OnConsumeEffects) ||
+		len(a.OnConsumeEffects) > 0 && !reflect.DeepEqual(a.OnConsumeEffects, b.OnConsumeEffects), true
 }
 
 func (consumableCodec) Encode(c *Components) ([]byte, error) {
@@ -95,7 +101,7 @@ func (consumableCodec) Encode(c *Components) ([]byte, error) {
 	w := ns.NewWriter()
 	w.WriteFloat32(ns.Float32(c.Consumable.ConsumeSeconds))
 	w.WriteVarInt(ns.VarInt(animationID))
-	if err := writeSoundHolder(w, c.Consumable.Sound, c.Consumable.SoundDirect, c.Consumable.SoundRange); err != nil {
+	if err := writeOptionalSoundHolder(w, c.Consumable.Sound, c.Consumable.SoundDirect, c.Consumable.SoundRange); err != nil {
 		return nil, err
 	}
 	w.WriteBool(ns.Boolean(c.Consumable.HasParticles))

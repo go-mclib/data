@@ -36,6 +36,42 @@ func stackHasComponent(s ns.Slot, id int32, defaultPresent bool) bool {
 	return added || !removed && defaultPresent
 }
 
+// StackSpawnEggEntityData returns the effective entity data for a spawn egg,
+// or nil for another item or an egg without entity data. The result is read-only.
+func StackSpawnEggEntityData(slot ns.Slot) *TypedEntityData {
+	// Boats and minecarts also have entity_data. Identify the item class
+	// from its prototype, not a stack's patchable dispense behavior.
+	defaults := DefaultComponents(int32(slot.ItemID))
+	if defaults == nil || defaults.DispenseBehavior != "minecraft:spawn_egg" {
+		return nil
+	}
+	return stackEntityData(slot, defaults)
+}
+
+// StackEntityData returns the stack's effective entity_data, or nil if
+// absent or invalid. The result is read-only.
+func StackEntityData(slot ns.Slot) *TypedEntityData {
+	return stackEntityData(slot, DefaultComponents(int32(slot.ItemID)))
+}
+
+func stackEntityData(slot ns.Slot, defaults *Components) *TypedEntityData {
+	if slot.IsEmpty() || defaults == nil {
+		return nil
+	}
+	data, added, removed := patchedComponent(slot, ComponentEntityData)
+	if removed {
+		return nil
+	}
+	if !added {
+		return defaults.EntityData
+	}
+	entity, err := decodeEntityData(data)
+	if err != nil {
+		return nil
+	}
+	return entity
+}
+
 // StackCanStoreEnchantments reports whether the stack's crafting enchantment component is present.
 func StackCanStoreEnchantments(s ns.Slot) bool {
 	if s.IsEmpty() {

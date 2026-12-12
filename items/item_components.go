@@ -46,6 +46,7 @@ type Components struct {
 	DamageResistant        *DamageResistant
 	DamageType             string
 	DeathProtection        *DeathProtection
+	DispenseBehavior       string // Registry reference. Use ComponentNBT for inline lists.
 	Dye                    *int32
 	DyedColor              *int32
 	Enchantable            *Enchantable
@@ -144,7 +145,7 @@ type DamageSpec struct {
 type Consumable struct {
 	ConsumeSeconds   float64
 	Animation        string
-	Sound            string
+	Sound            string // Empty means no sound.
 	SoundDirect      bool
 	SoundRange       *float64
 	HasParticles     bool
@@ -191,7 +192,7 @@ type TypedEntityData struct {
 
 type Equippable struct {
 	Slot                string
-	EquipSound          string
+	EquipSound          string // Empty means no sound.
 	EquipSoundDirect    bool
 	EquipSoundRange     *float64
 	AssetID             string
@@ -202,7 +203,7 @@ type Equippable struct {
 	DamageOnHurt        bool
 	EquipOnInteract     bool
 	CanBeSheared        bool
-	ShearingSound       string
+	ShearingSound       string // Empty means no sound.
 	ShearingSoundDirect bool
 	ShearingSoundRange  *float64
 }
@@ -258,6 +259,7 @@ type ToolRule struct {
 }
 
 type TooltipDisplay struct {
+	SplitLines       bool
 	HideTooltip      bool
 	HiddenComponents []int32
 }

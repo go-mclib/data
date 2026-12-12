@@ -92,6 +92,7 @@ var componentLiteralWriters = map[string]componentLiteralWriter{
 	"minecraft:damage_resistant":         writeDamageResistantLiteral,
 	"minecraft:damage_type":              writeStringLiteral,
 	"minecraft:death_protection":         writeDeathProtectionLiteral,
+	"minecraft:dispense_behavior":        writeStringLiteral,
 	"minecraft:dye":                      writeDyeColorLiteral,
 	"minecraft:enchantable":              writeEnchantableLiteral,
 	"minecraft:entity_data":              writeEntityDataLiteral,
@@ -120,6 +121,7 @@ var componentLiteralWriters = map[string]componentLiteralWriter{
 	"minecraft:sign_text_back":           writeSignTextLiteral,
 	"minecraft:sign_text_front":          writeSignTextLiteral,
 	"minecraft:tool":                     writeToolLiteral,
+	"minecraft:tooltip_display":          writeTooltipDisplayLiteral,
 	"minecraft:use_cooldown":             writeUseCooldownLiteral,
 	"minecraft:use_effects":              writeUseEffectsLiteral,
 	"minecraft:use_remainder":            writeUseRemainderLiteral,
@@ -273,10 +275,6 @@ func writeConsumableLiteral(sb *strings.Builder, indent, field string, value any
 	if configured, ok := m["animation"].(string); ok {
 		animation = fmt.Sprintf("%q", configured)
 	}
-	sound := "defaultConsumeSound"
-	if configured, ok := m["sound"].(string); ok {
-		sound = fmt.Sprintf("%q", configured)
-	}
 	hasParticles := true
 	if configured, ok := m["has_consume_particles"].(bool); ok {
 		hasParticles = configured
@@ -284,10 +282,30 @@ func writeConsumableLiteral(sb *strings.Builder, indent, field string, value any
 	fmt.Fprintf(sb, "%s%s: &Consumable{\n", indent, field)
 	fmt.Fprintf(sb, "%s\tConsumeSeconds: %s,\n", indent, seconds)
 	fmt.Fprintf(sb, "%s\tAnimation: %s,\n", indent, animation)
-	fmt.Fprintf(sb, "%s\tSound: %s,\n", indent, sound)
+	if sound, ok := m["sound"].(string); ok {
+		fmt.Fprintf(sb, "%s\tSound: %q,\n", indent, sound)
+	}
 	fmt.Fprintf(sb, "%s\tHasParticles: %t,\n", indent, hasParticles)
 	writeConsumeEffects(sb, indent+"\t", "OnConsumeEffects", m["on_consume_effects"])
 	fmt.Fprintf(sb, "%s},\n", indent)
+}
+
+func writeTooltipDisplayLiteral(sb *strings.Builder, indent, field string, value any) {
+	m := value.(map[string]any)
+	split, ok := m["split_lines"].(bool)
+	hide, _ := m["hide_tooltip"].(bool)
+	fmt.Fprintf(sb, "%s%s: &TooltipDisplay{SplitLines: %t", indent, field, !ok || split)
+	if hide {
+		sb.WriteString(", HideTooltip: true")
+	}
+	if hidden, ok := m["hidden_components"].([]any); ok && len(hidden) > 0 {
+		sb.WriteString(", HiddenComponents: []int32{")
+		for _, name := range hidden {
+			fmt.Fprintf(sb, "Component%s, ", toGoVarName(name.(string)))
+		}
+		sb.WriteString("}")
+	}
+	sb.WriteString("},\n")
 }
 
 func writeToolLiteral(sb *strings.Builder, indent, field string, value any) {
@@ -602,6 +620,11 @@ func generateComponentTypes(registries map[string]RegistryJSON, outPath string) 
 // entityVariantGroup collects registry components with a "/" in their name that the metadata does not describe.
 const entityVariantGroup = "entityVariant"
 
+func isEntityVariant(name string, metadata ComponentMetadataFile) bool {
+	_, described := metadata.Components[name]
+	return !described && strings.Contains(strings.TrimPrefix(name, "minecraft:"), "/")
+}
+
 // componentCodecGroups renders registrations per codec group in output order. Format verbs:
 // %[1]s component constant, %[2]s Components field, %[3]s Go type without pointer.
 var componentCodecGroups = []struct{ group, comment, format string }{
@@ -652,7 +675,7 @@ func generateComponentCodecs(registries map[string]RegistryJSON, metadataPath, o
 		}
 	}
 	for name := range componentRegistry.Entries {
-		if _, described := metadata.Components[name]; !described && strings.Contains(strings.TrimPrefix(name, "minecraft:"), "/") {
+		if isEntityVariant(name, metadata) {
 			groups[entityVariantGroup] = append(groups[entityVariantGroup], name)
 		}
 	}
@@ -849,7 +872,7 @@ func writeDecodeWireField(sb *strings.Builder, f WireField) {
 		sb.WriteString("\tif err := w.CopyBool(buf); err != nil {\n\t\treturn nil, err\n\t}\n")
 	case "varintArray":
 		sb.WriteString("\t{\n")
-		sb.WriteString("\t\tcount, err := buf.ReadVarInt()\n")
+		sb.WriteString("\t\tcount, err := readVarIntArrayCount(buf)\n")
 		sb.WriteString("\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n")
 		sb.WriteString("\t\tw.WriteVarInt(count)\n")
 		sb.WriteString("\t\tfor range int(count) {\n")
@@ -878,8 +901,8 @@ func writeApplyField(sb *strings.Builder, f WireField) {
 		sb.WriteString("\t{\n\t\tv, err := buf.ReadBool()\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n")
 		fmt.Fprintf(sb, "\t\ts.%s = bool(v)\n\t}\n", f.GoField)
 	case "varintArray":
-		sb.WriteString("\t{\n\t\tcount, err := buf.ReadVarInt()\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n")
-		sb.WriteString("\t\tarr := make([]int32, 0, count)\n")
+		sb.WriteString("\t{\n\t\tcount, err := readVarIntArrayCount(buf)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n")
+		sb.WriteString("\t\tarr := makeCapped[int32](count)\n")
 		sb.WriteString("\t\tfor range int(count) {\n")
 		sb.WriteString("\t\t\tv, err := buf.ReadVarInt()\n\t\t\tif err != nil {\n\t\t\t\treturn err\n\t\t\t}\n")
 		sb.WriteString("\t\t\tarr = append(arr, int32(v))\n\t\t}\n")

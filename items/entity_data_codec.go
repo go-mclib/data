@@ -38,12 +38,24 @@ func (entityDataCodec) DecodeWire(buf *ns.PacketBuffer) ([]byte, error) {
 	return w.Bytes(), nil
 }
 
-func (entityDataCodec) Apply(c *Components, data []byte) error {
+func decodeEntityData(data []byte) (*TypedEntityData, error) {
 	compound, err := typedEntityDataNBT(data, registries.EntityType)
+	if err != nil {
+		return nil, err
+	}
+	entity := &TypedEntityData{Type: compound.GetString("id")}
+	if len(compound) > 1 {
+		entity.Raw = slices.Clone(data)
+	}
+	return entity, nil
+}
+
+func (entityDataCodec) Apply(c *Components, data []byte) error {
+	entity, err := decodeEntityData(data)
 	if err != nil {
 		return err
 	}
-	c.EntityData = &TypedEntityData{Type: compound.GetString("id"), Raw: slices.Clone(data)}
+	c.EntityData = entity
 	return nil
 }
 

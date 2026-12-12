@@ -75,7 +75,7 @@ func componentDataEqual(id ns.VarInt, a, b []byte) bool {
 	}
 	switch int32(id) {
 	case ComponentBlockEntityData, ComponentBucketEntityData, ComponentContainerLoot,
-		ComponentCustomData, ComponentDebugStickState, ComponentEntityData, ComponentLock, ComponentMapDecorations:
+		ComponentCustomData, ComponentDebugStickState, ComponentDispenseBehavior, ComponentEntityData, ComponentLock, ComponentMapDecorations:
 		left, leftErr := ns.NewReader(a).ReadNBT()
 		right, rightErr := ns.NewReader(b).ReadNBT()
 		return leftErr == nil && rightErr == nil && reflect.DeepEqual(left, right)

@@ -8,7 +8,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-DEFAULT_VERSION="26.3"
+DEFAULT_VERSION="26.4"
 VERSION="${1:-$DEFAULT_VERSION}"
 JAR="server-$VERSION.jar"
 

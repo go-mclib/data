@@ -21,7 +21,7 @@ const (
 )
 
 // CommandNode is one Brigadier node of the commands graph. Children and
-// Redirect index S2CCommands.Nodes.
+// Redirect index the packet's Nodes slice in both configuration and play.
 type CommandNode struct {
 	Flags    byte
 	Children []ns.VarInt
@@ -33,35 +33,35 @@ type CommandNode struct {
 	// argument nodes.
 	ParserID   ns.VarInt
 	Properties CommandParserProperties
-	// SuggestionsType is an argument node's suggestion provider, present when
-	// Flags has CommandNodeCustomSuggestions.
-	SuggestionsType ns.Identifier
+	// SuggestionsType names a command_suggestion_type when the custom
+	// suggestions flag is set. Only minecraft:literal carries values.
+	SuggestionsType  ns.Identifier
+	SuggestionValues []string
 }
 
-// Type returns the node type: CommandNodeRoot, CommandNodeLiteral or
-// CommandNodeArgument.
+// Type returns the node type bits of Flags.
 func (n *CommandNode) Type() byte { return n.Flags & CommandNodeTypeMask }
 
 // CommandParserProperties holds the parser-specific properties an argument
-// node carries (ArgumentTypeInfo.serializeToNetwork). Parsers registered as
-// singletons have none; which fields apply depends on the parser:
+// node carries (SerializableArgumentTypes). Singleton parsers have none.
 type CommandParserProperties struct {
-	// Flags: brigadier numeric parsers' min (0x01) / max (0x02) presence,
-	// minecraft:entity single (0x01) / players only (0x02), and
-	// minecraft:score_holder multiple (0x01).
+	// Flags indicate which numeric bounds are present (min 0x01, max 0x02).
+	// For entity they select single (0x01) or players only (0x02).
+	// For score_holder bit 0x01 allows multiple holders.
 	Flags byte
-	// IntMin, IntMax: brigadier:integer and brigadier:long bounds.
+	// IntMin and IntMax bound whole numbers, including time in ticks.
 	IntMin, IntMax int64
-	// FloatMin, FloatMax: brigadier:float and brigadier:double bounds.
+	// FloatMin and FloatMax bound floating point arguments.
 	FloatMin, FloatMax float64
-	// StringMode: brigadier:string StringType (0 single word, 1 quotable
-	// phrase, 2 greedy phrase).
-	StringMode ns.VarInt
-	// TimeMin: minecraft:time minimum ticks.
-	TimeMin ns.Int32
-	// Registry: the registry key of minecraft:resource, resource_key,
-	// resource_or_tag, resource_or_tag_key and resource_selector.
+	// CenterCorrect centers integer coordinates for vec2 and vec3.
+	CenterCorrect bool
+	// Registry is the key used by resource and tag parsers.
 	Registry ns.Identifier
+	// ContextKeySet identifies the loot context for validating an argument.
+	ContextKeySet ns.Identifier
+	// Pattern and its optional error component belong to minecraft:pattern.
+	Pattern      ns.String
+	PatternError *ns.TextComponent
 }
 
 // Numeric parser and entity parser property flags.
@@ -72,7 +72,7 @@ const (
 	CommandEntityPlayersOnly byte = 0x02
 )
 
-func (p *S2CCommands) read(buf *ns.PacketBuffer) error {
+func (p *S2CCommandsPlay) read(buf *ns.PacketBuffer) error {
 	count, err := readCount(buf, "command node", maxListCount)
 	if err != nil {
 		return err
@@ -80,7 +80,7 @@ func (p *S2CCommands) read(buf *ns.PacketBuffer) error {
 	p.Nodes = make([]CommandNode, count)
 	for i := range p.Nodes {
 		if err := p.Nodes[i].read(buf, count); err != nil {
-			return err
+			return fmt.Errorf("command node %d: %w", i, err)
 		}
 	}
 	if p.RootIndex, err = buf.ReadVarInt(); err != nil {
@@ -96,7 +96,7 @@ func (p *S2CCommands) read(buf *ns.PacketBuffer) error {
 	return nil
 }
 
-func (p *S2CCommands) write(buf *ns.PacketBuffer) error {
+func (p *S2CCommandsPlay) write(buf *ns.PacketBuffer) error {
 	if len(p.Nodes) > maxListCount {
 		return fmt.Errorf("command node count %d exceeds %d", len(p.Nodes), maxListCount)
 	}
@@ -108,15 +108,14 @@ func (p *S2CCommands) write(buf *ns.PacketBuffer) error {
 	}
 	for i := range p.Nodes {
 		if err := p.Nodes[i].write(buf); err != nil {
-			return err
+			return fmt.Errorf("command node %d: %w", i, err)
 		}
 	}
 	return buf.WriteVarInt(p.RootIndex)
 }
 
-// validate checks graph structure, so consumers may index Nodes by Children,
-// Redirect and RootIndex without bounds checks.
-func (p *S2CCommands) validate() error {
+// validate checks node references before following them.
+func (p *S2CCommandsPlay) validate() error {
 	count := ns.VarInt(len(p.Nodes))
 	for i := range p.Nodes {
 		n := &p.Nodes[i]
@@ -138,7 +137,45 @@ func (p *S2CCommands) validate() error {
 	if p.RootIndex < 0 || p.RootIndex >= count || p.Nodes[p.RootIndex].Type() != CommandNodeRoot {
 		return fmt.Errorf("invalid command root %d", p.RootIndex)
 	}
+	// Vanilla builds redirect targets first, then resolves children. Check
+	// each relation separately so "execute run" may redirect to the root.
+	state := make([]byte, len(p.Nodes))
+	for _, redirects := range [...]bool{false, true} {
+		if redirects {
+			clear(state)
+		}
+		for i := range p.Nodes {
+			if p.cyclic(ns.VarInt(i), state, redirects) {
+				return fmt.Errorf("cycle in command tree at node %d", i)
+			}
+		}
+	}
 	return nil
+}
+
+func (p *S2CCommandsPlay) cyclic(id ns.VarInt, state []byte, redirects bool) bool {
+	const (
+		visiting = 1
+		done     = 2
+	)
+	if state[id] != 0 {
+		return state[id] == visiting
+	}
+	state[id] = visiting
+	n := &p.Nodes[id]
+	if redirects {
+		if n.Flags&CommandNodeRedirect != 0 && p.cyclic(n.Redirect, state, true) {
+			return true
+		}
+	} else {
+		for _, child := range n.Children {
+			if p.cyclic(child, state, false) {
+				return true
+			}
+		}
+	}
+	state[id] = done
+	return false
 }
 
 func (n *CommandNode) read(buf *ns.PacketBuffer, nodes int) error {
@@ -175,10 +212,26 @@ func (n *CommandNode) read(buf *ns.PacketBuffer, nodes int) error {
 		if err := n.Properties.read(buf, n.ParserID); err != nil {
 			return err
 		}
-		if n.Flags&CommandNodeCustomSuggestions != 0 {
-			n.SuggestionsType, err = buf.ReadIdentifier()
+		if n.Flags&CommandNodeCustomSuggestions == 0 {
+			return nil
 		}
-		return err
+		n.SuggestionsType, err = readCommandKey(buf, registries.CommandSuggestionType)
+		if err != nil || n.SuggestionsType != "minecraft:literal" {
+			return err
+		}
+		count, err := readCount(buf, "literal suggestion", maxListCount)
+		if err != nil {
+			return err
+		}
+		n.SuggestionValues = make([]string, count)
+		for i := range n.SuggestionValues {
+			value, err := buf.ReadString(32767)
+			if err != nil {
+				return err
+			}
+			n.SuggestionValues[i] = string(value)
+		}
+		return nil
 	case CommandNodeRoot:
 		return nil
 	default:
@@ -218,10 +271,48 @@ func (n *CommandNode) write(buf *ns.PacketBuffer) error {
 	if err := n.Properties.write(buf, n.ParserID); err != nil {
 		return err
 	}
-	if n.Flags&CommandNodeCustomSuggestions != 0 {
-		return buf.WriteIdentifier(n.SuggestionsType)
+	if n.Flags&CommandNodeCustomSuggestions == 0 {
+		return nil
+	}
+	if err := writeCommandKey(buf, registries.CommandSuggestionType, n.SuggestionsType); err != nil {
+		return err
+	}
+	if n.SuggestionsType != "minecraft:literal" {
+		return nil
+	}
+	if len(n.SuggestionValues) > maxListCount {
+		return fmt.Errorf("too many literal suggestions: %d", len(n.SuggestionValues))
+	}
+	if err := buf.WriteVarInt(ns.VarInt(len(n.SuggestionValues))); err != nil {
+		return err
+	}
+	for _, value := range n.SuggestionValues {
+		if err := buf.WriteString(ns.String(value)); err != nil {
+			return err
+		}
 	}
 	return nil
+}
+
+// Commands use built-in registry IDs in both states, before any datapack sync.
+func readCommandKey(buf *ns.PacketBuffer, registry *registries.Registry) (ns.Identifier, error) {
+	id, err := buf.ReadVarInt()
+	if err != nil {
+		return "", err
+	}
+	name := registry.ByID(int32(id))
+	if name == "" {
+		return "", fmt.Errorf("unknown %s ID %d", registry.Identifier, id)
+	}
+	return ns.Identifier(name), nil
+}
+
+func writeCommandKey(buf *ns.PacketBuffer, registry *registries.Registry, name ns.Identifier) error {
+	id := registry.Get(string(name))
+	if id < 0 {
+		return fmt.Errorf("unknown %s entry %q", registry.Identifier, name)
+	}
+	return buf.WriteVarInt(ns.VarInt(id))
 }
 
 // commandParser resolves a parser id. Unknown parsers cannot be skipped:
@@ -240,7 +331,7 @@ func (p *CommandParserProperties) read(buf *ns.PacketBuffer, id ns.VarInt) error
 		return err
 	}
 	switch parser {
-	case "brigadier:float", "brigadier:double", "brigadier:integer", "brigadier:long":
+	case "minecraft:float", "minecraft:double", "minecraft:integer", "minecraft:long", "minecraft:time":
 		if p.Flags, err = buf.ReadByte(); err != nil {
 			return err
 		}
@@ -257,13 +348,23 @@ func (p *CommandParserProperties) read(buf *ns.PacketBuffer, id ns.VarInt) error
 				return err
 			}
 		}
-	case "brigadier:string":
-		if p.StringMode, err = buf.ReadVarInt(); err != nil {
+	case "minecraft:vec2", "minecraft:vec3":
+		center, err := buf.ReadBool()
+		p.CenterCorrect = bool(center)
+		return err
+	case "minecraft:pattern":
+		if p.Pattern, err = buf.ReadString(32767); err != nil {
 			return err
 		}
-		if p.StringMode < 0 || p.StringMode > 2 {
-			return errors.New("invalid string parser mode")
+		present, err := buf.ReadBool()
+		if err != nil || !present {
+			return err
 		}
+		message, err := buf.ReadTextComponent()
+		if err != nil {
+			return err
+		}
+		p.PatternError = &message
 	case "minecraft:entity":
 		if p.Flags, err = buf.ReadByte(); err != nil {
 			return err
@@ -273,9 +374,9 @@ func (p *CommandParserProperties) read(buf *ns.PacketBuffer, id ns.VarInt) error
 		}
 	case "minecraft:score_holder":
 		p.Flags, err = buf.ReadByte()
-	case "minecraft:time":
-		p.TimeMin, err = buf.ReadInt32()
-	case "minecraft:resource_or_tag", "minecraft:resource_or_tag_key", "minecraft:resource", "minecraft:resource_key", "minecraft:resource_selector":
+	case "minecraft:context_float_provider", "minecraft:context_int_provider", "minecraft:loot_table", "minecraft:loot_predicate", "minecraft:loot_modifier", "minecraft:slot_source":
+		p.ContextKeySet, err = readCommandKey(buf, registries.ContextKeySet)
+	case "minecraft:resource_or_tag", "minecraft:resource", "minecraft:resource_selector":
 		p.Registry, err = buf.ReadIdentifier()
 	}
 	return err
@@ -283,19 +384,19 @@ func (p *CommandParserProperties) read(buf *ns.PacketBuffer, id ns.VarInt) error
 
 func readCommandBound(buf *ns.PacketBuffer, parser string, i *int64, f *float64) error {
 	switch parser {
-	case "brigadier:float":
+	case "minecraft:float":
 		v, err := buf.ReadFloat32()
 		*f = float64(v)
 		return err
-	case "brigadier:double":
+	case "minecraft:double":
 		v, err := buf.ReadFloat64()
 		*f = float64(v)
 		return err
-	case "brigadier:integer":
+	case "minecraft:integer", "minecraft:time":
 		v, err := buf.ReadInt32()
 		*i = int64(v)
 		return err
-	default: // brigadier:long
+	default: // minecraft:long
 		v, err := buf.ReadInt64()
 		*i = int64(v)
 		return err
@@ -308,7 +409,7 @@ func (p *CommandParserProperties) write(buf *ns.PacketBuffer, id ns.VarInt) erro
 		return err
 	}
 	switch parser {
-	case "brigadier:float", "brigadier:double", "brigadier:integer", "brigadier:long":
+	case "minecraft:float", "minecraft:double", "minecraft:integer", "minecraft:long", "minecraft:time":
 		if err := buf.WriteByte(p.Flags); err != nil {
 			return err
 		}
@@ -321,13 +422,23 @@ func (p *CommandParserProperties) write(buf *ns.PacketBuffer, id ns.VarInt) erro
 			return writeCommandBound(buf, parser, p.IntMax, p.FloatMax)
 		}
 		return nil
-	case "brigadier:string":
-		return buf.WriteVarInt(p.StringMode)
+	case "minecraft:vec2", "minecraft:vec3":
+		return buf.WriteBool(ns.Boolean(p.CenterCorrect))
+	case "minecraft:pattern":
+		if err := buf.WriteString(p.Pattern); err != nil {
+			return err
+		}
+		if err := buf.WriteBool(ns.Boolean(p.PatternError != nil)); err != nil {
+			return err
+		}
+		if p.PatternError != nil {
+			return buf.WriteTextComponent(*p.PatternError)
+		}
 	case "minecraft:entity", "minecraft:score_holder":
 		return buf.WriteByte(p.Flags)
-	case "minecraft:time":
-		return buf.WriteInt32(p.TimeMin)
-	case "minecraft:resource_or_tag", "minecraft:resource_or_tag_key", "minecraft:resource", "minecraft:resource_key", "minecraft:resource_selector":
+	case "minecraft:context_float_provider", "minecraft:context_int_provider", "minecraft:loot_table", "minecraft:loot_predicate", "minecraft:loot_modifier", "minecraft:slot_source":
+		return writeCommandKey(buf, registries.ContextKeySet, p.ContextKeySet)
+	case "minecraft:resource_or_tag", "minecraft:resource", "minecraft:resource_selector":
 		return buf.WriteIdentifier(p.Registry)
 	}
 	return nil
@@ -335,13 +446,13 @@ func (p *CommandParserProperties) write(buf *ns.PacketBuffer, id ns.VarInt) erro
 
 func writeCommandBound(buf *ns.PacketBuffer, parser string, i int64, f float64) error {
 	switch parser {
-	case "brigadier:float":
+	case "minecraft:float":
 		return buf.WriteFloat32(ns.Float32(f))
-	case "brigadier:double":
+	case "minecraft:double":
 		return buf.WriteFloat64(ns.Float64(f))
-	case "brigadier:integer":
+	case "minecraft:integer", "minecraft:time":
 		return buf.WriteInt32(ns.Int32(i))
-	default: // brigadier:long
+	default: // minecraft:long
 		return buf.WriteInt64(ns.Int64(i))
 	}
 }

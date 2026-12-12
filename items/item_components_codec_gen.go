@@ -1,4 +1,4 @@
-// Code generated for Minecraft 26.3 (Protocol 777); DO NOT EDIT.
+// Code generated for Minecraft 26.4 (Protocol 778); DO NOT EDIT.
 
 package items
 
@@ -269,8 +269,11 @@ func (genTooltipDisplayCodec) DecodeWire(buf *ns.PacketBuffer) ([]byte, error) {
 	if err := w.CopyBool(buf); err != nil {
 		return nil, err
 	}
+	if err := w.CopyBool(buf); err != nil {
+		return nil, err
+	}
 	{
-		count, err := buf.ReadVarInt()
+		count, err := readVarIntArrayCount(buf)
 		if err != nil {
 			return nil, err
 		}
@@ -292,14 +295,21 @@ func (genTooltipDisplayCodec) Apply(c *Components, data []byte) error {
 		if err != nil {
 			return err
 		}
-		s.HideTooltip = bool(v)
+		s.SplitLines = bool(v)
 	}
 	{
-		count, err := buf.ReadVarInt()
+		v, err := buf.ReadBool()
 		if err != nil {
 			return err
 		}
-		arr := make([]int32, 0, count)
+		s.HideTooltip = bool(v)
+	}
+	{
+		count, err := readVarIntArrayCount(buf)
+		if err != nil {
+			return err
+		}
+		arr := makeCapped[int32](count)
 		for range int(count) {
 			v, err := buf.ReadVarInt()
 			if err != nil {
@@ -322,6 +332,9 @@ func (genTooltipDisplayCodec) Differs(c, defaults *Components) (bool, bool) {
 		return true, cHas
 	}
 	if cHas && dHas {
+		if c.TooltipDisplay.SplitLines != defaults.TooltipDisplay.SplitLines {
+			return true, true
+		}
 		if c.TooltipDisplay.HideTooltip != defaults.TooltipDisplay.HideTooltip {
 			return true, true
 		}
@@ -338,6 +351,7 @@ func (genTooltipDisplayCodec) Encode(c *Components) ([]byte, error) {
 		return nil, nil
 	}
 	w := ns.NewWriter()
+	w.WriteBool(ns.Boolean(c.TooltipDisplay.SplitLines))
 	w.WriteBool(ns.Boolean(c.TooltipDisplay.HideTooltip))
 	w.WriteVarInt(ns.VarInt(len(c.TooltipDisplay.HiddenComponents)))
 	for _, v := range c.TooltipDisplay.HiddenComponents {

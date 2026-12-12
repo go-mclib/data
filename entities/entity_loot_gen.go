@@ -1,4 +1,4 @@
-// Code generated for Minecraft 26.3 (Protocol 777); DO NOT EDIT.
+// Code generated for Minecraft 26.4 (Protocol 778); DO NOT EDIT.
 
 package entities
 
@@ -48,6 +48,7 @@ var entitiesLootTables = map[string]string{
 	"minecraft:furnace_minecart":       "",
 	"minecraft:glow_item_frame":        "",
 	"minecraft:hopper_minecart":        "",
+	"minecraft:ice_ball":               "",
 	"minecraft:interaction":            "",
 	"minecraft:item":                   "",
 	"minecraft:item_display":           "",

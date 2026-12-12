@@ -91,6 +91,7 @@ func init() {
 	registerPassthrough(ComponentBlockEntityData, decodeTypedEntityDataWire)
 	registerPassthrough(ComponentUseRemainder, copyItemStackTemplate)
 	registerCodec(ComponentConsumable, consumableCodec{})
+	registerCodec(ComponentDispenseBehavior, dispenseBehaviorCodec{})
 	registerCodec(ComponentDeathProtection, deathProtectionCodec{})
 	registerPassthrough(ComponentKineticWeapon, decodeKineticWeaponWire)
 	registerPassthrough(ComponentPiercingWeapon, decodePiercingWeaponWire)
@@ -721,7 +722,7 @@ func decodeConsumableWire(buf *ns.PacketBuffer, w *ns.PacketBuffer) error {
 	if err := w.CopyVarInt(buf); err != nil { // animation
 		return err
 	}
-	if err := copySoundHolder(buf, w); err != nil {
+	if err := copyOptionalSoundEvent(buf, w); err != nil {
 		return err
 	}
 	if err := w.CopyBool(buf); err != nil { // has particles

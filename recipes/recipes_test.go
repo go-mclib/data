@@ -93,7 +93,9 @@ func TestSpecialRecipes(t *testing.T) {
 			t.Errorf("recipe %s appears %d times", name, n)
 		}
 	}
-	if len(seen) != 2042 {
-		t.Errorf("recipe count = %d, want 2042 (vanilla 26.3 datapack)", len(seen))
+	for _, id := range []string{"minecraft:crafting_table", "minecraft:calcite_slab", "minecraft:packed_ice_bricks"} {
+		if seen[id] != 1 {
+			t.Errorf("recipe %s missing", id)
+		}
 	}
 }

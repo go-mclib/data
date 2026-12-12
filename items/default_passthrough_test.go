@@ -38,6 +38,53 @@ func TestPassthroughDefaultsLeaveNoPatch(t *testing.T) {
 	}
 }
 
+func TestVehicleEntityDataIsNotASpawnEgg(t *testing.T) {
+	for _, vehicle := range []string{"minecraft:oak_boat", "minecraft:chest_minecart"} {
+		slot := applied(t, vehicle, nbt.Compound{"minecraft:entity_data": nbt.Compound{"id": nbt.String(vehicle)}})
+		if len(slot.Components.Add) != 0 {
+			t.Fatalf("%s: redundant entity data patch: %+v", vehicle, slot.Components)
+		}
+		if data := items.StackSpawnEggEntityData(slot); data != nil {
+			t.Fatalf("%s treated as a spawn egg for %s", vehicle, data.Type)
+		}
+		if data := items.StackEntityData(slot); data == nil || data.Type != vehicle {
+			t.Fatalf("%s prototype entity data = %+v", vehicle, data)
+		}
+		patched := applied(t, vehicle, nbt.Compound{"minecraft:entity_data": nbt.Compound{"id": nbt.String("minecraft:birch_boat")}})
+		if data := items.StackEntityData(patched); data == nil || data.Type != "minecraft:birch_boat" {
+			t.Fatalf("%s patched entity data = %+v", vehicle, data)
+		}
+		patched.RemoveComponent(items.ComponentEntityData)
+		if data := items.StackEntityData(patched); data != nil {
+			t.Fatalf("%s removed entity data = %+v", vehicle, data)
+		}
+	}
+}
+
+func TestEggVariantPrototype(t *testing.T) {
+	const key = "minecraft:chicken/variant"
+	egg := applied(t, "minecraft:blue_egg", nil)
+	if got, ok := items.ComponentNBT(egg, key); !ok || got != nbt.String("minecraft:cold") {
+		t.Fatalf("blue egg variant = %v, %v", got, ok)
+	}
+	same := applied(t, "minecraft:blue_egg", nbt.Compound{key: nbt.String("minecraft:cold")})
+	if len(same.Components.Add) != 0 {
+		t.Fatalf("redundant variant patch: %+v", same.Components)
+	}
+}
+
+func TestSilentConsumableOverridesPrototype(t *testing.T) {
+	const key = "minecraft:consumable"
+	apple := applied(t, "minecraft:apple", nbt.Compound{key: nbt.Compound{"sound": nbt.String("minecraft:entity.generic.eat")}})
+	if len(apple.Components.Add) != 0 {
+		t.Fatalf("redundant apple patch: %+v", apple.Components)
+	}
+	silent := applied(t, "minecraft:apple", nbt.Compound{key: nbt.Compound{}})
+	if got, ok := items.ComponentNBT(silent, key); !ok || nbt.ToString(got) != "{}" {
+		t.Fatalf("silent consumable = %v, %v", got, ok)
+	}
+}
+
 func TestStackProvidesBannerPatterns(t *testing.T) {
 	globe := ns.NewSlot(ns.VarInt(items.ID("minecraft:globe_banner_pattern")), 1)
 	patterns, ok := items.StackProvidesBannerPatterns(globe)

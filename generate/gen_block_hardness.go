@@ -33,6 +33,17 @@ func generateBlockHardness(dump *mcdumpBlocks, outPath string) {
 	}
 	sb.WriteString("}\n\n")
 
+	sb.WriteString("// ExplosionResistance returns the resistance of a block without its fluid.\n")
+	sb.WriteString("func ExplosionResistance(blockID int32) float32 {\n")
+	sb.WriteString("\tif blockID < 0 || int(blockID) >= len(explosionResistance) { return 0 }\n")
+	sb.WriteString("\treturn explosionResistance[blockID]\n}\n\n")
+	sb.WriteString("var explosionResistance = [...]float32{\n")
+	for _, name := range names {
+		b := dump.Blocks[name]
+		fmt.Fprintf(&sb, "\t%d: %s, // %s\n", b.ProtocolID, formatFloat32(b.ExplosionResistance), name)
+	}
+	sb.WriteString("}\n\n")
+
 	sb.WriteString("var blockRequiresCorrectTool = map[string]bool{\n")
 	for _, name := range names {
 		if dump.Blocks[name].RequiresTool {

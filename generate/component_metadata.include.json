@@ -22,6 +22,11 @@
       "wireType": "struct",
       "wireFormat": [{"name": "nutrition", "type": "varint", "goField": "Nutrition"}]
     },
+    "minecraft:dispense_behavior": {
+      "goField": "DispenseBehavior",
+      "goType": "string",
+      "wireType": "manual"
+    },
     "minecraft:compostable": {
       "goField": "Compostable",
       "goType": "*Compostable",
@@ -232,6 +237,11 @@
       "goType": "*TooltipDisplay",
       "wireType": "struct",
       "wireFormat": [
+        {
+          "name": "splitLines",
+          "type": "bool",
+          "goField": "SplitLines"
+        },
         {
           "name": "hideTooltip",
           "type": "bool",

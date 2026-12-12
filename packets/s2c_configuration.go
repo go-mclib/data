@@ -22,6 +22,20 @@ func (p *S2CPostEffectsConfiguration) Write(buf *ns.PacketBuffer) error {
 	})
 }
 
+// S2CCommandsConfiguration supplies the command graph carried into play.
+type S2CCommandsConfiguration struct {
+	Nodes     []CommandNode
+	RootIndex ns.VarInt
+}
+
+func (p *S2CCommandsConfiguration) Read(buf *ns.PacketBuffer) error {
+	return (*S2CCommandsPlay)(p).read(buf)
+}
+
+func (p *S2CCommandsConfiguration) Write(buf *ns.PacketBuffer) error {
+	return (*S2CCommandsPlay)(p).write(buf)
+}
+
 // S2CCookieRequestConfiguration represents "Cookie Request (configuration)".
 //
 // Requests a cookie that was previously stored.
@@ -323,7 +337,8 @@ type S2CTransferConfiguration struct {
 	// The hostname or IP of the server.
 	Host ns.String
 	// The port of the server.
-	Port ns.VarInt
+	Port       ns.VarInt
+	Properties map[ns.String]ns.String
 }
 
 func (p *S2CTransferConfiguration) Read(buf *ns.PacketBuffer) error {
@@ -331,15 +346,50 @@ func (p *S2CTransferConfiguration) Read(buf *ns.PacketBuffer) error {
 	if p.Host, err = buf.ReadString(32767); err != nil {
 		return err
 	}
-	p.Port, err = buf.ReadVarInt()
-	return err
+	if p.Port, err = buf.ReadVarInt(); err != nil {
+		return err
+	}
+	count, err := readCount(buf, "transfer property", maxListCount)
+	if err != nil {
+		return err
+	}
+	p.Properties = nil
+	if count > 0 {
+		p.Properties = make(map[ns.String]ns.String, min(count, 64))
+	}
+	for range count {
+		key, err := buf.ReadString(32767)
+		if err != nil {
+			return err
+		}
+		value, err := buf.ReadString(32767)
+		if err != nil {
+			return err
+		}
+		p.Properties[key] = value
+	}
+	return nil
 }
 
 func (p *S2CTransferConfiguration) Write(buf *ns.PacketBuffer) error {
 	if err := buf.WriteString(p.Host); err != nil {
 		return err
 	}
-	return buf.WriteVarInt(p.Port)
+	if err := buf.WriteVarInt(p.Port); err != nil {
+		return err
+	}
+	if err := buf.WriteVarInt(ns.VarInt(len(p.Properties))); err != nil {
+		return err
+	}
+	for key, value := range p.Properties {
+		if err := buf.WriteString(key); err != nil {
+			return err
+		}
+		if err := buf.WriteString(value); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // S2CUpdateEnabledFeatures represents "Feature Flags".
